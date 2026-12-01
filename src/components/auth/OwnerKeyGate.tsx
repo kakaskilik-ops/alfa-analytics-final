@@ -1,8 +1,12 @@
+import { SiteRoleContext } from "@/lib/siteRole";
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase, signOutOwner } from "@/lib/supabase";
 import Logo from "@/components/brand/Logo";
 
 export default function OwnerKeyGate({ children }: { children: ReactNode }) {
+  const [role, setRole] = useState<"owner" | "analyst">("owner");
+  const [analystEmail, setAnalystEmail] = useState(""),
+    [analystPassword, setAnalystPassword] = useState("");
   const [allowed, setAllowed] = useState(false),
     [checking, setChecking] = useState(true),
     [busy, setBusy] = useState(false);
@@ -25,10 +29,18 @@ export default function OwnerKeyGate({ children }: { children: ReactNode }) {
       if (!id) return;
       try {
         const r = await supabase!.rpc("has_smm_owner_access");
+        let access: "owner" | "analyst" | null =
+          !r.error && r.data === true ? "owner" : null;
+        if (!access) {
+          const membership = await supabase!.rpc("site_access_role");
+          if (!membership.error && membership.data === "analyst")
+            access = "analyst";
+        }
         if (alive && current === generation) {
-          setAllowed(!r.error && r.data === true);
+          if (access) setRole(access);
+          setAllowed(Boolean(access));
           setChecking(false);
-          if (r.error || r.data !== true)
+          if (!access)
             setError("Этот аккаунт не имеет доступа к личному кабинету.");
         }
       } catch {
@@ -101,6 +113,27 @@ export default function OwnerKeyGate({ children }: { children: ReactNode }) {
       setBusy(false);
     }
   }
+  async function analystLogin(e: React.FormEvent) {
+    e.preventDefault();
+    if (!supabase || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const r = await supabase.auth.signInWithPassword({
+        email: analystEmail.trim(),
+        password: analystPassword,
+      });
+      setAnalystPassword("");
+      if (r.error)
+        throw Error(
+          "Не удалось войти. Проверьте данные учётной записи аналитика.",
+        );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Вход временно недоступен.");
+    } finally {
+      setBusy(false);
+    }
+  }
   if (allowed)
     return (
       <>
@@ -116,7 +149,9 @@ export default function OwnerKeyGate({ children }: { children: ReactNode }) {
             Выйти из личного кабинета
           </button>
         </div>
-        {children}
+        <SiteRoleContext.Provider value={role}>
+          {children}
+        </SiteRoleContext.Provider>
       </>
     );
   return (
@@ -170,6 +205,50 @@ export default function OwnerKeyGate({ children }: { children: ReactNode }) {
         <p className="mt-5 text-xs text-ink-500">
           Ключ не сохраняется в браузере. Не передавайте его другим людям.
         </p>
+        <details className="mt-6 border-t border-ink-800 pt-4">
+          <summary className="cursor-pointer text-sm text-ink-400">
+            Вход аналитика — только чтение
+          </summary>
+          <form
+            onSubmit={(e) => void analystLogin(e)}
+            className="mt-3 space-y-3"
+          >
+            <label className="block text-sm">
+              Email аналитика
+              <input
+                aria-label="Email аналитика"
+                autoComplete="username"
+                type="email"
+                required
+                value={analystEmail}
+                onChange={(e) => setAnalystEmail(e.target.value)}
+                className="mt-1 w-full rounded border border-ink-700 bg-ink-950 p-2"
+              />
+            </label>
+            <label className="block text-sm">
+              Пароль аналитика
+              <input
+                aria-label="Пароль аналитика"
+                autoComplete="current-password"
+                type="password"
+                required
+                value={analystPassword}
+                onChange={(e) => setAnalystPassword(e.target.value)}
+                className="mt-1 w-full rounded border border-ink-700 bg-ink-950 p-2"
+              />
+            </label>
+            <button
+              disabled={busy || checking || !supabase}
+              className="text-brand-400 disabled:opacity-40"
+            >
+              Войти как аналитик
+            </button>
+          </form>
+          <p className="mt-2 text-xs text-ink-400">
+            Доступ выдаётся владельцем существующему аккаунту Supabase Auth.
+            Личный ключ владельца не требуется.
+          </p>
+        </details>
       </section>
     </main>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Panel from "@/components/common/Panel";
+import MonitorCalendar from "@/components/market/MonitorCalendar";
 import PriceChart from "@/components/charts/PriceChart";
 import { useAsyncData } from "@/hooks/useAsyncData";
 import { fetchMonitorData, type MonitorData } from "@/services/monitor";
@@ -88,6 +89,7 @@ export default function MarketMonitor({
       <div className="my-4 flex flex-wrap gap-3 text-xs">
         {[
           ["events", "События и документы"],
+          ["calendar", "Календарь событий"],
           ["prices", "Контрактные цены"],
           ["coverage", "Покрытие 13 × 3"],
         ].map(([v, t]) => (
@@ -185,7 +187,7 @@ export default function MarketMonitor({
               ? "Показаны последние 200 документов; фильтры применяются к этой выборке."
               : ""}
           </p>
-          {rows.length > 0 && (
+          {rows.length > 0 && tab !== "calendar" && (
             <button
               className="mb-3 text-xs text-brand-400"
               onClick={() =>
@@ -235,6 +237,7 @@ export default function MarketMonitor({
               Экспорт событий CSV
             </button>
           )}
+          {tab === "calendar" && <MonitorCalendar rows={rows} />}
           {tab === "events" && (
             <div className="space-y-3">
               {rows.length === 0 ? (

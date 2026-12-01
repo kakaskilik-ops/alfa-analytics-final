@@ -6,6 +6,8 @@ const names: Record<string, string> = {
   "collect-fx": "Валютные курсы",
   "collect-trade": "Статистика международной торговли",
   "generate-market-report": "Автоматический ИИ-отчёт",
+  "generate-market-report-daily": "Ежедневный ИИ-обзор",
+  "generate-market-report-weekly": "Еженедельный ИИ-обзор",
   "collect-quotes": "Региональные котировки",
   "compute-orientations": "Расчёт ориентиров",
   "collect-reference-prices": "Месячные ряды World Bank",
@@ -24,6 +26,9 @@ const errors: Record<string, string> = {
   quote_sources_not_configured: "Нужен доступ к поставщику котировок",
   reference_source_unavailable: "Месячный источник недоступен",
   fx_source_unavailable: "Валютный источник недоступен",
+  context_too_large:
+    "Объём контекста превышает лимит модели; новый отчёт не создан",
+  free_ai_budget_exhausted: "Достигнут общий лимит бесплатного ИИ",
 };
 async function load() {
   if (!supabase) throw new Error("База данных не подключена.");

@@ -239,9 +239,42 @@ export function buildAnalysisPacket(a: MarketAnalytics, facts: EvidenceFact[]) {
     ...[...blocks.values()].map((b) => b.source),
     ...other.map((row) => String(row[5])),
   ]);
+  const groupedTrade = [...blocks.values()];
+  const tradeDefaults: Record<string, unknown> = {};
+  const groupColumns = [
+    "metal",
+    "country",
+    "year",
+    "source",
+    "product",
+    "relation",
+    "values",
+  ] as const;
+  for (const key of ["year", "source", "relation"] as const) {
+    if (
+      groupedTrade.length &&
+      groupedTrade.every((b) => b[key] === groupedTrade[0][key])
+    )
+      tradeDefaults[key] = groupedTrade[0][key];
+  }
+  const compactGroupColumns = groupColumns.filter(
+    (key) => !(key in tradeDefaults),
+  );
   return {
     ...packet,
-    news: news.map((n) => ({ ...n, excerpt: n.excerpt.slice(0, 80) })),
+    metricFormulas: undefined, // Kept verbatim in report.facts; not duplicated in the qualitative model packet.
+    window: {
+      requested: a.window.requested,
+      previous: a.window.previous,
+      completedMonthEnd: a.window.completedMonthEnd,
+    },
+    news: news.map((n) => ({
+      fact: n.fact,
+      date: n.date,
+      title: n.title,
+      scope: n.scope,
+      excerpt: n.excerpt.slice(0, 80),
+    })), // Exact URLs stay attached to the server-rendered fact IDs.
     series: series.map((s) => ({
       ...s,
       columns: undefined,
@@ -257,15 +290,25 @@ export function buildAnalysisPacket(a: MarketAnalytics, facts: EvidenceFact[]) {
       limits: undefined,
     })),
     seriesColumns: series[0]?.columns,
-    metricFacts: metricFacts.map((f) => [
-      f.id,
-      f.metal,
-      f.key,
-      f.value,
-      f.unit,
+    metricFacts: [...new Set(metricFacts.map((f) => f.metal))].map((metal) => [
+      metal,
+      metricFacts
+        .filter((f) => f.metal === metal)
+        .map((f) => [f.id, f.key, f.value, f.unit]),
     ]),
-    metricFactColumns: ["id", "metal", "key", "value", "unit"],
-    trade: [...blocks.values()],
+    metricGroupColumns: ["metal", "values"],
+    metricFactColumns: ["id", "key", "value", "unit"],
+    tradeDefaults,
+    tradeGroupColumns: compactGroupColumns,
+    tradeValueEncoding: "csv",
+    // CSV holds only generated fact/type IDs, finite numeric values and boolean flags. No quoted publisher text.
+    trade: groupedTrade.map((b) =>
+      compactGroupColumns.map((key) =>
+        key === "values"
+          ? b.values.map((row) => row.join(",")).join("\n")
+          : b[key],
+      ),
+    ),
     tradeColumns: ["factId", "metricType", "value", "estimated"],
     tradeMetricTypes,
     tradeProducts: Object.fromEntries(
@@ -365,6 +408,19 @@ export function validateProfessionalDraft(
     d.conclusion,
     ...d.interpretations.map((x) => x.text),
   ].join(" ");
+  if (
+    /волатильн.{0,65}(?:умерен|высок|низк)|(?:умерен|высок|низк).{0,35}волатильн/iu.test(
+      prose,
+    )
+  )
+    throw Error("uncalibrated_volatility_label");
+  if (
+    a.trade.some((t) => t.comparisonYear !== null) &&
+    /(?:отсутствие|отсутствуют|нет) сопоставим[а-яё ]{0,25}годов[а-яё ]{0,15}(?:ряд|показател)/iu.test(
+      prose,
+    )
+  )
+    throw Error("existing_historical_trade_pairs_denied");
   if (
     /(?:рост|увеличен).{0,20}волатильн|волатильн.{0,30}(?:вырос|увелич)/iu.test(
       prose,

@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import {
   classifyNews,
+  adaptGovUkNews,
   parseFeed,
   newsFingerprint,
 } from "../../../shared/news.ts";
@@ -106,7 +107,12 @@ export async function handler(req: Request): Promise<Response> {
           if (response.status === 202) throw new Error("source_feed_not_ready");
           if (!response.ok) throw new Error(`source_http_${response.status}`);
           const feed = await limitedText(response, 1048576);
-          const entries = parseFeed(feed, source.format);
+          const entries = parseFeed(
+            source.id === "govuk-critical-minerals"
+              ? adaptGovUkNews(feed)
+              : feed,
+            source.format,
+          );
           for (const item of entries) {
             if (Date.now() - started > 60000) {
               completed = false;

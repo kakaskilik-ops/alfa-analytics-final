@@ -59,7 +59,22 @@ async function setup(
         data = mode !== "bad-collector";
       else if (url.pathname.endsWith("/has_smm_owner_access"))
         data = mode !== "rls-denied";
-      else if (url.pathname.endsWith("/private_smm_observations")) data = [];
+      else if (url.pathname.endsWith("/site_access_role")) data = "owner";
+      else if (url.pathname.endsWith("/owner-operations")) data = { jobs: [] };
+      else if (url.pathname.endsWith("/ai-analyze")) {
+        assert(
+          new Headers(init?.headers).get("authorization") === "Bearer " + token,
+        );
+        assert(JSON.parse(body).period === "1Y");
+        data = {
+          report: {
+            provider: "groq",
+            model: "openai/gpt-oss-120b",
+            facts: [{}],
+            diagnostics: { modelPricePoints: 23 },
+          },
+        };
+      } else if (url.pathname.endsWith("/private_smm_observations")) data = [];
       else if (url.pathname.endsWith("/private_market_references")) data = [];
       else if (url.pathname.endsWith("/user")) data = { user };
       else if (url.pathname.endsWith("/logout")) {
@@ -260,11 +275,44 @@ Deno.test(
           data.correctKeyLogin &&
           data.realAuthSession &&
           data.ownerRlsAccess &&
+          data.wrongKeyRejected &&
+          data.ownerOperations &&
           data.testSessionRevoked,
       );
       for (const forbidden of [key, token, "TEST_REFRESH", owner, user.email])
         assert(!raw.includes(forbidden));
       assert(calls.some((c) => c.path.endsWith("/logout")));
+      assert(!calls.some((c) => c.path.endsWith("/ai-analyze")));
+    }),
+);
+Deno.test(
+  "optional real-chat smoke uses the owner's verified bearer session and retains ordinary endpoint quotas",
+  () =>
+    setup(async (calls) => {
+      const response = await smoke(
+        new Request(
+          "https://test.supabase.co/functions/v1/verify-owner-login",
+          {
+            method: "POST",
+            headers: {
+              "x-collector-token": "TEST_COLLECTOR",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ testAi: true }),
+          },
+        ),
+      );
+      const text = await response.text(),
+        data = JSON.parse(text);
+      assert(
+        response.status === 200 &&
+          data.aiVerified &&
+          data.aiPricePoints === 23 &&
+          data.testSessionRevoked,
+      );
+      assert(calls.filter((c) => c.path.endsWith("/ai-analyze")).length === 1);
+      for (const forbidden of [key, token, "TEST_REFRESH", owner, user.email])
+        assert(!text.includes(forbidden));
     }),
 );
 Deno.test(

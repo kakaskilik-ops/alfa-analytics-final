@@ -1,20 +1,22 @@
+import { useSiteRole } from "@/lib/siteRole";
 import MarketControls from "@/components/market/MarketControls";
 import { DISPLAY_MODES } from "@/data/displayModes";
 import { regionalView } from "@/services/liveData";
-import { lazy, Suspense, useEffect, useState } from "react";
-const AnalyticsPage = lazy(() => import("@/pages/AnalyticsPage"));
-const AiAnalystPage = lazy(() => import("@/pages/AiAnalystPage"));
-const MarketPage = lazy(() => import("@/pages/MarketPage"));
-const MetalsPage = lazy(() => import("@/pages/MetalsPage"));
-const NewsPage = lazy(() => import("@/pages/NewsPage"));
-const SourcesPage = lazy(() => import("@/pages/SourcesPage"));
-const MonitorPage = lazy(() => import("@/pages/MonitorPage"));
-const PrivateSmmData = lazy(() => import("@/components/market/PrivateSmmData"));
+import { useEffect, useState } from "react";
+import AnalyticsPage from "@/pages/AnalyticsPage";
+import AiAnalystPage from "@/pages/AiAnalystPage";
+import MarketPage from "@/pages/MarketPage";
+import MetalsPage from "@/pages/MetalsPage";
+import NewsPage from "@/pages/NewsPage";
+import SourcesPage from "@/pages/SourcesPage";
+import MonitorPage from "@/pages/MonitorPage";
+import PrivateSmmData from "@/components/market/PrivateSmmData";
 import Sidebar, { type Section } from "@/components/layout/Sidebar";
 import { useFavorites } from "@/hooks/useFavorites";
 import { loadLiveMarketData, type LiveMarketData } from "@/services/liveData";
 
 export default function App() {
+  const role = useSiteRole();
   const readSection = (): Section =>
     [
       "market",
@@ -37,6 +39,22 @@ export default function App() {
         setLiveData(data);
         setUpdatedAt(new Date());
       })
+      .catch(() =>
+        setLiveData((v) =>
+          v
+            ? {
+                ...v,
+                error:
+                  "Не удалось обновить данные. Сохранены последние наблюдения.",
+              }
+            : {
+                quotes: new Map(),
+                loaded: true,
+                updatedAt: 0,
+                error: "Сервис данных временно недоступен.",
+              },
+        ),
+      )
       .finally(() => setLoading(false));
   };
   useEffect(() => {
@@ -51,13 +69,17 @@ export default function App() {
   useEffect(() => {
     let active = true;
     const load = () =>
-      loadLiveMarketData(true).then((data) => {
-        if (active) {
-          setLiveData(data);
-          setUpdatedAt(new Date());
-          setLoading(false);
-        }
-      });
+      loadLiveMarketData(true)
+        .then((data) => {
+          if (active) {
+            setLiveData(data);
+            setUpdatedAt(new Date());
+            setLoading(false);
+          }
+        })
+        .catch(() => {
+          if (active) setLoading(false);
+        });
     void load();
     const timer = setInterval(load, 300000);
     return () => {
@@ -119,36 +141,38 @@ export default function App() {
             data={liveData}
           />
         )}
-        <Suspense
-          fallback={<p className="text-sm text-ink-400">Загрузка страницы…</p>}
-        >
-          <div key={section} className="mx-auto max-w-7xl animate-fade-up">
-            {section === "news" && <NewsPage />}
-            {section === "smm" && <PrivateSmmData />}
-            {section === "monitor" && <MonitorPage />}
-            {section === "analytics" && (
-              <AnalyticsPage updatedAt={updatedAt} liveData={scopedData} />
-            )}
-            {section === "market" && (
-              <MarketPage
-                updatedAt={updatedAt}
-                favorites={favorites}
-                liveData={scopedData}
-              />
-            )}
-            {section === "metals" && (
-              <MetalsPage
-                updatedAt={updatedAt}
-                favorites={favorites}
-                liveData={scopedData}
-              />
-            )}
-            {section === "sources" && (
-              <SourcesPage updatedAt={updatedAt} liveData={scopedData} />
-            )}
-            {section === "ai" && <AiAnalystPage updatedAt={updatedAt} />}
-          </div>
-        </Suspense>
+
+        <div key={section} className="mx-auto max-w-7xl animate-fade-up">
+          {section === "news" && <NewsPage />}
+          {section === "smm" &&
+            (role === "owner" ? (
+              <PrivateSmmData />
+            ) : (
+              <p role="status">Приватные данные доступны только владельцу.</p>
+            ))}
+          {section === "monitor" && <MonitorPage />}
+          {section === "analytics" && (
+            <AnalyticsPage updatedAt={updatedAt} liveData={scopedData} />
+          )}
+          {section === "market" && (
+            <MarketPage
+              updatedAt={updatedAt}
+              favorites={favorites}
+              liveData={scopedData}
+            />
+          )}
+          {section === "metals" && (
+            <MetalsPage
+              updatedAt={updatedAt}
+              favorites={favorites}
+              liveData={scopedData}
+            />
+          )}
+          {section === "sources" && (
+            <SourcesPage updatedAt={updatedAt} liveData={scopedData} />
+          )}
+          {section === "ai" && <AiAnalystPage updatedAt={updatedAt} />}
+        </div>
       </main>
     </div>
   );

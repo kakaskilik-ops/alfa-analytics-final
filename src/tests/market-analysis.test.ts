@@ -409,3 +409,93 @@ it("passes every source observation to the model and rejects fabricated numeric 
     ),
   ).toEqual([]);
 });
+
+it("compacts broad trade metadata without dropping any price point, trade value or fact ID", () => {
+  const prices = buildPriceSeries(rows, window, now);
+  const priceFacts: EvidenceFact[] = rows.map((r, i) => ({
+    id: "P" + i,
+    metalId: r.metal_id,
+    kind: "monthly_price",
+    label: "TEST_ONLY",
+    value: Number(r.price),
+    unit: "USD/т",
+    periodStart: r.period_start,
+    periodEnd: r.period_start,
+    receivedAt: r.retrieved_at,
+    region: r.region,
+    specification: r.specification,
+    source: "TEST_ONLY",
+    url: "https://example.test/price",
+    withinPeriod: i >= 12,
+  }));
+  const rawTrade: TradeInput[] = Array.from({ length: 140 }, (_, i) => ({
+    metal_id: "copper",
+    metric: ["import_value", "export_value", "import_mass", "export_mass"][
+      i % 4
+    ],
+    value: 100 + i,
+    unit: i % 4 < 2 ? "USD" : "kg",
+    period_year: 2025,
+    country: "TEST_COUNTRY_" + Math.floor(i / 4),
+    country_code: String(Math.floor(i / 4)),
+    region: "Европа",
+    commodity_code: "740311",
+    product_description: "TEST_ONLY_CERTIFIED_PRODUCT",
+    estimated: false,
+    source_url: "https://example.test/trade/" + Math.floor(i / 4),
+    retrieved_at: "2026-01-01T00:00:00Z",
+    source_id: "TEST_ONLY",
+  }));
+  const trade = normalizeTrade(rawTrade, window);
+  const tradeFacts: EvidenceFact[] = trade.map((t, i) => ({
+    ...priceFacts[0],
+    id: "T" + i,
+    kind: "trade",
+    label: t.metric + " · " + t.country,
+    value: t.value,
+    unit: t.unit,
+    periodStart: t.period_year + "-01-01",
+    periodEnd: t.period_year + "-12-31",
+    source: "TEST_ONLY_TRADE",
+    url: t.source_url,
+    specification: t.product_description,
+    withinPeriod: false,
+  }));
+  const analytics = {
+    version: 3 as const,
+    window,
+    prices,
+    metals: [{ id: "copper", name: "TEST_ONLY" }],
+    trade,
+    news: [],
+    limitations: [],
+    coverage: {
+      monthlyRows: 24,
+      currentPoints: 12,
+      previousPoints: 12,
+      tradeRows: 140,
+      newsCandidates: 0,
+      selectedNews: 0,
+    },
+  };
+  const packet = buildAnalysisPacket(analytics, [...priceFacts, ...tradeFacts]);
+  expect(packet).toHaveProperty("tradeGroupColumns");
+  const grouped = packet.trade as unknown as unknown[][];
+  const valueIndex = (
+    packet as { tradeGroupColumns: string[] }
+  ).tradeGroupColumns.indexOf("values");
+  const packed = grouped.flatMap((g) =>
+    String(g[valueIndex])
+      .split("\n")
+      .map((line) => line.split(",")),
+  );
+  expect(packed).toHaveLength(tradeFacts.length);
+  for (const fact of tradeFacts)
+    expect(Number(packed.find((r) => r[0] === fact.id)?.[2])).toBe(fact.value);
+  expect(packet.series[0].current.map((r) => r[2])).toEqual(
+    rows.slice(12).map((r) => r.price),
+  );
+  expect(packet.series[0].previous.map((r) => r[2])).toEqual(
+    rows.slice(0, 12).map((r) => r.price),
+  );
+});

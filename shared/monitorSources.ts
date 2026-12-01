@@ -537,7 +537,7 @@ export function monitorRequest(
       url: source.endpoint,
       method: "POST",
       body: {
-        query: `(${MONITOR_TERMS.map((s) => `notice-title ~ "${s}"`).join(" OR ")}) SORT BY publication-date DESC`,
+        query: `(${MONITOR_TERMS.map((s) => `notice-title ~ "${s}"`).join(" OR ")})${typeof cursor.before === "string" && /^\d{4}-\d{2}-\d{2}$/.test(cursor.before) ? " AND publication-date <= " + cursor.before.replace(/-/g, "") : ""} SORT BY publication-date DESC`,
         fields: [
           "publication-number",
           "publication-date",
@@ -603,3 +603,27 @@ export function monitorRequest(
   };
 }
 export const MONITOR_UNIVERSE = [...METAL_IDS];
+
+/** Official PAGE_NUMBER mode permits 15,000 records, not 250 pages.
+ * Partition at the oldest returned publication day when the official window is full.
+ * Keep the boundary day in the next window; database revisions/dedupe handle overlaps.
+ */
+export function nextTedCursor(
+  payload: unknown,
+  cursor: Record<string, unknown>,
+) {
+  const data = record(payload),
+    rows = array(data.notices),
+    page = Number(cursor.page ?? 1);
+  const total = Number(data.totalNoticeCount);
+  if (rows.length < 20 || (Number.isFinite(total) && total <= page * 20))
+    return { page: 1 };
+  if (page < 750) return { ...cursor, page: page + 1 };
+  const oldest = rows
+    .map((r) => sourceDay(record(r)["publication-date"]))
+    .filter((v): v is string => Boolean(v))
+    .sort()[0];
+  if (!oldest || (typeof cursor.before === "string" && oldest >= cursor.before))
+    throw Error("monitor_ted_single_day_window_overflow");
+  return { before: oldest, page: 1 };
+}

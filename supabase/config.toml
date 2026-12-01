@@ -65,3 +65,7 @@ entrypoint = "./functions/owner-key-login/index.ts"
 [functions.verify-owner-login]
 verify_jwt = false
 entrypoint = "./functions/verify-owner-login/index.ts"
+
+[functions.owner-operations]
+verify_jwt = false
+entrypoint = "./functions/owner-operations/index.ts"

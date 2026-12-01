@@ -22,13 +22,41 @@ export async function handler(req: Request): Promise<Response> {
   });
   if (permission.error || permission.data !== true)
     return reply({ error: "unauthorized" }, 401);
+  let testAi = false;
+  let world = false;
+  try {
+    const body = await req.json();
+    testAi = body.testAi === true;
+    world = body.world === true;
+  } catch {
+    /* Default: no model request. */
+  }
   let access: string | null = null,
     passed = false,
     revoked = false;
   let referenceRows = 0;
+  let wrongKeyRejected = false;
+  let ownerOperations = false;
+  let aiVerified = false,
+    aiFacts = 0,
+    aiPricePoints = 0,
+    aiError: string | null = null;
   try {
     const key = Deno.env.get("OWNER_ACCESS_KEY");
     if (!key) throw Error("not_configured");
+    const invalid = await login(
+      new Request(url + "/functions/v1/owner-key-login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://alfammetal.ru",
+        },
+        body: JSON.stringify({
+          key: (key[0] === "A" ? "B" : "A") + key.slice(1),
+        }),
+      }),
+    );
+    wrongKeyRejected = invalid.status === 401;
     const response = await login(
       new Request(url + "/functions/v1/owner-key-login", {
         method: "POST",
@@ -74,6 +102,42 @@ export async function handler(req: Request): Promise<Response> {
       !rows.error &&
       !references.error;
     referenceRows = references.data?.length ?? 0;
+    const role = await client.rpc("site_access_role");
+    const operations = await client.functions.invoke("owner-operations", {
+      body: { action: "status" },
+    });
+    ownerOperations =
+      !role.error &&
+      role.data === "owner" &&
+      !operations.error &&
+      Array.isArray(operations.data?.jobs);
+    if (testAi && passed && ownerOperations) {
+      // Real owner session through the public chat handler and its usual quotas; never the service key.
+      const ai = await client.functions.invoke("ai-analyze", {
+        body: {
+          question: world
+            ? "Подготовь проверяемое заключение по всему доступному рынку металлов, отделив факты, риски, сценарии и недостающие сведения."
+            : "Проведи подробный анализ мирового рынка меди за последние 12 месяцев с расчётами, тенденциями, торговой статистикой и источниками",
+          metalIds: world ? [] : ["copper"],
+          period: world ? "3M" : "1Y",
+        },
+      });
+      aiVerified =
+        !ai.error &&
+        ai.data?.report?.provider === "groq" &&
+        ai.data.report.model === "openai/gpt-oss-120b";
+      aiFacts = ai.data?.report?.facts?.length ?? 0;
+      aiPricePoints = ai.data?.report?.diagnostics?.modelPricePoints ?? 0;
+      if (ai.error) {
+        aiError = "ai_request_failed";
+        try {
+          const body = await ai.error.context.json();
+          if (/^[a-z_]{1,60}$/.test(body.code)) aiError = body.code;
+        } catch {
+          /* No upstream error text leaves this function. */
+        }
+      }
+    }
   } catch {
     passed = false;
   } finally {
@@ -93,7 +157,17 @@ export async function handler(req: Request): Promise<Response> {
       ownerRlsAccess: passed,
       testSessionRevoked: revoked,
       privateReferenceRows: referenceRows,
+      wrongKeyRejected,
+      ownerOperations,
+      testedAi: testAi,
+      ...(testAi ? { aiVerified, aiFacts, aiPricePoints, aiError } : {}),
     },
-    passed && revoked ? 200 : 503,
+    passed &&
+      revoked &&
+      wrongKeyRejected &&
+      ownerOperations &&
+      (!testAi || aiVerified)
+      ? 200
+      : 503,
   );
 }

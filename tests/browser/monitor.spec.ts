@@ -46,6 +46,32 @@ test("real monitor publications, filters, 39-cell coverage, news and mobile", as
     page.getByText("В загруженной выборке: 16 записей", { exact: false }),
   ).toBeVisible();
   await page
+    .getByRole("button", { name: "Календарь событий", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Календарь подтверждённых событий",
+      exact: true,
+    }),
+  ).toBeVisible();
+  const calendarDownload = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Экспорт календаря CSV", exact: true })
+    .click();
+  expect((await calendarDownload).suggestedFilename()).toBe(
+    "alfa-event-calendar.csv",
+  );
+  await page.getByLabel("Месяц календаря", { exact: true }).fill("2099-01");
+  await expect(
+    page.getByText("Подтверждённых дат по выбранным фильтрам нет.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Все даты", exact: true }).click();
+  await page
+    .getByRole("button", { name: "События и документы", exact: true })
+    .click();
+  await page
     .getByLabel("Материал монитора", { exact: true })
     .selectOption("tungsten");
   await page
