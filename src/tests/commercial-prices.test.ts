@@ -53,6 +53,7 @@ const row = (
   ...changes,
 });
 const grant = (id = "a", changes: Partial<PriceRights> = {}): PriceRights => ({
+  accessCost: "free",
   sourceId: id,
   publisherId: id,
   evidenceUrl: "https://example.test/TEST_ONLY_PERMISSION",
@@ -80,6 +81,18 @@ const assess = (
   });
 
 describe("commercial quotation preparation", () => {
+  it.each(["paid", "unknown", undefined] as const)(
+    "zero budget rejects %s access even with other permissions",
+    (cost) => {
+      expect(() =>
+        prepareCommercialPrice(
+          row(),
+          { ...grant(), accessCost: cost } as PriceRights,
+          options,
+        ),
+      ).toThrow("free_source_required");
+    },
+  );
   it.each([
     { automatedCollection: false },
     { privateDisplay: false },
@@ -130,6 +143,35 @@ describe("commercial quotation preparation", () => {
     expect(() =>
       prepareCommercialPrice(
         row("a", { validUntil: "2026-12-01T11:00:00Z" }),
+        grant(),
+        options,
+      ),
+    ).toThrow();
+  });
+  it("distinguishes a still-effective monthly commercial assessment from monthly statistics", () => {
+    const monthly = row("a", {
+      observedOn: "2026-11-05",
+      observedAt: "2026-11-05T08:00:00Z",
+      publishedAt: "2026-11-05T08:05:00Z",
+      receivedAt: "2026-12-01T11:00:00Z",
+      validUntil: "2026-12-05T08:00:00Z",
+      publicationIntervalHours: 30 * 24,
+      scheduleEvidenceUrl:
+        "https://example.test/TEST_ONLY_PUBLICATION_CALENDAR",
+    });
+    expect(prepareCommercialPrice(monthly, grant(), options).observedOn).toBe(
+      "2026-11-05",
+    );
+    expect(() =>
+      prepareCommercialPrice(
+        { ...monthly, scheduleEvidenceUrl: undefined },
+        grant(),
+        options,
+      ),
+    ).toThrow("stale_or_invalid_commercial_date");
+    expect(() =>
+      prepareCommercialPrice(
+        { ...monthly, kind: "monthly_statistic" },
         grant(),
         options,
       ),
@@ -504,5 +546,11 @@ describe("ALFA-MA-2 experimental assessment", () => {
     ]);
     expect(result.minimum).toBeNull();
     expect(result.maximum).toBeNull();
+    const report = assess();
+    expect(report.inputs?.[0]).toMatchObject({
+      original: { mean: 150, unit: "kg" },
+      normalized: { mean: 150, unit: "kg" },
+      transformations: ["mass_unit_to_kg"],
+    });
   });
 });

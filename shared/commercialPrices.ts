@@ -22,6 +22,8 @@ export interface PriceRights {
   sourceId: string;
   /** Analyst-confirmed upstream independence group; mirrors must share this ID. */
   publisherId: string;
+  /** Zero-budget policy: payment, billing activation and unknown access costs are excluded. */
+  accessCost: "free" | "paid" | "unknown";
   evidenceUrl: string;
   automatedCollection: boolean;
   privateDisplay: boolean;
@@ -60,6 +62,8 @@ export interface CommercialObservation {
   /** Derived from the publisher's documented schedule, including its non-publication days. */
   validUntil: string;
   publicationIntervalHours: number;
+  /** Required for a commercial assessment published less frequently than weekly. */
+  scheduleEvidenceUrl?: string;
   vatRate?: number;
   vatEvidenceUrl?: string;
   representation: "original" | "publisher_export_conversion";
@@ -173,6 +177,7 @@ export function prepareCommercialPrice(
     fx?: DatedFx;
   },
 ): PreparedCommercialPrice {
+  if (rights?.accessCost !== "free") throw Error("free_source_required");
   if (
     !row ||
     !rights ||
@@ -229,8 +234,11 @@ export function prepareCommercialPrice(
     !Number.isFinite(row.publicationIntervalHours) ||
     !(
       row.publicationIntervalHours >= 1 &&
-      row.publicationIntervalHours <= 24 * 7
+      row.publicationIntervalHours <= 24 * 35
     ) ||
+    (row.publicationIntervalHours > 24 * 7 &&
+      (row.kind !== "published_assessment" ||
+        !https(row.scheduleEvidenceUrl ?? ""))) ||
     Date.parse(row.validUntil) - Date.parse(row.observedAt) >
       row.publicationIntervalHours * 3600000
   )
@@ -544,6 +552,28 @@ export function assessCommercialSources(
       publisherId: r.row.observation.publisherId,
       url: r.row.observation.sourceUrl,
       weight: r.weight / weight,
+      observedAt: r.row.observation.observedAt,
+      kind: r.row.observation.kind,
+      original: {
+        minimum: r.row.observation.minimum,
+        maximum: r.row.observation.maximum,
+        mean: r.row.observation.mean,
+        currency: r.row.observation.currency,
+        unit: r.row.observation.unit,
+        massBasis: r.row.observation.spec.massBasis,
+        taxStatus: r.row.observation.spec.taxStatus,
+      },
+      normalized: {
+        minimum: r.row.minimum,
+        maximum: r.row.maximum,
+        mean: r.row.mean,
+        currency: r.row.currency,
+        unit: r.row.unit,
+        massBasis: r.row.spec.massBasis,
+        taxStatus: r.row.spec.taxStatus,
+      },
+      fx: r.row.fx,
+      transformations: r.row.transformations,
     })),
     accuracyAgainstArgus: "not_established" as const,
     confidence: "provisional_unvalidated" as const,
