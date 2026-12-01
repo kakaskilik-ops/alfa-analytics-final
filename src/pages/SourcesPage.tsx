@@ -1,3 +1,4 @@
+import SourceControl from "@/components/market/SourceControl";
 import AutomationStatus from "@/components/market/AutomationStatus";
 import CoverageMatrix from "@/components/market/CoverageMatrix";
 import { fetchNewsSources } from "@/services/news";
@@ -94,6 +95,7 @@ export default function SourcesPage({ liveData, updatedAt }: SourcesPageProps) {
 
   return (
     <>
+      <SourceControl />
       <PageHeader
         title="Источники данных"
         description="Сравнение подключённых источников, матрица покрытия металлов и мониторинг сбора данных."

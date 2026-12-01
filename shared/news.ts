@@ -184,3 +184,39 @@ export async function newsFingerprint(
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
 }
+
+/** Official GOV.UK Search API, OGL metadata only. Collections are not treated as market events. */
+export function adaptGovUkNews(text: string): string {
+  const payload = JSON.parse(text);
+  if (!Array.isArray(payload?.results) || payload.results.length > 100)
+    throw Error("invalid_govuk_feed");
+  const formats = new Set([
+    "news_story",
+    "press_release",
+    "guidance",
+    "policy_paper",
+    "research",
+    "detailed_guide",
+    "notice",
+  ]);
+  return JSON.stringify({
+    items: payload.results
+      .filter((r: Record<string, unknown>) => formats.has(String(r.format)))
+      .flatMap((r: Record<string, unknown>) => {
+        if (
+          typeof r.link !== "string" ||
+          !r.link.startsWith("/government/") ||
+          r.link.includes("\\")
+        )
+          return [];
+        return [
+          {
+            title: r.title,
+            url: "https://www.gov.uk" + r.link,
+            date_published: r.public_timestamp,
+            content_text: r.description,
+          },
+        ];
+      }),
+  });
+}

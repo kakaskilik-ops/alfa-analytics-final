@@ -18,6 +18,7 @@ import {
   modelConfigurations,
 } from "./freeModels.ts";
 import { evidenceFingerprint } from "./marketEvidence.ts";
+import { professionalSchema } from "./professionalSchema.ts";
 export { ModelError, modelConfigurations, renderVerifiedReport };
 export async function analyseVerifiedFacts(
   db: SupabaseClient,
@@ -44,13 +45,13 @@ export async function analyseVerifiedFacts(
     primary.provider,
     primary.model,
     ...(args.analytics
-      ? ["professional-v3.3", stableAnalytics(args.analytics)]
+      ? ["professional-v6-strict", stableAnalytics(args.analytics)]
       : []),
   ];
   const hash = await evidenceFingerprint(
     args.facts,
     args.automatic
-      ? ["automatic", ...route]
+      ? ["automatic", ...route] // Daily/weekly schedules reuse an identical verified data window.
       : [
           "manual",
           ...route,
@@ -148,25 +149,78 @@ export async function analyseVerifiedFacts(
       delete schema.scenarios;
     }
     const prompt = {
-      schema,
+      schema: args.analytics ? undefined : schema,
       question: args.question,
-      scope: args.scope,
+      scope: args.analytics
+        ? {
+            period: args.analytics.window.period,
+            region:
+              args.scope &&
+              typeof args.scope === "object" &&
+              "region" in args.scope
+                ? args.scope.region
+                : null,
+          }
+        : args.scope,
       conversation: args.messages
         ?.slice(-4)
         .map((m) => ({ ...m, content: m.content.slice(0, 400) })),
       analytics: args.analytics
         ? buildAnalysisPacket(args.analytics, args.facts)
         : undefined,
+      observedSignals: args.analytics
+        ? {
+            priceColumns: [
+              "metal",
+              "currentCount",
+              "previousCount",
+              "endpointDirection",
+              "volatilityDirection",
+            ],
+            prices: args.analytics.prices.map((s) => [
+              s.metalId,
+              s.current.length,
+              s.previous.length,
+              s.currentMetrics.change === null
+                ? "unavailable"
+                : s.currentMetrics.change > 0
+                  ? "up"
+                  : s.currentMetrics.change < 0
+                    ? "down"
+                    : "flat",
+              s.currentMetrics.monthlyVolatilityPct === null ||
+              s.previousMetrics.monthlyVolatilityPct === null
+                ? "unavailable"
+                : s.currentMetrics.monthlyVolatilityPct >
+                    s.previousMetrics.monthlyVolatilityPct
+                  ? "up"
+                  : s.currentMetrics.monthlyVolatilityPct <
+                      s.previousMetrics.monthlyVolatilityPct
+                    ? "down"
+                    : "flat",
+            ]),
+            comparableHistoricalTradePairs: args.analytics.trade.filter(
+              (t) => t.comparisonYear !== null,
+            ).length,
+            wholeAnnualTradeRowsInsideWindow: args.analytics.trade.filter(
+              (t) => t.relation === "current",
+            ).length,
+            worldTradeCoverageComplete: false,
+          }
+        : undefined,
       facts: args.analytics ? undefined : [...args.facts],
     };
     const analyticalInstructions = args.analytics
-      ? `Изучи ВСЕ current/previous точки series, metricFacts, tradeComparability, newsCausality. При словарном формате используй объявления columns/metricTypes.
+      ? `Изучи ВСЕ current/previous точки series, metricFacts, tradeComparability, newsCausality. При табличном формате используй seriesColumns, metricGroupColumns, metricFactColumns, tradeGroupColumns, tradeColumns и tradeMetricTypes: каждая группа trade дополняется tradeDefaults; values — CSV-строки по tradeColumns. Все исходные финансовые значения сохранены.
 Верни summary, interpretations, risks, limitations, conclusion. selectedFactIds и scenarios строит сервер, не возвращай их.
 Три interpretations: section dynamics, trade, factors; правильные factIds. Не пиши английские sections в прозе.
 Dynamics: различай первое/последнее, средние двух окон и концовые наблюдения; месячный ориентир не спот. Рост волатильности допустим только при превышении предыдущего значения.
 Если hasComparableYearPairs=false, динамика торговли НЕ УСТАНОВЛЕНА: нигде не утверждай рост/снижение потоков. Страны не временной ряд. Год вне окна — фон. Не заявляй мировое лидерство.
 Factors — явно гипотезы. Заголовки не доказывают расширение мощностей или причинный эффект; отраслевые новости не прямые новости выбранного металла. Нет балансов спроса/предложения — не объявляй дефицит или усиление спроса.
-Русская проза без чисел/URL/процентов, ссылки только factIds. Summary не короче восьмидесяти символов, conclusion не короче ста. Два риска, три ограничения. Без советов продолжить наблюдение. Не отрицай имеющуюся историю.`
+Во ВСЕХ строках запрещены цифры и календарные годы, даже взятые из входа. Пример: пиши «последний доступный год», никогда не пиши год цифрами. Ссылки только в factIds, никогда внутри text.
+Не отрицай сопоставимые пары годовой торговли, если hasComparableYearPairs=true: наличие пары прошлых лет и отсутствие полного годового ряда внутри запрошенного окна — разные ограничения. Не пересказывай отраслевые заголовки как доказанные планы расширения мощностей меди.
+observedSignals рассчитаны сервером. Не называй волатильность умеренной, высокой или низкой: нет калиброванной шкалы. Допустимо сравнить два окна, если volatilityDirection не unavailable. При наличии исторических пар торговли прямо укажи это; их нельзя считать полным мировым оборотом или полным покрытием запрошенного окна.
+Summary не короче восьмидесяти символов, conclusion не короче ста. Пиши кратко: до двух предложений в каждом поле, два риска, три ограничения. Не употребляй в прозе слова «процент» и «вероятность», даже в отрицании: соответствующие показатели выводит сервер. В conclusion сформулируй именно вывод по данным, без советов «продолжайте мониторинг», «соберите больше информации», «требуется дальнейшее наблюдение». Не отрицай имеющуюся историю.`
       : "";
     const messages = [
       {
@@ -187,26 +241,34 @@ Factors — явно гипотезы. Заголовки не доказыва�
       prompt.facts!.pop();
       messages[1].content = JSON.stringify(prompt);
     }
+    const outputSchema = args.analytics ? professionalSchema() : undefined;
     const modelInputBytes = new TextEncoder().encode(
-      JSON.stringify(messages),
+      JSON.stringify(messages) +
+        (outputSchema ? JSON.stringify(outputSchema) : ""),
     ).length;
     if (modelInputBytes > (args.analytics ? 24000 : 15000))
       throw new ModelError("context_too_large", String(modelInputBytes));
-    const result = await generateFreeReport(messages, async () => {
-      const limit = Number(Deno.env.get("AI_FREE_REQUESTS_PER_DAY") ?? 20);
-      const { data: allowed, error } = await db.rpc("reserve_free_ai_call", {
-        p_daily_limit: Number.isFinite(limit)
-          ? Math.min(Math.max(limit, 1), 40)
-          : 20,
-        p_minute_limit: 4,
-      });
-      if (error || !allowed) return false;
-      const { data: tokens, error: tokenError } = await db.rpc(
-        "reserve_ai_tokens",
-        { p_tokens: 16000, p_limit: 160000 },
-      );
-      return !tokenError && tokens === true;
-    });
+    const result = await generateFreeReport(
+      messages,
+      async () => {
+        const limit = Number(Deno.env.get("AI_FREE_REQUESTS_PER_DAY") ?? 20);
+        const { data: allowed, error } = await db.rpc("reserve_free_ai_call", {
+          p_daily_limit: Number.isFinite(limit)
+            ? Math.min(Math.max(limit, 1), 40)
+            : 20,
+          p_minute_limit: 4,
+        });
+        if (error || !allowed) return false;
+        const { data: tokens, error: tokenError } = await db.rpc(
+          "reserve_ai_tokens",
+          { p_tokens: 16000, p_limit: 160000 },
+        );
+        return !tokenError && tokens === true;
+      },
+      fetch,
+      outputSchema,
+      args.analytics && args.analytics.metals.length > 1 ? 1600 : 2200,
+    );
     args.onModelDraft?.(result.content, {
       finishReason: result.finishReason,
       outputTokens: result.outputTokens,
@@ -230,6 +292,20 @@ Factors — явно гипотезы. Заголовки не доказыва�
       if (args.analytics)
         validateProfessionalDraft(draft, args.facts, args.analytics);
     } catch (e) {
+      // Only fixed validator codes and bounded completion metadata; never model text or credentials.
+      console.error(
+        JSON.stringify({
+          event: "market_ai_validation_failed",
+          reason:
+            e instanceof Error && /^[a-z_]{1,80}$/.test(e.message)
+              ? e.message
+              : "invalid_json_or_draft",
+          finishReason: result.finishReason === "length" ? "length" : "other",
+          outputTokens: Number.isFinite(result.outputTokens)
+            ? result.outputTokens
+            : null,
+        }),
+      );
       throw new ModelError(
         "unverified_model_response",
         JSON.stringify({
@@ -279,6 +355,13 @@ Factors — явно гипотезы. Заголовки не доказыва�
       const { error } = await db.from("market_ai_reports").upsert(
         {
           evidence_hash: hash,
+          cadence:
+            args.scope &&
+            typeof args.scope === "object" &&
+            "cadence" in args.scope &&
+            args.scope.cadence === "weekly"
+              ? "weekly"
+              : "daily",
           report,
           provider: report.provider,
           model: report.model,

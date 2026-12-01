@@ -39,6 +39,8 @@ export async function generateFreeReport(
   messages: { role: string; content: string }[],
   reserve: () => Promise<boolean>,
   fetcher: typeof fetch = fetch,
+  responseSchema?: Record<string, unknown>,
+  maxOutputTokens = 2200,
 ): Promise<{
   content: string;
   provider: string;
@@ -74,9 +76,27 @@ export async function generateFreeReport(
             model: c.model,
             messages,
             temperature: 0.15,
-            max_tokens: c.provider === "groq" ? 3200 : 2200,
+            max_tokens: Math.max(
+              512,
+              Math.min(
+                2200,
+                Number.isFinite(maxOutputTokens)
+                  ? Math.floor(maxOutputTokens)
+                  : 2200,
+              ),
+            ),
             ...(c.provider === "groq" ? { reasoning_effort: "low" } : {}),
-            response_format: { type: "json_object" },
+            response_format:
+              c.provider === "groq" && responseSchema
+                ? {
+                    type: "json_schema",
+                    json_schema: {
+                      name: "verified_market_analysis",
+                      strict: true,
+                      schema: responseSchema,
+                    },
+                  }
+                : { type: "json_object" },
             ...(c.provider === "openrouter"
               ? {
                   provider: {

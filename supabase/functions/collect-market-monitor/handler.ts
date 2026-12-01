@@ -3,6 +3,7 @@ import { limitedText } from "../_shared/network.ts";
 import {
   MONITOR_SOURCES,
   monitorRequest,
+  nextTedCursor,
   parseTed,
   parseUsaspending,
   parseContractsFinderRelease,
@@ -139,8 +140,12 @@ export async function handler(req: Request) {
           request.body,
         );
       let older: unknown = null;
-      if (source.id !== "contracts-finder" && backfillPage > 1) {
-        if (source.id === "ted" && backfillPage > 250)
+      if (
+        source.id !== "contracts-finder" &&
+        (backfillPage > 1 ||
+          (source.id === "ted" && typeof cursor.before === "string"))
+      ) {
+        if (source.id === "ted" && backfillPage > 750)
           throw new MonitorSourceError(
             "monitor_ted_page_limit_requires_partition",
           );
@@ -161,14 +166,9 @@ export async function handler(req: Request) {
           ...(older ? array(record(older).notices) : []),
         ];
         parsed = [...parseTed(payload), ...(older ? parseTed(older) : [])];
-        const total = Number(data.totalNoticeCount);
-        const page = backfillPage;
-        cursor =
-          array(record(older ?? payload).notices).length === 20 &&
-          (!Number.isFinite(total) || total > page * 20)
-            ? { page: page + 1 }
-            : { page: 1 };
-        if (cursor.page !== 1) status = "partial";
+        cursor = nextTedCursor(older ?? payload, cursor);
+        if (cursor.page !== 1 || typeof cursor.before === "string")
+          status = "partial";
       } else if (source.id === "usaspending") {
         const data = record(payload);
         records = [

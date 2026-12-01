@@ -11,8 +11,11 @@ export default defineConfig({
     screenshot: "only-on-failure",
     viewport: { width: 1440, height: 1000 },
     launchOptions: {
-      executablePath: process.env.CHROMIUM_PATH,
-      args: ["--no-sandbox"],
+      executablePath:
+        process.env.BROWSER_ENGINE === "firefox"
+          ? undefined
+          : process.env.CHROMIUM_PATH,
+      args: process.env.BROWSER_ENGINE === "firefox" ? [] : ["--no-sandbox"],
     },
   },
   webServer: [
@@ -25,6 +28,16 @@ export default defineConfig({
     {
       command: "npm run dev -- --host 127.0.0.1 --port 5183 --strictPort",
       url: "http://127.0.0.1:5183",
+      reuseExistingServer: false,
+      env: {
+        VITE_SUPABASE_URL: "http://127.0.0.1:54321",
+        VITE_SUPABASE_ANON_KEY: "sb_publishable_test_fixture",
+      },
+    },
+    {
+      command:
+        "npx vite build --outDir work/browser-production && npx vite preview --outDir work/browser-production --host 127.0.0.1 --port 5184 --strictPort",
+      url: "http://127.0.0.1:5184",
       reuseExistingServer: false,
       env: {
         VITE_SUPABASE_URL: "http://127.0.0.1:54321",

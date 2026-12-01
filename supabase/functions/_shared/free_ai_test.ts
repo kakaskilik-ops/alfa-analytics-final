@@ -322,8 +322,9 @@ Deno.test(
   "evidence uses full available period endpoints and cache ignores retrieval-only changes",
   async () => {
     const { createClient } = await import("npm:@supabase/supabase-js@2.57.4");
-    const { buildMarketEvidence, evidenceFingerprint } =
-      await import("./marketEvidence.ts");
+    const { buildMarketEvidence, evidenceFingerprint } = await import(
+      "./marketEvidence.ts"
+    );
     const { parseAiInput } = await import("./analysis.ts");
     const db = createClient("https://test.supabase.co", "TEST_ONLY", {
       global: {
@@ -397,7 +398,7 @@ Deno.test(
             body.model === "openai/gpt-oss-120b" &&
               body.reasoning_effort === "low" &&
               body.response_format.type === "json_object" &&
-              body.max_tokens === 3200,
+              body.max_tokens === 2200,
           );
           return Response.json({
             model: body.model,
@@ -536,8 +537,9 @@ Deno.test(
           });
           if (!token) {
             const { issueGuestChallenge } = await import("./guestAccess.ts");
-            const { solveGuestProof } =
-              await import("../../../shared/guestProof.ts");
+            const { solveGuestProof } = await import(
+              "../../../shared/guestProof.ts"
+            );
             const c = await issueGuestChallenge(r, "TEST_SERVER", raw);
             r.headers.set("x-ai-challenge", c.token);
             r.headers.set("x-ai-proof", String(await solveGuestProof(c.token)));
@@ -583,10 +585,12 @@ Deno.test(
         SUPABASE_SERVICE_ROLE_KEY: "TEST_SERVER",
       },
       async () => {
-        const { issueGuestChallenge, verifyGuestChallenge } =
-          await import("./guestAccess.ts");
-        const { solveGuestProof } =
-          await import("../../../shared/guestProof.ts");
+        const { issueGuestChallenge, verifyGuestChallenge } = await import(
+          "./guestAccess.ts"
+        );
+        const { solveGuestProof } = await import(
+          "../../../shared/guestProof.ts"
+        );
         const raw = JSON.stringify({
             question: "Проанализируй медь",
             metalIds: ["copper"],
@@ -657,4 +661,52 @@ Deno.test(
       assert(foreign.status === 403);
       await foreign.body?.cancel();
     }),
+);
+
+Deno.test(
+  "professional Groq calls use strict JSON schema while preserving the same quota reservation",
+  () =>
+    env(
+      {
+        ...base,
+        GROQ_API_KEY: "LOCAL_GROQ_FIXTURE",
+        OPENROUTER_API_KEY: undefined,
+      },
+      async () => {
+        let reserved = 0,
+          calls = 0;
+        const { professionalSchema } = await import("./professionalSchema.ts");
+        const schema = professionalSchema();
+        await generateFreeReport(
+          [{ role: "user", content: "TEST_ONLY" }],
+          async () => {
+            reserved++;
+            return true;
+          },
+          async (_url, init) => {
+            calls++;
+            const body = JSON.parse(String(init?.body));
+            assert(body.model === "openai/gpt-oss-120b");
+            assert(
+              body.response_format.type === "json_schema" &&
+                body.response_format.json_schema.strict === true,
+            );
+            assert(
+              body.response_format.json_schema.schema.$defs.prose.pattern ===
+                "^[^0-9]*$",
+            );
+            assert(
+              body.response_format.json_schema.schema.additionalProperties ===
+                false,
+            );
+            return Response.json({
+              model: body.model,
+              choices: [{ message: { content: "{}" } }],
+            });
+          },
+          schema,
+        );
+        assert(reserved === 1 && calls === 1);
+      },
+    ),
 );

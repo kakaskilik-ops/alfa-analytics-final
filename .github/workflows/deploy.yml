@@ -35,9 +35,29 @@ jobs:
           node scripts/verify-public-env.mjs
           npm run build
 
+      - name: Preserve previous production modules
+        env:
+          NODE_USE_ENV_PROXY: "1"
+        run: |
+          node scripts/preserve-release-assets.mjs
+          node scripts/cache-headers.mjs
+
+      - name: Archive rollback build
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-${{ github.sha }}
+          path: dist/
+          retention-days: 30
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=alfa-analytics-final --branch=main
+
+      - name: Verify published assets
+        env:
+          EXPECTED_RELEASE: ${{ github.sha }}
+          NODE_USE_ENV_PROXY: "1"
+        run: node scripts/verify-release.mjs https://alfammetal.ru
