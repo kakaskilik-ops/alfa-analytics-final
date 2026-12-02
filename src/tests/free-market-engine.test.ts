@@ -26,6 +26,7 @@ const spec: CommercialSpec = {
 };
 function evidence(id: string): CommercialObservation {
   return {
+    marketBasis: "physical",
     id,
     sourceId: id,
     publisherId: id,

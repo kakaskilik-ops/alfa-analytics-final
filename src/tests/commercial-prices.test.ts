@@ -28,6 +28,7 @@ const row = (
   id = "a",
   changes: Partial<CommercialObservation> = {},
 ): CommercialObservation => ({
+  marketBasis: "physical",
   id,
   sourceId: id,
   publisherId: id,

@@ -32,6 +32,7 @@ export interface PriceRights {
   validUntil: string;
 }
 export interface CommercialObservation {
+  marketBasis: "physical" | "futures" | "statistical";
   id: string;
   sourceId: string;
   /** Mirrors, VAT views, currencies and regional copies retain the upstream publisher ID. */
@@ -178,6 +179,8 @@ export function prepareCommercialPrice(
   },
 ): PreparedCommercialPrice {
   if (rights?.accessCost !== "free") throw Error("free_source_required");
+  if (row?.marketBasis !== "physical")
+    throw Error("not_physical_market_evidence");
   if (
     !row ||
     !rights ||
