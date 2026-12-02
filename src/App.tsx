@@ -9,6 +9,7 @@ import MarketPage from "@/pages/MarketPage";
 import MetalsPage from "@/pages/MetalsPage";
 import NewsPage from "@/pages/NewsPage";
 import SourcesPage from "@/pages/SourcesPage";
+import AlfaIndexPage from "@/pages/AlfaIndexPage";
 import MonitorPage from "@/pages/MonitorPage";
 import PrivateSmmData from "@/components/market/PrivateSmmData";
 import Sidebar, { type Section } from "@/components/layout/Sidebar";
@@ -27,6 +28,7 @@ export default function App() {
       "news",
       "monitor",
       "smm",
+      "alfa-index",
     ].includes(location.hash.slice(1))
       ? (location.hash.slice(1) as Section)
       : "market";
@@ -110,26 +112,28 @@ export default function App() {
       />
 
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 md:px-10 md:py-10">
-        <div
-          className="mx-auto max-w-7xl mb-4 flex items-center gap-3 text-xs text-ink-400"
-          role="status"
-        >
-          <span>
-            {loading
-              ? "Загрузка котировок…"
-              : (liveData?.error ??
-                (scopedData?.quotes.size
-                  ? "Данные источников загружены"
-                  : "Нет подтверждённых региональных котировок"))}
-          </span>
-          <button
-            disabled={loading}
-            onClick={refresh}
-            className="text-brand-400 disabled:opacity-40"
+        {section !== "alfa-index" && (
+          <div
+            className="mx-auto max-w-7xl mb-4 flex items-center gap-3 text-xs text-ink-400"
+            role="status"
           >
-            Обновить
-          </button>
-        </div>
+            <span>
+              {loading
+                ? "Загрузка котировок…"
+                : (liveData?.error ??
+                  (scopedData?.quotes.size
+                    ? "Данные источников загружены"
+                    : "Нет подтверждённых региональных котировок"))}
+            </span>
+            <button
+              disabled={loading}
+              onClick={refresh}
+              className="text-brand-400 disabled:opacity-40"
+            >
+              Обновить
+            </button>
+          </div>
+        )}
         {["market", "metals", "analytics"].includes(section) && (
           <MarketControls
             region={region}
@@ -143,6 +147,7 @@ export default function App() {
         )}
 
         <div key={section} className="mx-auto max-w-7xl animate-fade-up">
+          {section === "alfa-index" && <AlfaIndexPage />}
           {section === "news" && <NewsPage />}
           {section === "smm" &&
             (role === "owner" ? (

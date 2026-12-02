@@ -80,3 +80,6 @@ entrypoint = "./functions/collect-data-center/index.ts"
 
 [functions.compute-market-index]
 verify_jwt = false
+
+[functions.compute-alfa-index]
+verify_jwt = false

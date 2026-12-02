@@ -1,0 +1,36 @@
+{
+  "publisher": "BCRPData, Banco Central de Reserva del Perú; underlying Reuters lineage",
+  "capturedAt": "2026-12-02T14:29:09Z",
+  "source": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/cotizaciones-internacionales",
+  "rights": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+  "file": "bcrp-daily.json",
+  "sha256": "c433d7516352d0d8a246c2d550fdfb2ee6716de4df17a7d819999c38d7fc51d6",
+  "records": 126,
+  "productionSeed": false,
+  "note": "Selected fields from 126 real source-backed production observations; test fixture only, no commercial grade/tax/physical-basis validation.",
+  "contracts": {
+    "publisher": "Prozorro public contracting API",
+    "rights": "https://prozorro.gov.ua/openprocurement",
+    "ids": [
+      "2d8fab20be534e75abede143228e6228",
+      "8f07fcfbf8c545f7a45b9ef84a8b5f2d",
+      "6aac18beb74f42ea98b8f7c0c95d52a1"
+    ],
+    "sourceEndpoint": "https://public.api.openprocurement.org/api/2.5/contracts/",
+    "captureDate": "2026-12-02",
+    "productionSeed": false,
+    "note": "Real excerpts: no contacts, addresses, identities or signed-document URLs; unit prices and quantities come from full contracts, not tender summaries."
+  },
+  "fx": {
+    "publisher": "Frankfurter v2 blended reference",
+    "url": "https://api.frankfurter.dev/v2/rates?base=UAH&quotes=USD&from=2026-11-02&to=2026-12-02&expand=providers",
+    "rights": "https://frankfurter.dev/",
+    "productionSeed": false
+  },
+  "contracts.json": {
+    "sha256": "718e3e53f71cf1554183d08f3b5fd2e83074911603dcd557cf0701c68d9a26e7"
+  },
+  "contract-fx.json": {
+    "sha256": "007d30d5a730ba06d0e0724ca49ff79af4014b6dfbcb48ddbcadfba1cb54d69d"
+  }
+}

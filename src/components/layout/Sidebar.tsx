@@ -6,6 +6,7 @@ import {
   Activity,
   Database,
   Radar,
+  ChartNoAxesCombined,
   type LucideIcon,
 } from "lucide-react";
 import Logo from "@/components/brand/Logo";
@@ -20,11 +21,23 @@ export type Section =
   | "analytics"
   | "news"
   | "monitor"
+  | "alfa-index"
   | "smm";
 
-const NAV_ITEMS: { id: Section; label: string; icon: LucideIcon }[] = [
+const NAV_ITEMS: {
+  id: Section;
+  label: string;
+  icon: LucideIcon;
+  subtitle?: string;
+}[] = [
   { id: "market", label: "Главная", icon: TrendingUp },
   { id: "metals", label: "Металлы", icon: Gem },
+  {
+    id: "alfa-index",
+    label: "ALFA INDEX",
+    subtitle: "Собственные рыночные оценки",
+    icon: ChartNoAxesCombined,
+  },
   { id: "analytics", label: "Аналитика", icon: TrendingUp },
   { id: "news", label: "Новости", icon: Activity },
   { id: "monitor", label: "Монитор рынка", icon: Radar },
@@ -51,7 +64,7 @@ export default function Sidebar({ active, onChange }: SidebarProps) {
         className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-visible md:px-4 md:pb-0"
       >
         {NAV_ITEMS.filter((v) => role === "owner" || v.id !== "smm").map(
-          ({ id, label, icon: Icon }) => {
+          ({ id, label, icon: Icon, subtitle }) => {
             const isActive = active === id;
             return (
               <button
@@ -70,7 +83,14 @@ export default function Sidebar({ active, onChange }: SidebarProps) {
                   <span className="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-brand-500 md:block" />
                 )}
                 <Icon className="h-[18px] w-[18px] shrink-0" />
-                <span>{label}</span>
+                <span className="text-left">
+                  {label}
+                  {subtitle && (
+                    <span className="mt-0.5 block text-[10px] font-normal text-ink-400">
+                      {subtitle}
+                    </span>
+                  )}
+                </span>
               </button>
             );
           },
