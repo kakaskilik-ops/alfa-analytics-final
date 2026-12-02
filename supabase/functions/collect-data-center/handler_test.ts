@@ -1,4 +1,5 @@
-import { handler, collectCenterSource } from "./handler.ts";
+import { collectCenterSource, handler } from "./handler.ts";
+import { guideRobotsAllowed } from "./foundry.ts";
 const assert = (v: unknown) => {
   if (!v) throw Error("assertion_failed");
 };
@@ -7,6 +8,102 @@ const json = (v: unknown, status = 200, headers = {}) =>
     status,
     headers: { "Content-Type": "application/json", ...headers },
   });
+Deno.test(
+  "supplier guidance obeys robots and declared FX dates; reads only the fixed route and does not combine futures with cash",
+  async () => {
+    const original = globalThis.fetch,
+      now = Date.parse("2026-12-02T18:00:00Z"),
+      html = await Deno.readTextFile(
+        "tests/fixtures/index4/foundry-guide.html",
+      ),
+      fx = await Deno.readTextFile(
+        "tests/fixtures/index4/foundry-guide-fx.json",
+      );
+    try {
+      const calls: string[] = [];
+      globalThis.fetch = async (input) => {
+        const u = String(input);
+        calls.push(u);
+        if (u.endsWith("/robots.txt")) {
+          return new Response("User-agent: *\nDisallow: /admin");
+        }
+        if (u === "https://www.foundrytradejournal.com/news/metal-prices") {
+          return new Response(html);
+        }
+        if (
+          u ===
+          "https://api.frankfurter.dev/v2/rates?base=GBP&quotes=USD&date=2026-11-16&expand=providers"
+        )
+          return new Response(fx);
+        throw Error("unexpected_network_path");
+      };
+      const a = await collectCenterSource("foundry-guidance", {}, now);
+      assert(
+        a.records.length === 5 &&
+          calls.length === 3 &&
+          a.records.every((r) => !r.isPriceInput),
+      );
+      calls.length = 0;
+      await collectCenterSource("foundry-guidance", a.cursor, now);
+      assert(
+        calls.length === 2 && !calls.some((u) => u.includes("frankfurter")),
+      );
+      assert(!guideRobotsAllowed("User-agent: *\nDisallow: /news/"));
+      assert(
+        guideRobotsAllowed(
+          "User-agent: *\nDisallow: /news/\nAllow: /news/metal-prices",
+        ),
+      );
+      globalThis.fetch = async () =>
+        new Response("User-agent: *\nDisallow: /news/");
+      try {
+        await collectCenterSource("foundry-guidance", {}, now);
+        throw Error("expected_robots_rejection");
+      } catch (e) {
+        assert(
+          e instanceof Error && e.message === "dc_guide_robots_disallowed",
+        );
+      }
+    } finally {
+      globalThis.fetch = original;
+    }
+  },
+);
+Deno.test(
+  "bounded BCRP history backfill preserves the real overlapping observation, is resumable and runs once",
+  async () => {
+    const original = globalThis.fetch,
+      now = Date.parse("2026-12-02T14:00:00Z"),
+      current = await Deno.readTextFile(
+        "tests/fixtures/data-center/bcrp.response",
+      ),
+      earlier = await Deno.readTextFile(
+        "tests/fixtures/index4/bcrp-earlier.response",
+      );
+    try {
+      const calls: string[] = [];
+      globalThis.fetch = async (input) => {
+        const u = String(input);
+        calls.push(u);
+        return new Response(
+          u.includes("/2026-06-05/2026-09-03/") ? earlier : current,
+        );
+      };
+      const a = await collectCenterSource("bcrp", {}, now);
+      assert(
+        a.records.length === 254 &&
+          a.cursor.historyBackfilled === true &&
+          calls.length === 2,
+      );
+      assert(new Set(a.records.map((r) => r.recordKey)).size === 254);
+      calls.length = 0;
+      const b = await collectCenterSource("bcrp", a.cursor, now);
+      assert(b.records.length === 126 && calls.length === 1);
+    } finally {
+      globalThis.fetch = original;
+    }
+  },
+);
 Deno.test(
   "BCRP uses only its official bounded API, preserves full raw warning and never publishes a commercial price",
   async () => {
@@ -21,7 +118,11 @@ Deno.test(
         );
         return new Response(raw);
       };
-      const r = await collectCenterSource("bcrp", {}, now);
+      const r = await collectCenterSource(
+        "bcrp",
+        { historyBackfilled: true },
+        now,
+      );
       assert(
         r.records.length === 126 &&
           r.raw === raw &&
@@ -36,7 +137,7 @@ Deno.test(
           headers: { "Retry-After": "90000" },
         });
       try {
-        await collectCenterSource("bcrp", {}, now);
+        await collectCenterSource("bcrp", { historyBackfilled: true }, now);
         throw Error("should_reject");
       } catch (e) {
         assert(e instanceof Error && e.message === "dc_source_rate_limited");
@@ -105,24 +206,29 @@ Deno.test(
         const u = String(input),
           body = init?.body ? JSON.parse(String(init.body)) : null;
         if (u.endsWith("/rpc/verify_collector_token")) return json(true);
-        if (u.endsWith("/rpc/claim_automation_job"))
+        if (u.endsWith("/rpc/claim_automation_job")) {
           return json("00000000-0000-0000-0000-000000000001");
+        }
         if (u.endsWith("/rpc/finish_automation_job")) {
           finished = true;
           return json(null);
         }
-        if (u.includes("/automation_runs"))
+        if (u.includes("/automation_runs")) {
           return json(init?.method === "POST" ? { id: "TEST_ONLY_RUN" } : null);
-        if (u.endsWith("/rpc/data_center_sync_existing"))
+        }
+        if (u.endsWith("/rpc/data_center_sync_existing")) {
           return json({ "world-bank": { newRevisions: 0 } });
-        if (u.endsWith("/rpc/data_center_claim"))
+        }
+        if (u.endsWith("/rpc/data_center_claim")) {
           return json(
             body.p_source === "ecb"
               ? { token: "TEST_ONLY_LEASE", cursor: {} }
               : null,
           );
-        if (u.startsWith("https://data-api.ecb.europa.eu/"))
+        }
+        if (u.startsWith("https://data-api.ecb.europa.eu/")) {
           return new Response(csv);
+        }
         if (u.endsWith("/rpc/data_center_ingest")) {
           saved =
             body.p_source === "ecb" &&
@@ -163,23 +269,27 @@ Deno.test(
         const u = String(input),
           body = init?.body ? JSON.parse(String(init.body)) : null;
         if (u.endsWith("/rpc/verify_collector_token")) return json(true);
-        if (u.endsWith("/rpc/claim_automation_job"))
+        if (u.endsWith("/rpc/claim_automation_job")) {
           return json("00000000-0000-0000-0000-000000000001");
+        }
         if (u.endsWith("/rpc/finish_automation_job")) return json(null);
-        if (u.includes("/automation_runs"))
+        if (u.includes("/automation_runs")) {
           return json(init?.method === "POST" ? { id: "TEST_ONLY_RUN" } : null);
+        }
         if (u.endsWith("/rpc/data_center_sync_existing")) return json({});
-        if (u.endsWith("/rpc/data_center_claim"))
+        if (u.endsWith("/rpc/data_center_claim")) {
           return json(
             body.p_source === "ecb"
               ? { token: "TEST_ONLY_LEASE", cursor: {} }
               : null,
           );
-        if (u.startsWith("https://data-api.ecb.europa.eu/"))
+        }
+        if (u.startsWith("https://data-api.ecb.europa.eu/")) {
           return new Response("TEST_ONLY_PRIVATE_UPSTREAM_MESSAGE", {
             status: 429,
             headers: { "Retry-After": "7200" },
           });
+        }
         if (u.endsWith("/rpc/data_center_finish")) {
           retried =
             body.p_error === "dc_source_rate_limited" &&

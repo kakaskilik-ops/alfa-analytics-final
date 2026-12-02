@@ -1,15 +1,15 @@
 import { actualAdaptiveInput } from "../../tests/helpers/adaptive-input";
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   aggregateAnchors,
   preliminaryAnchor,
-  selectTimeModel,
   type PriceAnchor,
+  selectTimeModel,
 } from "../../shared/adaptiveIndex";
 import { runMarketEngine4 } from "../../shared/marketEngine4";
 import { parseContract } from "../../shared/prozorroContracts";
-import { parseEurostat, eurostatRequest } from "../../shared/dataCenter";
+import { eurostatRequest, parseEurostat } from "../../shared/dataCenter";
 import { evaluateMarketFactors } from "../../shared/marketFactors";
 const json = (name: string) =>
   JSON.parse(readFileSync(`tests/fixtures/${name}`, "utf8"));
@@ -32,27 +32,35 @@ const anchor = (publisher: string, price: number): PriceAnchor => ({
   kind: "commercial_offer",
 });
 describe("adaptive private valuations without a three-trade admission gate", () => {
-  it("calculates eleven actual product/reference estimates, preserves their source amounts and does not invent alloy prices", () => {
+  it("keeps seven source-backed wholesale/reference estimates and preserves excluded product costs separately", () => {
     const r = runMarketEngine4(actualAdaptiveInput(), now);
-    expect(r.experimentalMetals).toBe(11);
+    expect(r.experimentalMetals).toBe(7);
     expect(r.analyticalMetals).toBe(2);
-    expect(r.preliminaryMetals).toBe(9);
+    expect(r.preliminaryMetals).toBe(5);
     expect(r.validatedMetals).toBe(0);
     const metal = (id: string) => r.metals.find((m) => m.metalId === id)!;
-    expect(metal("niobium").usdKg).toBeCloseTo(5000 * 0.022138, 10);
-    expect(metal("tungsten").usdKg).toBeCloseTo(15480 * 0.022138, 9);
-    expect(metal("tungsten").specification).toContain("лист ВА");
-    expect(metal("chromium").specification).toContain("Порошок");
-    expect(metal("molybdenum").usdKg).toBeCloseTo(99.621, 10);
+    expect(metal("niobium").usdKg).toBeNull();
+    expect(metal("niobium").productCost!.price).toBeCloseTo(
+      5000 * 0.022138,
+      10,
+    );
+    expect(metal("tungsten").productCost!.price).toBeCloseTo(
+      15480 * 0.022138,
+      9,
+    );
+    expect(metal("tungsten").productCost!.specification).toContain("лист ВА");
+    expect(metal("chromium").productCost!.specification).toContain("Порошок");
+    expect(metal("molybdenum").productCost!.price).toBeCloseTo(99.621, 10);
     expect(metal("aluminum").taxStatus).toBe("unknown");
-    for (const id of ["ferromolybdenum", "ferrotungsten"])
-      expect(metal(id).usdKg).toBeNull();
+    for (const id of ["ferromolybdenum", "ferrotungsten"]) {
+      expect(metal(id).usdKg).toBeGreaterThan(0);
+    }
     expect(
       r.metals.every((m) => !m.eligiblePublic && !m.commercialValidated),
     ).toBe(true);
-    expect(metal("niobium").minimum).toBeNull();
-    expect(metal("niobium").maximum).toBeNull();
-    expect(metal("niobium").analytical!.uncertainty).toBe(
+    expect(metal("niobium").productCost!.minimum).toBeNull();
+    expect(metal("niobium").productCost!.maximum).toBeNull();
+    expect(metal("niobium").productCost!.uncertainty).toBe(
       "unidentifiable_from_sparse_prices",
     );
   });
@@ -125,16 +133,19 @@ describe("adaptive private valuations without a three-trade admission gate", () 
         (p) => Date.parse(p.date) - Date.parse(p.trainingEnd) >= 2 * 86400000,
       ),
     ).toBe(true);
-    for (const p of a.replay)
+    for (const p of a.replay) {
       expect(p.actual).toBe(pts.find((r) => r.date === p.date)!.price);
+    }
   });
   it("uses the actual two-month horizon for tin, compares every candidate and never pretends that the monthly forecast is a daily quote", () => {
-    const r = runMarketEngine4(actualAdaptiveInput(), now),
+    const i = actualAdaptiveInput();
+    i.wholesaleGuidance = [];
+    const r = runMarketEngine4(i, now),
       sn = r.metals.find((m) => m.metalId === "tin")!.analytical!;
     expect(sn.target).toBe("current_month_reference_mean_forecast");
     expect(sn.timeModel!.horizon).toBe(2);
     expect(sn.timeModel!.validation.holdoutRows).toBe(24);
-    expect(sn.timeModel!.validation.candidates).toHaveLength(5);
+    expect(sn.timeModel!.validation.candidates).toHaveLength(6);
     expect(sn.timeModel!.replay.every((p) => p.trainingEnd < p.date)).toBe(
       true,
     );
@@ -142,6 +153,7 @@ describe("adaptive private valuations without a three-trade admission gate", () 
   });
   it("does not turn imports, stock quantities, owner benchmark anchors or missing dated FX into prices", () => {
     const i = actualAdaptiveInput();
+    i.wholesaleGuidance = [];
     i.contracts = i.contracts!.map((c) => ({
       ...c,
       record: {
@@ -192,10 +204,11 @@ it("tests actual ten-year trade factors against prices without turning customs u
     ),
   ).toBe(true);
   const detailed = studies.find((s) => "replay" in s)!;
-  if ("replay" in detailed)
+  if ("replay" in detailed) {
     expect(detailed.replay!.every((r) => r.trainingThrough < r.date)).toBe(
       true,
     );
+  }
   const a = runMarketEngine4(i, now),
     b = runMarketEngine4({ ...i, market: { ...i.market, context: [] } }, now);
   expect(a.metals.map((m) => m.usdKg)).toEqual(b.metals.map((m) => m.usdKg));
@@ -224,17 +237,17 @@ it("keeps historical conversion intact and treats current FX only as an explicit
   let r = runMarketEngine4(i, now).metals.find(
     (m) => m.metalId === "molybdenum",
   )!;
-  expect(r.analytical!.inputs[0].historicalUsdKg).toBeCloseTo(99.513, 10);
-  expect(r.analytical!.inputs[0].conditionalFx).toBe(true);
+  expect(r.productCost!.inputs[0].historicalUsdKg).toBeCloseTo(99.513, 10);
+  expect(r.productCost!.inputs[0].conditionalFx).toBe(true);
   mo.record.normalization.revaluation!.date = "2026-12-03";
   r = runMarketEngine4(i, now).metals.find((m) => m.metalId === "molybdenum")!;
-  expect(r.usdKg).toBeCloseTo(99.513, 10);
+  expect(r.productCost!.price).toBeCloseTo(99.513, 10);
   mo.record.normalization.revaluation!.date = "2026-12-02";
   mo.record.normalization.usdPerKg = null;
   mo.record.normalization.fx = null;
   r = runMarketEngine4(i, now).metals.find((m) => m.metalId === "molybdenum")!;
-  expect(r.usdKg).toBeCloseTo(99.621, 10);
-  expect(r.analytical!.inputs[0].historicalUsdKg).toBeUndefined();
+  expect(r.productCost!.price).toBeCloseTo(99.621, 10);
+  expect(r.productCost!.inputs[0].historicalUsdKg).toBeUndefined();
 });
 it("keeps Eurostat semantic observations stable across overlapping query windows and dataset-only timestamp updates", () => {
   const body = json("data-center/eurostat.json"),

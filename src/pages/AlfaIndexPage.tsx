@@ -7,8 +7,8 @@ import { supabase } from "@/lib/supabase";
 import { METALS } from "@/data/metals";
 import { ESTIMATE_LABELS } from "../../shared/adaptiveIndex";
 import type {
-  runMarketEngine4,
   IndexHistory,
+  runMarketEngine4,
 } from "../../shared/marketEngine4";
 type Report = ReturnType<typeof runMarketEngine4>;
 const names = new Map(METALS.map((m) => [m.id, m.nameRu]));
@@ -52,9 +52,38 @@ export default function AlfaIndexPage() {
     </>
   );
 }
+type IndexAutomation = {
+  checkedAt: string;
+  state: {
+    enabled: boolean;
+    minIntervalSeconds: number;
+    lastStartedAt: string | null;
+    nextAllowedAt: string | null;
+    leaseUntil: string | null;
+  } | null;
+  runs: {
+    started_at: string;
+    finished_at: string | null;
+    status: string;
+    rows_written: number;
+    error_code: string | null;
+  }[];
+  latestReport: {
+    savedAt: string;
+    calculatedAt: string;
+    revision: string;
+    calculatedMetals: number;
+  } | null;
+};
+const localTime = (s?: string | null) =>
+  s && Number.isFinite(Date.parse(s))
+    ? new Date(s).toLocaleString("ru-RU", { timeZone: "Europe/Moscow" }) +
+      " МСК"
+    : "Нет данных";
 function OwnerIndex() {
   const requestId = useRef(0);
   const [report, setReport] = useState<Report | null>(null),
+    [automation, setAutomation] = useState<IndexAutomation | null>(null),
     [history, setHistory] = useState<IndexHistory[]>([]),
     [selected, setSelected] = useState("copper"),
     [state, setState] = useState("loading"),
@@ -85,7 +114,10 @@ function OwnerIndex() {
         )
         .order("generated_at", { ascending: false })
         .limit(300),
-    ]).then(([r, h]) => {
+      supabase.functions.invoke("owner-operations", {
+        body: { action: "indexStatus" },
+      }),
+    ]).then(([r, h, a]) => {
       if (request !== requestId.current) return;
       if (r.error) {
         setError("Сохранённый расчёт пока недоступен. Повторите загрузку.");
@@ -102,10 +134,16 @@ function OwnerIndex() {
           : null,
       );
       setHistory(Array.isArray(h.data) ? (h.data as IndexHistory[]) : []);
-      if (h.error)
+      setAutomation(
+        !a.error && a.data && Array.isArray(a.data.runs)
+          ? (a.data as IndexAutomation)
+          : null,
+      );
+      if (h.error) {
         setError(
           "Историю расчётов не удалось загрузить. Последний результат доступен отдельно.",
         );
+      }
       setState("ready");
     });
   }, [selected]);
@@ -121,8 +159,9 @@ function OwnerIndex() {
       h.metal_id === selected &&
       h.series_key === metal?.seriesKey &&
       h.model_version === report?.revision,
-  ))
+  )) {
     if (!dedup.has(h.calculated_on)) dedup.set(h.calculated_on, h);
+  }
   const points = [...dedup.values()]
     .filter((h) => h.usd_kg !== null)
     .sort((a, b) => a.calculated_on.localeCompare(b.calculated_on))
@@ -149,6 +188,8 @@ function OwnerIndex() {
           Собственные расчёты на основе ценовых наблюдений. Для предварительной
           оценки не требуются три физические сделки. Спецификации и налоговый
           базис сохраняются; предварительные результаты доступны только вам.
+          Региональные ориентиры и стоимость конкретных изделий разделены.
+          Подтверждённая средняя цена мирового рынка пока не установлена.
         </p>
         {state === "loading" && <p className="mt-3">Загрузка…</p>}
         {!!error && (
@@ -180,7 +221,7 @@ function OwnerIndex() {
               {new Date(report.generatedAt).toLocaleString("ru-RU", {
                 timeZone: "Europe/Moscow",
               })}{" "}
-              МСК. Целевая точность 1–5% относительно Argus пока не
+              МСК. Целевая точность 3–5% относительно Argus пока не
               подтверждена.
             </p>
             <div className="mt-4 overflow-x-auto">
@@ -247,6 +288,58 @@ function OwnerIndex() {
           </>
         )}
       </Panel>
+      <Panel className="p-5 text-sm" data-testid="index-automation-status">
+        <h3 className="font-semibold">Автоматический расчёт</h3>
+        <p className="mt-2 text-ink-400">
+          План: ежедневно в 21:50 МСК. Фактический результат проверяется по
+          журналу расчётов.
+        </p>
+        {automation ? (
+          <>
+            <p className="mt-2">
+              Задание: {automation.state?.enabled ? "включено" : "выключено"}.
+              Последний успешный расчёт:{" "}
+              {localTime(
+                automation.runs.find((r) => r.status === "success")
+                  ?.finished_at,
+              )}
+              .
+            </p>
+            <p className="mt-2">
+              Последний запрос:{" "}
+              {automation.runs[0]
+                ? ({
+                    success: "успешно",
+                    partial: "частично",
+                    started: "выполняется",
+                    skipped: "пропущен",
+                    error: "ошибка",
+                  }[automation.runs[0].status] ?? automation.runs[0].status)
+                : "не зафиксирован"}{" "}
+              · {localTime(automation.runs[0]?.started_at)}.
+            </p>
+            {automation.runs[0]?.status === "skipped" && (
+              <p className="mt-2 text-amber-300">
+                Расчёт не выполнялся: действует интервал, задание выключено либо
+                уже выполняется. Следующий разрешённый запуск:{" "}
+                {localTime(automation.state?.nextAllowedAt)}. Пропущенный запрос
+                не считается успешным пересчётом.
+              </p>
+            )}
+            <p className="mt-2 text-xs text-ink-400">
+              Последний отчёт сохранён:{" "}
+              {localTime(automation.latestReport?.savedAt)}. Отдельное
+              сохранение отчёта при выпуске не подтверждает плановый запуск этой
+              версии.
+            </p>
+          </>
+        ) : (
+          <p className="mt-2 text-ink-400">
+            Статус журнала временно недоступен. Сохранённые результаты показаны
+            отдельно.
+          </p>
+        )}
+      </Panel>
       {metal && (
         <>
           <Panel className="p-5 text-sm">
@@ -274,7 +367,11 @@ function OwnerIndex() {
               {metal.calculatedOn}. Основание:{" "}
               {metal.sourceAsOf ?? "недостаточно данных"}.
               {metal.sourceAsOf &&
-                ` Возраст основания: ${Math.round((Date.parse(metal.calculatedOn) - Date.parse(metal.sourceAsOf)) / 86400000)} дней; дата расчёта не делает старое наблюдение сегодняшней сделкой.`}
+                ` Возраст основания: ${Math.round(
+                  (Date.parse(metal.calculatedOn) -
+                    Date.parse(metal.sourceAsOf)) /
+                    86400000,
+                )} дней; дата расчёта не делает старое наблюдение сегодняшней сделкой.`}
             </p>
             <p className="mt-2">
               {typeof metal.specification === "string"
@@ -346,6 +443,52 @@ function OwnerIndex() {
               модели не смешивается.
             </p>
           </Panel>
+          {metal.productCost && (
+            <Panel className="p-5 text-sm" data-testid="index-product-cost">
+              <h3 className="font-semibold">
+                Стоимость конкретного изделия — исключена из оценки оптового
+                рынка
+              </h3>
+              <p className="mt-2">
+                {fmt(metal.productCost.price)} USD/кг ·{" "}
+                {metal.productCost.specification}. Дата основания:{" "}
+                {metal.productCost.sourceAsOf}.
+                {metal.productCost.taxStatus === "excluded"
+                  ? " Без НДС."
+                  : " НДС не установлен."}
+              </p>
+              <p className="mt-2 text-amber-300">
+                Малая партия, форма изделия либо неустановленная марка не
+                позволяют считать эту стоимость среднерыночной ценой металла.
+                Исходный договор и прежние расчёты сохранены.
+              </p>
+              {metal.productCost.inputs.map((r) => (
+                <p className="mt-2 text-xs" key={r.id}>
+                  <a
+                    href={r.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-400"
+                  >
+                    Исходный договор · {r.date}
+                  </a>
+                  {r.conditionalFx && (
+                    <>
+                      {" "}
+                      · Условный валютный пересчёт при неизменной цене в UAH.
+                      Исторический USD-эквивалент: {fmt(r.historicalUsdKg)}.
+                    </>
+                  )}
+                  {r.fx && (
+                    <>
+                      {" "}
+                      Курс: {fmt(r.fx.rate, 6)} USD/{r.fx.from} за {r.fx.date}.
+                    </>
+                  )}
+                </p>
+              ))}
+            </Panel>
+          )}
           {metal.analytical && (
             <Panel className="p-5 text-sm">
               <div data-testid="index-adaptive-valuation">
@@ -360,7 +503,9 @@ function OwnerIndex() {
                 <p className="mt-2 text-amber-300">
                   {metal.minimum === null
                     ? "Численный диапазон неопределённости не установлен. Это не означает нулевую ошибку."
-                    : `Расчётный диапазон: ${fmt(metal.minimum)} — ${fmt(metal.maximum)} USD/кг; гарантированная вероятность покрытия не заявляется.`}
+                    : `Расчётный диапазон: ${fmt(metal.minimum)} — ${fmt(
+                        metal.maximum,
+                      )} USD/кг; гарантированная вероятность покрытия не заявляется.`}
                 </p>
                 <ul className="mt-3 list-disc space-y-2 pl-5">
                   {metal.analytical.limitations.map((s, i) => (
@@ -455,6 +600,24 @@ function OwnerIndex() {
                       )}
                       %. Это ошибка относительно ряда источника, не Argus.
                     </p>
+                    {metal.analytical.timeModel.validation.acceptanceRows >
+                      0 && (
+                      <p className="mt-2 text-xs text-ink-400">
+                        Между настройкой и финальным контролем: отдельный допуск
+                        на{" "}
+                        {metal.analytical.timeModel.validation.acceptanceRows}{" "}
+                        наблюдениях, до{" "}
+                        {metal.analytical.timeModel.validation.acceptanceEnd}.
+                        Предложен{" "}
+                        {metal.analytical.timeModel.validation.proposedMethod};{" "}
+                        {metal.analytical.timeModel.validation
+                          .methodUpdateAccepted
+                          ? "допуск пройден либо выбран базовый перенос"
+                          : "улучшение не подтверждено, сохранён базовый перенос"}
+                        . Последний контрольный отрезок не используется для
+                        допуска метода.
+                      </p>
+                    )}
                     <p className="mt-2 text-xs text-ink-400">
                       На независимом проверочном отрезке эмпирический диапазон
                       покрыл{" "}

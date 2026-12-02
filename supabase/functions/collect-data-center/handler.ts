@@ -1,42 +1,46 @@
 import { CenterSourceError } from "./errors.ts";
 import { bcrpRequest, parseBcrp } from "../../../shared/bcrp.ts";
 import { collectProzorro } from "./prozorro.ts";
-import { scheduledJob, JobError } from "../_shared/jobs.ts";
+import { collectFoundry } from "./foundry.ts";
+import { JobError, scheduledJob } from "../_shared/jobs.ts";
 import { fetchFeed, limitedText } from "../_shared/network.ts";
 import {
   BANK_CANADA_URL,
+  type CenterObservation,
+  DATA_CENTER_STAGE,
   ECB_URL,
   eurostatRequest,
   parseBankCanada,
   parseEcb,
   parseEurostat,
   parseTenderRelease,
-  DATA_CENTER_STAGE,
-  type CenterObservation,
 } from "../../../shared/dataCenter.ts";
 import { retryDelay } from "../collect-market-engine/sourceTypes.ts";
 import {
-  STATCAN_META_URL,
-  STATCAN_DATA_URL,
-  statcanRequests,
   parseStatcan,
+  STATCAN_DATA_URL,
+  STATCAN_META_URL,
+  statcanRequests,
 } from "../../../shared/dataCenterStatcan.ts";
 
 export const REMOTE_SOURCES = [
+  "foundry-guidance",
+  "bcrp",
   "eurostat",
   "statcan",
   "bank-canada",
   "ecb",
   "find-a-tender",
   "prozorro",
-  "bcrp",
 ] as const;
 function safeError(e: unknown) {
   if (e instanceof JobError) return e.code;
-  if (e instanceof Error && /^dc_[a-z_]{1,70}$/.test(e.message))
+  if (e instanceof Error && /^dc_[a-z_]{1,70}$/.test(e.message)) {
     return e.message;
-  if (e instanceof Error && ["TimeoutError", "AbortError"].includes(e.name))
+  }
+  if (e instanceof Error && ["TimeoutError", "AbortError"].includes(e.name)) {
     return "dc_source_timeout";
+  }
   return "dc_source_transport_or_validation_failed";
 }
 async function read(url: string, host: string) {
@@ -60,8 +64,9 @@ async function postStatcan(url: string, body: unknown) {
   if (
     u.origin !== "https://www150.statcan.gc.ca" ||
     ![STATCAN_META_URL, STATCAN_DATA_URL].includes(url)
-  )
+  ) {
     throw new CenterSourceError("dc_source_host_rejected");
+  }
   const r = await fetch(url, {
     method: "POST",
     redirect: "error",
@@ -93,22 +98,48 @@ export async function collectCenterSource(
   seen: number;
   cursor: Record<string, unknown>;
 }> {
+  if (id === "foundry-guidance") return collectFoundry(cursor, now);
   if (id === "prozorro") return collectProzorro(cursor, now);
   if (id === "bcrp") {
     const url = bcrpRequest(now),
-      raw = await read(url, "estadisticas.bcrp.gob.pe"),
-      records = parseBcrp(raw, url, now);
-    if (!records.length)
+      raw = await read(url, "estadisticas.bcrp.gob.pe");
+    let records = parseBcrp(raw, url, now),
+      body = raw;
+    if (cursor.historyBackfilled !== true) {
+      const olderUrl = bcrpRequest(now - 90 * 86400000),
+        olderRaw = await read(olderUrl, "estadisticas.bcrp.gob.pe"),
+        older = parseBcrp(olderRaw, olderUrl, now);
+      records = [
+        ...new Map(
+          [...older, ...records].map((r) => [r.recordKey, r]),
+        ).values(),
+      ];
+      body = JSON.stringify({
+        responses: [
+          { url: olderUrl, raw: olderRaw },
+          { url, raw },
+        ],
+      });
+    }
+    if (!records.length) {
       throw new CenterSourceError("dc_source_no_observations");
-    return { url, raw, records, seen: records.length, cursor: {} };
+    }
+    return {
+      url,
+      raw: body,
+      records,
+      seen: records.length,
+      cursor: { historyBackfilled: true },
+    };
   }
   if (id === "eurostat") {
     const url = eurostatRequest(now),
       raw = await read(url, "ec.europa.eu"),
       body = JSON.parse(raw),
       records = parseEurostat(body, url, now);
-    if (!records.length)
+    if (!records.length) {
       throw new CenterSourceError("dc_source_no_observations");
+    }
     return { url, raw, records, seen: records.length, cursor: {} };
   }
   if (id === "statcan") {
@@ -119,8 +150,9 @@ export async function collectCenterSource(
     await new Promise((resolve) => setTimeout(resolve, 1100));
     const data = await postStatcan(STATCAN_DATA_URL, request),
       records = parseStatcan(metadata, data, now);
-    if (!records.length)
+    if (!records.length) {
       throw new CenterSourceError("dc_source_no_observations");
+    }
     return {
       url: STATCAN_DATA_URL,
       raw: JSON.stringify({ metadata, request, data }),
@@ -132,8 +164,9 @@ export async function collectCenterSource(
   if (id === "bank-canada") {
     const raw = await read(BANK_CANADA_URL, "www.bankofcanada.ca"),
       records = parseBankCanada(JSON.parse(raw), BANK_CANADA_URL, now);
-    if (!records.length)
+    if (!records.length) {
       throw new CenterSourceError("dc_source_no_observations");
+    }
     return {
       url: BANK_CANADA_URL,
       raw,
@@ -145,8 +178,9 @@ export async function collectCenterSource(
   if (id === "ecb") {
     const raw = await read(ECB_URL, "data-api.ecb.europa.eu"),
       records = parseEcb(raw, ECB_URL, now);
-    if (!records.length)
+    if (!records.length) {
       throw new CenterSourceError("dc_source_no_observations");
+    }
     return { url: ECB_URL, raw, records, seen: records.length, cursor: {} };
   }
   if (id !== "find-a-tender") throw new CenterSourceError("dc_unknown_source");
@@ -169,8 +203,9 @@ export async function collectCenterSource(
       u.password ||
       u.port ||
       cursor.next.length > 5000
-    )
+    ) {
       throw new CenterSourceError("dc_invalid_cursor");
+    }
     url = u.href;
   }
   const raw = await read(url, first.hostname),
@@ -181,13 +216,16 @@ export async function collectCenterSource(
     !/nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3/.test(
       String(body.license),
     )
-  )
+  ) {
     throw new CenterSourceError("dc_tender_package_schema");
+  }
   const records: CenterObservation[] = body.releases.flatMap(
     (r: Record<string, unknown>) =>
       parseTenderRelease(
         r,
-        `https://www.find-tender.service.gov.uk/Notice/${encodeURIComponent(String(r.id))}`,
+        `https://www.find-tender.service.gov.uk/Notice/${encodeURIComponent(
+          String(r.id),
+        )}`,
         now,
       ),
   );
@@ -200,8 +238,9 @@ export async function collectCenterSource(
       u.username ||
       u.password ||
       u.port
-    )
+    ) {
       throw new CenterSourceError("dc_invalid_cursor");
+    }
   }
   // Save only matched original releases; unrelated contacts/documents are not copied into the center.
   const keys = new Set(

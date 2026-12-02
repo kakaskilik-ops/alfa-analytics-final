@@ -10,6 +10,7 @@ async function scenario(mode: string) {
     ]),
     calls: string[] = [];
   let saved = false;
+  let skippedLogged = false;
   try {
     Deno.env.set("SUPABASE_URL", "https://test.supabase.co");
     Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "TEST_ONLY");
@@ -17,15 +18,24 @@ async function scenario(mode: string) {
       const path = new URL(String(input)).pathname;
       calls.push(path);
       let data: unknown;
-      if (path.endsWith("/verify_collector_token"))
+      if (path.endsWith("/verify_collector_token")) {
         data = mode !== "unauthorized";
-      else if (path.endsWith("/claim_automation_job"))
+      } else if (path.endsWith("/claim_automation_job")) {
         data =
           mode === "cooldown" ? null : "11111111-1111-4111-8111-111111111111";
-      else if (path.endsWith("/finish_automation_job")) data = true;
-      else if (path.endsWith("/automation_runs"))
+      } else if (path.endsWith("/finish_automation_job")) data = true;
+      else if (path.endsWith("/automation_runs")) {
+        if (init?.method === "POST") {
+          const b = JSON.parse(String(init.body));
+          if (b.status === "skipped") {
+            skippedLogged =
+              b.job === "compute-alfa-index" &&
+              b.rows_written === 0 &&
+              b.error_code === "cooldown_disabled_or_running";
+          }
+        }
         data = init?.method === "POST" ? { id: "TEST_ONLY_RUN" } : {};
-      else if (path.endsWith("/alfa_index_inputs"))
+      } else if (path.endsWith("/alfa_index_inputs")) {
         data = {
           market: {
             observedOn: new Date().toISOString().slice(0, 10),
@@ -44,9 +54,9 @@ async function scenario(mode: string) {
           rubFx: null,
           inputRevision: "b".repeat(64),
         };
-      else if (path.endsWith("/alfa_index_reports"))
+      } else if (path.endsWith("/alfa_index_reports")) {
         data = mode === "cached" ? [{ id: "TEST_ONLY_CACHE" }] : [];
-      else if (path.endsWith("/alfa_index_save")) {
+      } else if (path.endsWith("/alfa_index_save")) {
         const b = JSON.parse(String(init?.body));
         saved =
           b.p_report.method === "ALFA-ME-4.0" &&
@@ -56,11 +66,12 @@ async function scenario(mode: string) {
               m.eligiblePublic === false && m.usdKg === null,
           ) &&
           b.p_report.publicPriceWrites === false;
-        if (mode === "save_failure")
+        if (mode === "save_failure") {
           return new Response(
             JSON.stringify({ message: "TEST_ONLY_PRIVATE_DB_DIAGNOSTIC" }),
             { status: 500, headers: { "Content-Type": "application/json" } },
           );
+        }
         data = 1;
       } else throw Error("unexpected_network_path");
       return new Response(JSON.stringify(data), {
@@ -73,7 +84,13 @@ async function scenario(mode: string) {
         headers: { "x-collector-token": "TEST_ONLY" },
       }),
     );
-    return { status: r.status, body: await r.json(), calls, saved };
+    return {
+      status: r.status,
+      body: await r.json(),
+      calls,
+      saved,
+      skippedLogged,
+    };
   } finally {
     globalThis.fetch = original;
     for (const [k, v] of env) {
@@ -90,6 +107,7 @@ Deno.test(
     const b = await scenario("cooldown");
     assert(
       b.status === 202 &&
+        b.skippedLogged &&
         !b.calls.some((p) => p.endsWith("/alfa_index_inputs")),
     );
   },

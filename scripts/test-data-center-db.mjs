@@ -93,7 +93,7 @@ try {
   assert.equal(
     (await db.query("select count(*) n from data_center_source_status")).rows[0]
       .n,
-    139,
+    140,
   );
   assert.equal(
     (await db.query("select count(*) n from data_center_latest")).rows[0].n,

@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-12-02",
+  "productionSeed": false,
+  "files": [
+    {
+      "file": "foundry-guide.html",
+      "sha256": "ac6d15737a4e8678b6e3987ea32344f19e045106f598c4eb2d12cfa234ff0f6f",
+      "url": "https://www.foundrytradejournal.com/news/metal-prices"
+    },
+    {
+      "file": "foundry-guide-fx.json",
+      "sha256": "c485366b6f9fabd7ba47f90a5d65179236214ee0f2a96645cd614d7a697e0fca",
+      "url": "https://api.frankfurter.dev/v2/rates?base=GBP&quotes=USD&date=2026-11-16&expand=providers"
+    },
+    {
+      "file": "bcrp-earlier.response",
+      "sha256": "128e4ab21c471e522da9bc0a64c10ac0cd982818301da57ff72f52122af8ff40",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04701XD-PD04703XD/json/2026-06-05/2026-09-03/esp"
+    }
+  ],
+  "note": "Source-backed factual price ranges, units, suppliers and dates only; not publisher article prose. GBP FX is actual quotation-date conversion. Earlier daily BCRP raw is its official bounded API response."
+}

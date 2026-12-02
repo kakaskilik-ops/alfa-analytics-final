@@ -50,18 +50,30 @@ export async function scheduledJob(
       "verify_collector_token",
       { p_token: req.headers.get("x-collector-token") ?? "" },
     );
-    if (authError || allowed !== true)
+    if (authError || allowed !== true) {
       return reply({ error: "unauthorized" }, 401);
+    }
     const { data: claimed, error: claimError } = await db.rpc(
       "claim_automation_job",
       { p_job: job },
     );
     if (claimError) throw new JobError("job_claim_failed");
-    if (!claimed)
+    if (!claimed) {
+      if (job === "compute-alfa-index") {
+        const skipped = await db.from("automation_runs").insert({
+          job,
+          status: "skipped",
+          rows_written: 0,
+          finished_at: new Date().toISOString(),
+          error_code: "cooldown_disabled_or_running",
+        });
+        if (skipped.error) throw new JobError("index4_skip_log_failed");
+      }
       return reply(
         { status: "skipped", reason: "cooldown_disabled_or_running" },
         202,
       );
+    }
     lease = claimed;
     const { data: run, error: runError } = await db
       .from("automation_runs")
@@ -91,7 +103,7 @@ export async function scheduledJob(
   } catch (error) {
     const code = error instanceof JobError ? error.code : "automation_failed";
     console.error(`${job}:${code}`);
-    if (runId)
+    if (runId) {
       await db
         .from("automation_runs")
         .update({
@@ -100,6 +112,7 @@ export async function scheduledJob(
           finished_at: new Date().toISOString(),
         })
         .eq("id", runId);
+    }
     return reply({ error: code }, 503);
   } finally {
     if (lease) {
@@ -124,18 +137,16 @@ export async function storePayload(
   const hash = [...new Uint8Array(bytes)]
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
-  const { error } = await db
-    .from("ingestion_payloads")
-    .upsert(
-      {
-        source_id: sourceId,
-        source_url: url,
-        content_sha256: hash,
-        raw_text: text,
-        fetched_at: new Date().toISOString(),
-      },
-      { onConflict: "source_id,content_sha256", ignoreDuplicates: true },
-    );
+  const { error } = await db.from("ingestion_payloads").upsert(
+    {
+      source_id: sourceId,
+      source_url: url,
+      content_sha256: hash,
+      raw_text: text,
+      fetched_at: new Date().toISOString(),
+    },
+    { onConflict: "source_id,content_sha256", ignoreDuplicates: true },
+  );
   if (error) throw new JobError("payload_store_failed");
   const { data, error: readError } = await db
     .from("ingestion_payloads")

@@ -8,8 +8,9 @@ export async function handler(req: Request) {
   if (denied) return denied;
   const url = Deno.env.get("SUPABASE_URL"),
     service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !service)
+  if (!url || !service) {
     return json(req, { error: "Сервис управления не настроен." }, 503);
+  }
   const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   if (!token) return json(req, { error: "Войдите как владелец." }, 401);
   const db = serverClient(url, service);
@@ -22,10 +23,16 @@ export async function handler(req: Request) {
     owner.error ||
     !user.data.user ||
     user.data.user.id !== owner.data
-  )
+  ) {
     return json(req, { error: "Операция доступна только владельцу." }, 403);
+  }
   try {
     const body = JSON.parse(await limitedText(new Response(req.body), 65536));
+    if (body.action === "indexStatus") {
+      const r = await db.rpc("alfa_index_automation_status");
+      if (r.error) throw Error("index_status_unavailable");
+      return json(req, r.data);
+    }
     if (body.action === "status") {
       const r = await db.rpc("source_control_snapshot");
       const benchmarks = await db.rpc("benchmark_comparison_inputs");
@@ -46,8 +53,9 @@ export async function handler(req: Request) {
         "generate-market-report-daily",
         "generate-market-report-weekly",
       ];
-      if (!allowed.includes(body.job))
+      if (!allowed.includes(body.job)) {
         return json(req, { error: "Неизвестный сборщик." }, 400);
+      }
       const r = await db.rpc("request_source_sync", { p_job: body.job });
       if (r.error) throw Error("dispatch_failed");
       return json(

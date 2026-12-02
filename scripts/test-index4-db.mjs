@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createMonitorTestDb } from "./monitor-test-db.mjs";
-import { parseBcrp, bcrpRequest } from "../shared/bcrp.ts";
+import { bcrpRequest, parseBcrp } from "../shared/bcrp.ts";
 import { runMarketEngine4 } from "../shared/marketEngine4.ts";
 import { parseContract } from "../shared/prozorroContracts.ts";
+import {
+  FOUNDRY_GUIDE_URL,
+  parseFoundryGuide,
+} from "../shared/wholesaleGuidance.ts";
 import { actualAdaptiveInput } from "../tests/helpers/adaptive-input.ts";
+// Freeze only this isolated fixture database's JS/WASM wall clock; production still uses its real Moscow business date.
+const originalNow = Date.now;
+Date.now = () => Date.parse("2026-12-02T15:00:00Z");
 const db = await createMonitorTestDb(),
   q = (s) => "'" + s.replaceAll("'", "''") + "'";
 try {
@@ -13,7 +20,9 @@ try {
     raw = await readFile("tests/fixtures/data-center/bcrp.response", "utf8"),
     rows = parseBcrp(raw, bcrpRequest(now), now);
   await db.query(
-    `select public.data_center_ingest('bcrp',${q(JSON.stringify(rows))}::jsonb,${q(bcrpRequest(now))},${q(raw)})`,
+    `select public.data_center_ingest('bcrp',${q(
+      JSON.stringify(rows),
+    )}::jsonb,${q(bcrpRequest(now))},${q(raw)})`,
   );
   const contracts = JSON.parse(
       await readFile("tests/fixtures/index4/contracts.json", "utf8"),
@@ -23,7 +32,21 @@ try {
     );
   const contractRows = contracts.flatMap((c) => parseContract(c, fx, now));
   await db.query(
-    `select public.data_center_ingest('prozorro',${q(JSON.stringify(contractRows))}::jsonb)`,
+    `select public.data_center_ingest('prozorro',${q(
+      JSON.stringify(contractRows),
+    )}::jsonb)`,
+  );
+  const guidance = parseFoundryGuide(
+    await readFile("tests/fixtures/index4/foundry-guide.html", "utf8"),
+    JSON.parse(
+      await readFile("tests/fixtures/index4/foundry-guide-fx.json", "utf8"),
+    ),
+    now,
+  );
+  await db.query(
+    `select public.data_center_ingest('foundry-guidance',${q(
+      JSON.stringify(guidance),
+    )}::jsonb)`,
   );
   const input = (await db.query("select public.alfa_index_inputs() v")).rows[0]
     .v;
@@ -35,9 +58,11 @@ try {
     hash = "c".repeat(64),
     save = (h, r) =>
       db.query(
-        `select public.alfa_index_save('${h}',${q(JSON.stringify(r))}::jsonb) n`,
+        `select public.alfa_index_save('${h}',${q(
+          JSON.stringify(r),
+        )}::jsonb) n`,
       );
-  assert.equal(report.experimentalMetals, 4);
+  assert.equal(report.experimentalMetals, 6);
   assert.equal((await save(hash, report)).rows[0].n, 1);
   assert.equal((await save(hash, report)).rows[0].n, 0);
   assert.equal(
@@ -60,7 +85,7 @@ try {
         "select count(*) n from alfa_index_history where usd_kg is not null",
       )
     ).rows[0].n,
-    4,
+    6,
   );
   assert.equal(
     report.metals.find((m) => m.metalId === "molybdenum").minimum,
@@ -68,7 +93,7 @@ try {
   );
   assert.equal(
     report.metals.find((m) => m.metalId === "molybdenum").category,
-    "preliminary",
+    "insufficient",
   );
   const mislabeled = {
     ...report,
@@ -101,7 +126,7 @@ try {
     1,
   );
   const fullReport = runMarketEngine4(actualAdaptiveInput(), now);
-  assert.equal(fullReport.experimentalMetals, 11);
+  assert.equal(fullReport.experimentalMetals, 7);
   assert.equal((await save("f".repeat(64), fullReport)).rows[0].n, 1);
   assert.equal(
     (
@@ -111,7 +136,7 @@ try {
           "') and usd_kg is not null",
       )
     ).rows[0].n,
-    11,
+    7,
   );
   const owner = "11111111-1111-4111-8111-111111111111",
     other = "22222222-2222-4222-8222-222222222222";
@@ -128,11 +153,13 @@ try {
   );
   for (const sql of [
     "select public.alfa_index_inputs()",
+    "select public.alfa_index_automation_status()",
     `select public.alfa_index_save('${hash}','{}'::jsonb)`,
     "select * from analytics_internal.alfa_index_calibration",
     "delete from alfa_index_history",
-  ])
+  ]) {
     await assert.rejects(db.exec(sql));
+  }
   await db.exec(
     `reset role;select set_config('test.uid','${other}',false);set role authenticated;`,
   );
@@ -148,8 +175,9 @@ try {
   await assert.rejects(db.exec("select * from alfa_index_reports"));
   await assert.rejects(db.exec("select * from alfa_index_history"));
   console.log(
-    "PASS ALFA INDEX all-migration compatibility, 126 real daily inputs/eleven real-source estimates, atomic immutable report/13-point history, dedup/fingerprint, failed-publication rollback and owner/other/anon RLS",
+    "PASS ALFA INDEX all-migration compatibility, 126 real daily inputs/seven wholesale/reference estimates plus preserved product costs, atomic immutable report/13-point history, dedup/fingerprint, failed-publication rollback and owner/other/anon RLS",
   );
 } finally {
+  Date.now = originalNow;
   await db.close();
 }

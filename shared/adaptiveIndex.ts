@@ -1,6 +1,8 @@
 /** Private preliminary valuations. No Argus anchors, guessed premiums or tax rates. */
 import { quantile } from "./marketEngine3.ts";
 import type { Engine4Input } from "./marketEngine4.ts";
+import { kalmanLogLevel } from "./kalmanPrice.ts";
+import { FOUNDRY_GUIDE_URL, guideFxRequest } from "./wholesaleGuidance.ts";
 export type EstimateCategory =
   | "confirmed"
   | "analytical"
@@ -86,13 +88,15 @@ export function aggregateAnchors(
         !dateValid(r.date) ||
         !safeUrl(r.sourceUrl),
     )
-  )
+  ) {
     throw Error("adaptive_incomparable_anchor");
+  }
   const publishers = new Map<string, PriceAnchor>();
   for (const r of rows) {
     const old = publishers.get(r.publisher);
-    if (old?.date === r.date && old.price !== r.price)
+    if (old?.date === r.date && old.price !== r.price) {
       throw Error("adaptive_conflicting_publisher");
+    }
     if (!old || r.date > old.date) publishers.set(r.publisher, r);
   }
   const selected = [...publishers.values()].sort((a, b) =>
@@ -170,6 +174,7 @@ const CANDIDATES = [
   "mean_log_drift",
   "median_log_drift",
   "ar1_log_returns",
+  "kalman_log_local_level",
 ] as const;
 type Candidate = (typeof CANDIDATES)[number];
 function forecasts(
@@ -207,6 +212,7 @@ function forecasts(
     mean_log_drift: last * Math.exp(mean(rate) * horizon),
     median_log_drift: last * Math.exp(median(rate) * horizon),
     ar1_log_returns: last * Math.exp(arReturn),
+    kalman_log_local_level: kalmanLogLevel(prices, times, target).price,
   };
   for (const k of CANDIDATES) if (!positive(raw[k])) raw[k] = last;
   return {
@@ -238,8 +244,9 @@ export function selectTimeModel(
         !safeUrl(p.sourceUrl),
     ) ||
     new Set(points.map((p) => p.date)).size !== points.length
-  )
+  ) {
     throw Error("adaptive_invalid_history");
+  }
   if (points.length < 60) return null;
   if (
     frequency === "month" &&
@@ -248,8 +255,9 @@ export function selectTimeModel(
         p.date.slice(-2) !== "01" ||
         (i > 0 && clock(p.date) - clock(points[i - 1].date) !== 1),
     )
-  )
+  ) {
     return null;
+  }
   const last = points[points.length - 1],
     gap = now - clock(last.date),
     horizon = Math.max(1, gap);
@@ -272,7 +280,11 @@ export function selectTimeModel(
   }
   const size = frequency === "day" ? 15 : 24;
   if (replay.length < size * 2) return null;
-  const calibration = replay.slice(-size * 2, -size),
+  const hasAcceptance = replay.length >= size * 3,
+    calibration = hasAcceptance
+      ? replay.slice(-size * 3, -size * 2)
+      : replay.slice(-size * 2, -size),
+    acceptance = hasAcceptance ? replay.slice(-size * 2, -size) : [],
     test = replay.slice(-size),
     mse = (k: Candidate) =>
       mean(calibration.map((r) => Math.log(r.values[k] / r.actual) ** 2)),
@@ -290,10 +302,39 @@ export function selectTimeModel(
     blendMse = mean(
       calibration.map((r) => Math.log(blend(r.values) / r.actual) ** 2),
     ),
-    selected = [
+    proposed = [
       ...CANDIDATES.map((k, i) => ({ method: k as string, mse: losses[i] })),
       { method: "inverse_error_ensemble", mse: blendMse },
-    ].sort((a, b) => a.mse - b.mse)[0].method,
+    ].sort((a, b) =>
+      Math.abs(a.mse - b.mse) <= 16 * Number.EPSILON * Math.max(1, a.mse, b.mse)
+        ? [...CANDIDATES, "inverse_error_ensemble"].indexOf(
+            a.method as Candidate,
+          ) -
+          [...CANDIDATES, "inverse_error_ensemble"].indexOf(
+            b.method as Candidate,
+          )
+        : a.mse - b.mse,
+    )[0].method,
+    candidateValue = (r: Record<Candidate, number>, method: string) =>
+      method === "inverse_error_ensemble" ? blend(r) : r[method as Candidate],
+    acceptanceLoss = (method: string) =>
+      acceptance.length
+        ? mean(
+            acceptance.map(
+              (r) => Math.log(candidateValue(r.values, method) / r.actual) ** 2,
+            ),
+          )
+        : null,
+    acceptanceCandidateLoss = acceptanceLoss(proposed),
+    acceptanceBaselineLoss = acceptanceLoss("persistence"),
+    accepted =
+      acceptanceCandidateLoss !== null &&
+      acceptanceBaselineLoss !== null &&
+      acceptanceCandidateLoss <
+        acceptanceBaselineLoss -
+          16 * Number.EPSILON * Math.max(1, acceptanceBaselineLoss),
+    selected =
+      proposed === "persistence" || accepted ? proposed : "persistence",
     predict = (r: Record<Candidate, number>) =>
       selected === "inverse_error_ensemble"
         ? blend(r)
@@ -346,6 +387,21 @@ export function selectTimeModel(
       calibrationRows: size,
       holdoutRows: size,
       calibrationEnd: calibration[calibration.length - 1].date,
+      acceptanceRows: acceptance.length,
+      acceptanceStart: acceptance[0]?.date ?? null,
+      acceptanceEnd: acceptance[acceptance.length - 1]?.date ?? null,
+      proposedMethod: proposed,
+      methodUpdateAccepted: proposed === "persistence" || accepted,
+      promotionReason:
+        proposed === "persistence"
+          ? "baseline_selected"
+          : !hasAcceptance
+            ? "insufficient_separate_acceptance_history"
+            : accepted
+              ? "improved_on_separate_acceptance_segment"
+              : "failed_separate_acceptance_comparison",
+      acceptanceCandidateLoss,
+      acceptanceBaselineLoss,
       holdoutStart: test[0].date,
       holdoutMape: error,
       baselineMape: baseline,
@@ -406,8 +462,9 @@ export function preliminaryAnchor(
   );
   if (!eligible.length) return null;
   const profiles = new Map<string, PriceAnchor[]>();
-  for (const r of eligible)
+  for (const r of eligible) {
     profiles.set(r.profile, [...(profiles.get(r.profile) ?? []), r]);
+  }
   // Never combine unknown grades/forms, or pick whichever price resembles a supplied benchmark.
   const profile = [...profiles].sort(
     (a, b) =>
@@ -467,10 +524,11 @@ export function preliminaryAnchor(
 export function analyticalEstimate(
   input: Engine4Input,
   metalId: string,
+  productCostOnly = false,
 ): AnalyticalEstimate | null {
   const asOf = input.market.observedOn;
   const daily = input.daily.filter((r) => r.metal_id === metalId);
-  if (daily.length) {
+  if (!productCostOnly && daily.length) {
     const model = selectTimeModel(
       daily.map((r) => ({
         date: r.observed_on,
@@ -529,6 +587,138 @@ export function analyticalEstimate(
         asOf,
         target: "current_day_reference_basis_nowcast",
       };
+    }
+  }
+  if (!productCostOnly) {
+    const rows = (input.wholesaleGuidance ?? []).filter((r) => {
+      const n = r.record?.normalization,
+        s = r.record?.specification;
+      const expected: Record<
+          string,
+          { metal: string; unit: string; basis: string; publisher: string }
+        > = {
+          "femo-carbon-free": {
+            metal: "ferromolybdenum",
+            unit: "GBP/kg_Mo",
+            basis: "contained_mo",
+            publisher: "william-rowland",
+          },
+          few: {
+            metal: "ferrotungsten",
+            unit: "GBP/kg_W",
+            basis: "contained_w",
+            publisher: "william-rowland",
+          },
+          "cr-99": {
+            metal: "chromium",
+            unit: "GBP/ton",
+            basis: "product",
+            publisher: "william-rowland",
+          },
+          "cr-995": {
+            metal: "chromium",
+            unit: "GBP/ton",
+            basis: "product",
+            publisher: "asmet",
+          },
+          "sn-cash": {
+            metal: "tin",
+            unit: "USD/ton",
+            basis: "product",
+            publisher: "lme-cash-via-reazn",
+          },
+        },
+        e = expected[r.record?.profile],
+        factor = r.unit.endsWith("/ton") ? 1000 : 1;
+      if (
+        !e ||
+        e.metal !== metalId ||
+        e.unit !== r.unit ||
+        e.basis !== s?.massBasis ||
+        e.publisher !== r.record.publisher ||
+        r.currency !== (r.unit.startsWith("USD/") ? "USD" : "GBP")
+      )
+        return false;
+      const point = r.record.minimum === null && r.record.maximum === null;
+      const interval =
+        positive(r.record.minimum) &&
+        positive(r.record.maximum) &&
+        r.record.maximum >= r.record.minimum &&
+        Math.abs(r.value - (r.record.minimum + r.record.maximum) / 2) < 1e-8;
+      return (
+        r.metal_ids.length === 1 &&
+        r.metal_ids[0] === metalId &&
+        r.source_url === FOUNDRY_GUIDE_URL &&
+        dateValid(r.period_start) &&
+        r.period_start <= asOf &&
+        dayNumber(asOf) - dayNumber(r.period_start) <= 62 &&
+        s.taxStatus === "unknown" &&
+        positive(r.value) &&
+        (point || interval) &&
+        dateValid(n?.date) &&
+        n.date <= r.period_start &&
+        dayNumber(r.period_start) - dayNumber(n.date) <= 4 &&
+        n.sourceUrl ===
+          (r.currency === "USD"
+            ? FOUNDRY_GUIDE_URL
+            : guideFxRequest(r.period_start)) &&
+        positive(n.rate) &&
+        (r.currency !== "USD" || n.rate === 1) &&
+        positive(n.usdPerKg) &&
+        Math.abs(n.usdPerKg - (r.value * n.rate) / factor) < 1e-8 &&
+        (point
+          ? n.minimumUsdKg === null && n.maximumUsdKg === null
+          : positive(n.minimumUsdKg) &&
+            positive(n.maximumUsdKg) &&
+            Math.abs(n.minimumUsdKg - (r.record.minimum! * n.rate) / factor) <
+              1e-8 &&
+            Math.abs(n.maximumUsdKg - (r.record.maximum! * n.rate) / factor) <
+              1e-8)
+      );
+    });
+    const guide = preliminaryAnchor(
+      rows.map((r) => ({
+        metalId,
+        profile: `ftj:${r.record.profile}:${r.record.specification.region}:unknown`,
+        specification: `${r.record.specification.grade}; ${r.record.specification.form}; рекомендованный диапазон поставщика, объём и условия поставки не установлены`,
+        sourceId: "foundry-guidance",
+        publisher: r.record.publisher,
+        sourceUrl: r.source_url,
+        id: r.record_key,
+        date: r.period_start,
+        price: r.record.normalization.usdPerKg,
+        minimum: r.record.normalization.minimumUsdKg,
+        maximum: r.record.normalization.maximumUsdKg,
+        taxStatus: "unknown",
+        massBasis: r.record.specification.massBasis,
+        region: r.record.specification.region,
+        kind: "published_assessment",
+        fx:
+          r.currency === "GBP"
+            ? {
+                from: "GBP",
+                date: r.record.normalization.date,
+                rate: r.record.normalization.rate,
+                sourceUrl: r.record.normalization.sourceUrl,
+              }
+            : undefined,
+      })),
+      asOf,
+    );
+    if (guide) {
+      guide.method =
+        guide.independentSources > 1
+          ? "publisher_balanced_weighted_median"
+          : "published_supplier_range_midpoint";
+      guide.target =
+        "dated_wholesale_supplier_guidance_no_unmeasured_market_adjustment";
+      guide.limitations = [
+        "Исходный диапазон относится к дате опубликованного справочника; сегодняшнее изменение рынка по одному выпуску не установлено.",
+        "Это рекомендованные цены поставщика, не подтверждённая цена сделки; НДС, объём партии и Incoterm не указаны.",
+        "Разные чистоты, регионы и килограмм сплава/содержащегося металла не объединяются.",
+        "Опубликованный диапазон не является доверительным интервалом ошибки модели. Независимая точность относительно Argus не установлена.",
+      ];
+      return guide;
     }
   }
   const contracts = (input.contracts ?? []).filter(
@@ -607,7 +797,7 @@ export function analyticalEstimate(
     })
     .filter((a): a is PriceAnchor => a !== null);
   const contract = preliminaryAnchor(anchors, asOf);
-  if (contract) {
+  if (productCostOnly && contract) {
     if (contract.inputs.some((a) => a.conditionalFx)) {
       contract.method = "last_native_price_current_reference_fx";
       contract.limitations.push(
@@ -616,6 +806,7 @@ export function analyticalEstimate(
     }
     return contract;
   }
+  if (productCostOnly) return null;
   // The actual official Chinese wholesale survey is a price observation, not an import unit value.
   const surveys = (input.surveys ?? []).filter(
     (r) =>
