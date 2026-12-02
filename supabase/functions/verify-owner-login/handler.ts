@@ -24,11 +24,13 @@ export async function handler(req: Request): Promise<Response> {
     return reply({ error: "unauthorized" }, 401);
   let testAi = false;
   let testEngine = false;
+  let testDataCenter = false;
   let world = false;
   try {
     const body = await req.json();
     testAi = body.testAi === true;
     testEngine = body.testEngine === true;
+    testDataCenter = body.testDataCenter === true;
     world = body.world === true;
   } catch {
     /* Default: no model request. */
@@ -41,6 +43,9 @@ export async function handler(req: Request): Promise<Response> {
   let ownerOperations = false;
   let engineRlsAccess = false;
   let engineMetals = 0;
+  let dataCenterRlsAccess = false;
+  let dataCenterSources = 0;
+  let dataCenterObservations = 0;
   let aiVerified = false,
     aiFacts = 0,
     aiPricePoints = 0,
@@ -129,6 +134,27 @@ export async function handler(req: Request): Promise<Response> {
         report.metals?.length === 13;
       engineMetals = engineRlsAccess ? engine.data![0].calculated_metals : 0;
     }
+    if (testDataCenter && passed && ownerOperations) {
+      const [registry, coverage, observations] = await Promise.all([
+        client.from("data_center_source_status").select("id"),
+        client
+          .from("data_center_coverage")
+          .select("metal_id,price_publication_enabled"),
+        client
+          .from("data_center_latest")
+          .select("id", { count: "exact", head: true }),
+      ]);
+      dataCenterSources = registry.data?.length ?? 0;
+      dataCenterObservations = observations.count ?? 0;
+      dataCenterRlsAccess =
+        !registry.error &&
+        !coverage.error &&
+        !observations.error &&
+        dataCenterSources >= 100 &&
+        coverage.data?.length === 13 &&
+        coverage.data.every((r) => r.price_publication_enabled === false) &&
+        dataCenterObservations > 0;
+    }
     if (testAi && passed && ownerOperations) {
       // Real owner session through the public chat handler and its usual quotas; never the service key.
       const ai = await client.functions.invoke("ai-analyze", {
@@ -182,12 +208,21 @@ export async function handler(req: Request): Promise<Response> {
         ? { testedEngine: true, engineRlsAccess, engineMetals }
         : {}),
       ...(testAi ? { aiVerified, aiFacts, aiPricePoints, aiError } : {}),
+      ...(testDataCenter
+        ? {
+            testedDataCenter: true,
+            dataCenterRlsAccess,
+            dataCenterSources,
+            dataCenterObservations,
+          }
+        : {}),
     },
     passed &&
       revoked &&
       wrongKeyRejected &&
       ownerOperations &&
       (!testEngine || engineRlsAccess) &&
+      (!testDataCenter || dataCenterRlsAccess) &&
       (!testAi || aiVerified)
       ? 200
       : 503,

@@ -1,4 +1,5 @@
 import SourceControl from "@/components/market/SourceControl";
+import DataCenterPanel from "@/components/market/DataCenterPanel";
 import AutomationStatus from "@/components/market/AutomationStatus";
 import CoverageMatrix from "@/components/market/CoverageMatrix";
 import { fetchNewsSources } from "@/services/news";
@@ -100,6 +101,7 @@ export default function SourcesPage({ liveData, updatedAt }: SourcesPageProps) {
         title="Источники данных"
         description="Сравнение подключённых источников, матрица покрытия металлов и мониторинг сбора данных."
       />
+      <DataCenterPanel />
 
       {error && (
         <p role="status" className="mb-4 text-sm text-ink-400">

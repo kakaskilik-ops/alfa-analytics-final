@@ -7,10 +7,6 @@ import {
   nbsSurveyContext,
 } from "../../shared/nbsMarketSurvey";
 import { evaluateMarketModels } from "../../shared/marketEngineModels";
-import {
-  parseSurveyReferences,
-  selectPrimaryPrices,
-} from "../services/displayedPrices";
 const html = readFileSync("tests/fixtures/prices/nbs-nov2026.html", "utf8");
 const now = Date.parse("2026-12-02T10:00:00Z");
 const rows = () => parseNbsSurvey(html, NBS_BOOTSTRAP[0], now);
@@ -87,37 +83,15 @@ describe("official NBS ten-day wholesale price statistics", () => {
         .convertedUsdKg,
     ).toBe(null);
   });
-  it("retains the data as separate reference observations on both price surfaces without increasing commercial coverage", () => {
+  it("retains observations only as research context without increasing commercial coverage", () => {
     const report = evaluateMarketModels(
       { permissions: [], observations: [], context: { signals: rows(), fx } },
       now,
     );
     expect(report.calculatedMetalCount).toBe(0);
-    const prices = parseSurveyReferences(report, now);
-    expect(prices).toHaveLength(3);
-    expect(prices[0]).toMatchObject({
-      category: "survey_reference",
-      taxStatus: "unknown",
-      originalUnit: "CNY/т",
-      observedOn: "2026-11-20",
-      marketRegion: "Asia",
-      sourceName: "NBS China",
-    });
-    expect(prices[0].minimumPerKg).toBeUndefined();
-    expect(prices[0].maximumPerKg).toBeUndefined();
-    const owner = {
-      ...prices[0],
-      category: "owner_reference" as const,
-      observationId: "TEST_ONLY_OWNER",
-    };
-    const selected = selectPrimaryPrices([owner, ...prices]);
-    expect(selected.find((p) => p.metalId === owner.metalId)?.category).toBe(
-      "owner_reference",
+    expect(report.metals.filter((m) => m.context.surveys.length).length).toBe(
+      3,
     );
-    expect(
-      selected.find((p) => p.metalId === owner.metalId)?.alternatives?.[0]
-        .sourceName,
-    ).toBe("NBS China");
-    expect(selectPrimaryPrices(prices, "Europe")).toEqual([]);
+    expect(report.metals.every((m) => m.assessments.length === 0)).toBe(true);
   });
 });

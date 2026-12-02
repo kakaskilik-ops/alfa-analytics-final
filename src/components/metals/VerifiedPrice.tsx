@@ -199,13 +199,12 @@ export default function VerifiedPrice({
           Публикация источника: {price.sourcePublishedOn} (не дата сделки)
         </p>
       )}
-      {price.originalPrice !== undefined &&
-        price.category !== "survey_reference" && (
-          <p className="text-xs text-ink-500">
-            Независимое подтверждение этой цены по идентичным условиям не
-            получено; рыночная оценка не рассчитывается.
-          </p>
-        )}
+      {price.originalPrice !== undefined && (
+        <p className="text-xs text-ink-500">
+          Независимое подтверждение этой цены по идентичным условиям не
+          получено; рыночная оценка не рассчитывается.
+        </p>
+      )}
       {price.category !== "owner_reference" && (
         <p className="text-xs text-ink-500">
           Проверено: {new Date(price.checkedAt).toLocaleDateString("ru-RU")}
@@ -231,7 +230,7 @@ export default function VerifiedPrice({
           onClick={(e) => e.stopPropagation()}
         >
           <summary className="cursor-pointer text-brand-400">
-            Другие наблюдения и ценовые ориентиры ({price.alternatives.length})
+            Другие независимые наблюдения ({price.alternatives.length})
           </summary>
           {price.alternatives.map((p) => (
             <VerifiedPrice

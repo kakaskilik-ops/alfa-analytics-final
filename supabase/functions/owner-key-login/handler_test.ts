@@ -61,7 +61,26 @@ async function setup(
         data = mode !== "rls-denied";
       else if (url.pathname.endsWith("/site_access_role")) data = "owner";
       else if (url.pathname.endsWith("/owner-operations")) data = { jobs: [] };
-      else if (url.pathname.endsWith("/market_engine_reports")) {
+      else if (url.pathname.includes("/data_center_")) {
+        assert(
+          new Headers(init?.headers).get("authorization") === "Bearer " + token,
+        );
+        if (url.pathname.endsWith("/data_center_latest"))
+          return new Response(null, {
+            headers: { "Content-Range": "0-0/6537" },
+          });
+        data =
+          mode === "data-center-denied"
+            ? []
+            : url.pathname.endsWith("/data_center_source_status")
+              ? Array.from({ length: 138 }, (_, i) => ({
+                  id: "TEST_ONLY_" + i,
+                }))
+              : Array.from({ length: 13 }, (_, i) => ({
+                  metal_id: "TEST_ONLY_" + i,
+                  price_publication_enabled: mode === "data-center-publishes",
+                }));
+      } else if (url.pathname.endsWith("/market_engine_reports")) {
         assert(
           new Headers(init?.headers).get("authorization") === "Bearer " + token,
         );
@@ -387,6 +406,50 @@ Deno.test(
           owner,
           user.email,
           "ALFA-MA-2",
+        ])
+          assert(!raw.includes(forbidden));
+      }
+      assert(!calls.some((c) => c.path.endsWith("/ai-analyze")));
+    }),
+);
+Deno.test(
+  "data center smoke verifies the owner's actual bearer access and blocked price publication without exposing observations",
+  () =>
+    setup(async (calls, set) => {
+      for (const mode of [
+        "ok",
+        "data-center-denied",
+        "data-center-publishes",
+      ]) {
+        set(mode);
+        const r = await smoke(
+          new Request(
+            "https://test.supabase.co/functions/v1/verify-owner-login",
+            {
+              method: "POST",
+              headers: {
+                "x-collector-token": "TEST_COLLECTOR",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ testDataCenter: true }),
+            },
+          ),
+        );
+        const raw = await r.text(),
+          data = JSON.parse(raw);
+        assert(
+          r.status === (mode === "ok" ? 200 : 503) &&
+            data.testedDataCenter &&
+            data.dataCenterRlsAccess === (mode === "ok") &&
+            data.testSessionRevoked,
+        );
+        for (const forbidden of [
+          key,
+          token,
+          "TEST_REFRESH",
+          owner,
+          user.email,
+          "TEST_ONLY_",
         ])
           assert(!raw.includes(forbidden));
       }

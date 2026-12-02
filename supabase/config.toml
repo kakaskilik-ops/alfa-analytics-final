@@ -73,3 +73,7 @@ entrypoint = "./functions/owner-operations/index.ts"
 [functions.collect-market-engine]
 verify_jwt = false
 entrypoint = "./functions/collect-market-engine/index.ts"
+
+[functions.collect-data-center]
+verify_jwt = false
+entrypoint = "./functions/collect-data-center/index.ts"
