@@ -1,3 +1,5 @@
+import { CenterSourceError } from "./errors.ts";
+import { collectProzorro } from "./prozorro.ts";
 import { scheduledJob, JobError } from "../_shared/jobs.ts";
 import { fetchFeed, limitedText } from "../_shared/network.ts";
 import {
@@ -25,15 +27,8 @@ export const REMOTE_SOURCES = [
   "bank-canada",
   "ecb",
   "find-a-tender",
+  "prozorro",
 ] as const;
-class CenterSourceError extends JobError {
-  constructor(
-    code: string,
-    readonly retrySeconds = 0,
-  ) {
-    super(code);
-  }
-}
 function safeError(e: unknown) {
   if (e instanceof JobError) return e.code;
   if (e instanceof Error && /^dc_[a-z_]{1,70}$/.test(e.message))
@@ -96,6 +91,7 @@ export async function collectCenterSource(
   seen: number;
   cursor: Record<string, unknown>;
 }> {
+  if (id === "prozorro") return collectProzorro(cursor, now);
   if (id === "eurostat") {
     const url = eurostatRequest(now),
       raw = await read(url, "ec.europa.eu"),

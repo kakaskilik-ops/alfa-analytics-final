@@ -25,12 +25,14 @@ export async function handler(req: Request): Promise<Response> {
   let testAi = false;
   let testEngine = false;
   let testDataCenter = false;
+  let testIndex = false;
   let world = false;
   try {
     const body = await req.json();
     testAi = body.testAi === true;
     testEngine = body.testEngine === true;
     testDataCenter = body.testDataCenter === true;
+    testIndex = body.testIndex === true;
     world = body.world === true;
   } catch {
     /* Default: no model request. */
@@ -46,6 +48,8 @@ export async function handler(req: Request): Promise<Response> {
   let dataCenterRlsAccess = false;
   let dataCenterSources = 0;
   let dataCenterObservations = 0;
+  let indexRlsAccess = false;
+  let indexMaterials = 0;
   let aiVerified = false,
     aiFacts = 0,
     aiPricePoints = 0,
@@ -155,6 +159,21 @@ export async function handler(req: Request): Promise<Response> {
         coverage.data.every((r) => r.price_publication_enabled === false) &&
         dataCenterObservations > 0;
     }
+    if (testIndex && passed && ownerOperations) {
+      const response = await client
+        .from("market3_reports")
+        .select("report")
+        .order("generated_at", { ascending: false })
+        .limit(1);
+      const report = response.data?.[0]?.report;
+      indexMaterials = report?.metals?.length ?? 0;
+      indexRlsAccess =
+        !response.error &&
+        report?.method === "ALFA-ME-3.0" &&
+        report.scope === "owner_experimental" &&
+        report.publicPriceWrites === false &&
+        indexMaterials === 13;
+    }
     if (testAi && passed && ownerOperations) {
       // Real owner session through the public chat handler and its usual quotas; never the service key.
       const ai = await client.functions.invoke("ai-analyze", {
@@ -208,6 +227,9 @@ export async function handler(req: Request): Promise<Response> {
         ? { testedEngine: true, engineRlsAccess, engineMetals }
         : {}),
       ...(testAi ? { aiVerified, aiFacts, aiPricePoints, aiError } : {}),
+      ...(testIndex
+        ? { testedIndex: true, indexRlsAccess, indexMaterials }
+        : {}),
       ...(testDataCenter
         ? {
             testedDataCenter: true,
@@ -223,6 +245,7 @@ export async function handler(req: Request): Promise<Response> {
       ownerOperations &&
       (!testEngine || engineRlsAccess) &&
       (!testDataCenter || dataCenterRlsAccess) &&
+      (!testIndex || indexRlsAccess) &&
       (!testAi || aiVerified)
       ? 200
       : 503,

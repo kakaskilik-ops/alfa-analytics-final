@@ -77,3 +77,6 @@ entrypoint = "./functions/collect-market-engine/index.ts"
 [functions.collect-data-center]
 verify_jwt = false
 entrypoint = "./functions/collect-data-center/index.ts"
+
+[functions.compute-market-index]
+verify_jwt = false
