@@ -53,6 +53,40 @@ export default function MarketEngineStatus() {
               {m.context.trade.length}; рыночных сигналов:{" "}
               {m.context.signals.length}.
             </p>
+            {m.context.surveys?.slice(0, 1).map((s) => (
+              <p key={s.id} className="mt-1 break-words text-ink-300">
+                NBS: {new Intl.NumberFormat("ru-RU").format(s.originalCnyTon)}{" "}
+                CNY/т · {s.grade} · {s.periodStart} — {s.periodEnd}. Средняя за
+                период; цена без НДС не подтверждена.{" "}
+                <a
+                  href={s.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-brand-400"
+                >
+                  Источник ↗
+                </a>
+              </p>
+            ))}
+            {m.context.orderBooks?.slice(0, 4).map((b) => (
+              <p key={b.id} className="mt-1 break-words text-ink-300">
+                LME {b.product} · {b.grade} · погашение {b.promptDate} ·{" "}
+                {b.venue}: Bid {b.bidUsdTon ?? "нет"} / Ask{" "}
+                {b.askUsdTon ?? "нет"} USD/т. Фьючерс, задержка 15 мин;{" "}
+                {new Date(b.observedAt).toLocaleString("ru-RU", {
+                  timeZone: "UTC",
+                })}{" "}
+                UTC. Заявки, не сделки.{" "}
+                <a
+                  href={b.specificationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-brand-400"
+                >
+                  Спецификация ↗
+                </a>
+              </p>
+            ))}
           </div>
         ))}
       </div>

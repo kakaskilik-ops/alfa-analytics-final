@@ -48,6 +48,7 @@ export interface DisplayedPrice {
     | "supplier"
     | "market"
     | "owner_reference"
+    | "survey_reference"
     | "assessment";
   assessmentSources?: { url: string; sourceId: string }[];
   marketRegion?: "Europe" | "USA" | "Asia" | "global";
@@ -300,8 +301,10 @@ export function selectPrimaryPrices(
     const alternatives = rows.filter(
       (r) =>
         r !== primary &&
-        r.category === "owner_reference" &&
-        primary.category === "owner_reference" &&
+        ["owner_reference", "survey_reference"].includes(r.category ?? "") &&
+        ["owner_reference", "survey_reference", "assessment"].includes(
+          primary.category ?? "",
+        ) &&
         r.metalId === primary.metalId &&
         (scope === "all" || (r.regionVerified && r.marketRegion === scope)),
     );
@@ -480,11 +483,81 @@ export async function fetchPrimaryPrices(): Promise<DisplayedPrice[]> {
     engineResult.status === "fulfilled"
       ? parseEnginePrices(engineResult.value)
       : [];
+  const surveys =
+    engineResult.status === "fulfilled"
+      ? parseSurveyReferences(engineResult.value)
+      : [];
   return [
     ...assessments,
+    ...surveys,
     ...owner,
     ...rows.filter((r) => r.category !== "supplier"),
   ];
+}
+
+/** Separate observed price statistics. No VAT assumptions or promotion into commercial coverage. */
+export function parseSurveyReferences(
+  report: MarketEngineReport | null,
+  now = Date.now(),
+): DisplayedPrice[] {
+  if (!report || report.method !== "ALFA-MA-2" || report.budgetUsd !== 0)
+    return [];
+  return report.metals.flatMap((m) => {
+    const s = m.context.surveys?.[0];
+    if (
+      !s ||
+      s.sourceId !== "nbs-circulation" ||
+      s.metalId !== m.metalId ||
+      !s.convertedUsdKg ||
+      !Number.isFinite(s.convertedUsdKg) ||
+      s.convertedUsdKg <= 0 ||
+      !s.fx ||
+      s.fx.date !== s.periodEnd ||
+      s.priceInput !== false ||
+      s.taxStatus !== "unknown" ||
+      s.vatRate !== null ||
+      !Number.isFinite(Date.parse(s.periodStart)) ||
+      !Number.isFinite(Date.parse(s.periodEnd)) ||
+      Date.parse(s.periodStart) > Date.parse(s.periodEnd) ||
+      !Number.isFinite(Date.parse(s.publishedAt)) ||
+      !Number.isFinite(Date.parse(s.receivedAt)) ||
+      Date.parse(s.periodEnd) > now ||
+      Date.parse(s.publishedAt) > now + 120000 ||
+      Date.parse(s.receivedAt) > now + 120000
+    )
+      return [];
+    return [
+      {
+        observationId: s.id,
+        metalId: m.metalId,
+        category: "survey_reference" as const,
+        pricePerKg: s.convertedUsdKg,
+        pricePerTon: s.convertedUsdKg * 1000,
+        observedOn: s.periodEnd,
+        dateLabel: `${s.periodStart} — ${s.periodEnd} · 10 дней`,
+        sourceName: "NBS China",
+        sourceUrl: s.sourceUrl,
+        kind: "Оптовая средняя за десятидневный период",
+        specification: s.grade + " · " + s.form,
+        region: s.region,
+        marketRegion: "Asia" as const,
+        regionVerified: true,
+        checkedAt: Date.parse(s.receivedAt),
+        stale: now - Date.parse(s.periodEnd) > 35 * 86400000,
+        taxStatus: "unknown" as const,
+        taxStatusVerified: false,
+        massBasis: "metal" as const,
+        originalPrice: s.originalCnyTon,
+        originalUnit: "CNY/т",
+        sourcePublishedOn: s.publishedAt.slice(0, 10),
+        notes: `${s.taxNote} ${s.limitation} FX ${s.fx.date}: 1 CNY = ${s.fx.rate} USD. ${s.attribution}`,
+        assessmentSources: [
+          { sourceId: "Датированный курс", url: s.fx.url },
+          { sourceId: "Правила использования NBS", url: s.licenseUrl },
+        ],
+      },
+    ];
+  });
 }
 
 /** Only fresh, fully specified computed results can outrank a preserved historical snapshot. */
