@@ -136,5 +136,6 @@
   ["ivanhoe","Ivanhoe Mines","producer","https://www.ivanhoemines.com/investors/","Cu Zn Co","Africa","Official mine output and project ramp-up; plans clearly distinguished"],
   ["first-quantum","First Quantum Minerals","producer","https://www.first-quantum.com/English/investors/","Cu Co","Africa/Americas","Official mine production; payable sales distinct from production"],
   ["alphamin","Alphamin Resources","producer","https://alphaminresources.com/","Sn","DR Congo","Official tin-in-concentrate production; grade and contained basis retained"],
-  ["andrada","Andrada Mining","producer","https://andradamining.com/","Sn Ta","Namibia","Official tin/tantalum production and concentrates; no pure-metal conversion guessed"]
+  ["andrada","Andrada Mining","producer","https://andradamining.com/","Sn Ta","Namibia","Official tin/tantalum production and concentrates; no pure-metal conversion guessed"],
+  ["bcrp","Banco Central de Reserva del Perú (BCRPData)","statistics","https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/cotizaciones-internacionales","Cu Zn","London","Daily London copper and zinc references, original US cents/lb; Reuters lineage, grade/tax/contract basis unknown, not commercial assessment"]
 ]

@@ -146,7 +146,7 @@ result.sort((a, b) => a.id.localeCompare(b.id));
 const report = {
   checkedAt: new Date().toISOString(),
   scope:
-    "138 potential channels screened, not 138 connected or legally approved sources",
+    `${candidates.length} potential channels screened, not ${candidates.length} connected or legally approved sources`,
   sources: result,
 };
 await writeFile(

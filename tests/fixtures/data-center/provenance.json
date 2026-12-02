@@ -1,5 +1,5 @@
 {
-  "attribution": "Eurostat, Statistics Canada, European Central Bank, Bank of Canada. Reuse subject to the linked source-specific terms; no endorsement.",
+  "attribution": "Eurostat, Statistics Canada, European Central Bank, Bank of Canada. Reuse subject to the linked source-specific terms; no endorsement. BCRPData, Banco Central de Reserva del Perú; original source Reuters, no direct Reuters feed licence asserted.",
   "records": [
     {
       "file": "eurostat.json",
@@ -44,6 +44,15 @@
       "capturedDate": "2026-12-02",
       "sha256": "a8a8243afa923f6385c39949495b0408708248b704b8706570b1d7c4944868fa",
       "note": "Real Valet response, 30 days / 90 reference rates.",
+      "productionSeed": false
+    },
+    {
+      "file": "bcrp.response",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04701XD-PD04703XD/json/2026-09-03/2026-12-02/esp",
+      "licence": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "capturedDate": "2026-12-02",
+      "sha256": "d8fa83d47b6bcacb137900e842a39cef542c2ca9eca6bf18026100e7bf1654f8",
+      "note": "Real full official API response: 126 numeric copper/zinc references, two n.d. days, exact known PHP notice retained and explicitly flagged; unknown tax/contract/grade. Not physical commercial assessments.",
       "productionSeed": false
     }
   ]
