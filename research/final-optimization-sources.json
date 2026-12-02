@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-12-02",
+  "budgetUsd": 0,
+  "scope": "selected_public_facts_owner_private_only",
+  "noBenchmarkFitting": true,
+  "sources": [
+    {
+      "source": "Foundry Trade Journal / named suppliers",
+      "url": "https://www.foundrytradejournal.com/news/metal-prices",
+      "status": 200,
+      "observationDate": "2026-11-16",
+      "metals": [
+        "FeMo",
+        "FeW",
+        "Cr",
+        "Sn"
+      ],
+      "decision": "private_selected_facts_adapter",
+      "limits": "Advisory supplier guidance; no firm transaction, lot size, VAT or Incoterm. Not an open redistribution licence. Cr purity profiles remain separate; tin cash and futures not pooled. Daily check; new observations only when publisher changes them."
+    },
+    {
+      "source": "Frankfurter quotation-date FX",
+      "url": "https://api.frankfurter.dev/v2/rates?base=GBP&quotes=USD&date=2026-11-16&expand=providers",
+      "status": 200,
+      "decision": "actual_dated_reference_fx",
+      "limits": "Reference conversion, not executable FX. Last available rate no more than four days before quotation date; retain actual rate date."
+    },
+    {
+      "source": "BCRPData",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04701XD-PD04703XD/json/2026-06-05/2026-09-03/esp",
+      "status": 200,
+      "decision": "one_time_bounded_earlier_history_then_existing_daily_overlap",
+      "limits": "Reuters lineage is one upstream, not multiple independent price sources. London grade/cash-futures/tax basis unspecified."
+    },
+    {
+      "source": "Chinatungsten Online / CTIA public articles",
+      "url": "https://www.ctia.com.cn/news/135269.html",
+      "status": 200,
+      "decision": "no_automatic_copy_without_permission",
+      "limits": "Article-specific copyright statement requires authorization for full or partial reuse. Public REST API exists but is not a data-use licence. English path IDs differ from Chinese REST IDs; cannot equate them."
+    },
+    {
+      "source": "CTCPM DRC published market data",
+      "url": "https://datawarehouse.ctcpm.cd/cours/moyens/des/metaux/",
+      "status": 200,
+      "licenseUrl": "https://datawarehouse.ctcpm.cd/condition/utilisation",
+      "decision": "not_admitted_as_current_price",
+      "limits": "Latest-month tables for Cobalt metal (10), Tantalum metal China (21), Tungsten bar W-4 (23) are empty. Copper export has headers only. Current-year chart exposed only January 2026. Banner has inconsistent units and percentage labels; cannot treat it as a dated current observation."
+    },
+    {
+      "source": "CTCPM API",
+      "url": "https://datawarehouse.ctcpm.cd/api/index.jsonopenapi",
+      "status": 401,
+      "decision": "no_authentication_bypass"
+    },
+    {
+      "source": "ISE Metal Quotes tantalum",
+      "url": "https://ise-metal-quotes.com/metallpreise/tantal",
+      "decision": "not_admitted_as_current_price",
+      "limits": "Open page explicitly presents a six-month average ending at least thirty days ago. Current quotes, history and API belong to subscriptions."
+    },
+    {
+      "source": "Yatech Materials",
+      "url": "https://www.yatechmaterials.com/tungsten-price/terms.html",
+      "status": 200,
+      "decision": "no_systematic_price_dataset_copy",
+      "limits": "Individual attributed quotations and reasonable RSS reading are allowed; systematic copying/redistributing a price dataset is restricted. No full price-series adapter enabled."
+    },
+    {
+      "source": "SteelHome",
+      "url": "https://en.steelhome.com/terms",
+      "status": 200,
+      "decision": "permission_required",
+      "limits": "No data copying/use without publisher permission; public article price teaser is truncated and mixes row units."
+    },
+    {
+      "source": "SMM",
+      "url": "https://www.metal.com/price-widget",
+      "decision": "free_permission_request_pending",
+      "limits": "A two-week trial offer is not an API/automation/storage permission. Requested zero-budget access and explicit internal-analysis rights; no paid service or billing activated."
+    },
+    {
+      "source": "Asian Metal zirconium",
+      "url": "https://www.asianmetal.com/Zirconium-Sponge-Price-Index/",
+      "decision": "registration_or_permission_required",
+      "limits": "Current prices require sign-in; not fetched through alternate hidden routes."
+    },
+    {
+      "source": "KOMIR public-data catalogue",
+      "url": "https://www.data.go.kr/data/15080883/fileData.do",
+      "decision": "risk_indicator_only",
+      "limits": "Cobalt market risk indicator is a factor, not a physical-metal price or an absolute price anchor."
+    }
+  ]
+}

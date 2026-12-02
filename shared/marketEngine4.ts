@@ -1,15 +1,16 @@
 /** Owner-only experiments. No observed source price or statistical forecast is a verified physical assessment. */
 import {
-  runMarketEngine3,
   compareBenchmarks,
-  quantile,
   type Engine3Input,
+  quantile,
+  runMarketEngine3,
 } from "./marketEngine3.ts";
 import { commercialKey } from "./commercialPrices.ts";
 import { analyticalEstimate, ESTIMATE_LABELS } from "./adaptiveIndex.ts";
 import { evaluateMarketFactors } from "./marketFactors.ts";
+import type { WholesaleGuidance } from "./wholesaleGuidance.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-02.2" as const;
+export const ENGINE4_REVISION = "2026-12-02.3" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -57,6 +58,7 @@ export interface Engine4Input {
   } | null;
   calibration: SourceCalibration[];
   inputRevision: string;
+  wholesaleGuidance?: WholesaleGuidance[];
   contracts?: ContractEvidence[];
   surveys?: {
     record_key: string;
@@ -128,12 +130,13 @@ export function sourceReliability(
   key: string,
   before: string,
 ) {
-  if (!key)
+  if (!key) {
     return {
       status: "insufficient_independent_calibration",
       weights: null,
       models: [],
     };
+  }
   const grouped = new Map<string, SourceCalibration[]>(),
     seen = new Set<string>();
   for (const s of samples) {
@@ -152,8 +155,9 @@ export function sourceReliability(
       !https(s.evidenceUrl) ||
       !positive(s.actual) ||
       !positive(s.estimate)
-    )
+    ) {
       continue;
+    }
     const identity = s.publisherId + ":" + s.date;
     if (seen.has(identity)) throw Error("index4_conflicting_calibration");
     seen.add(identity);
@@ -206,19 +210,21 @@ export function sourceReliability(
       },
     ];
   });
-  if (fitted.length < 3)
+  if (fitted.length < 3) {
     return {
       status: "insufficient_independent_calibration",
       weights: null,
       models: fitted,
     };
+  }
   const exact = fitted.filter((s) => s.mse === 0);
   const raw = fitted.map((s) =>
       exact.length ? (s.mse === 0 ? 1 : 0) : 1 / s.mse,
     ),
     sum = raw.reduce((a, b) => a + b, 0);
-  if (!Number.isFinite(sum) || sum <= 0)
+  if (!Number.isFinite(sum) || sum <= 0) {
     return { status: "unstable_calibration", weights: null, models: fitted };
+  }
   return {
     status: "private_calibration_not_argus_validation",
     weights: Object.fromEntries(
@@ -242,7 +248,7 @@ function forecastCandidates(prices: number[]) {
         : 0,
     intercept = my - slope * mx,
     naive = prices[prices.length - 1]!;
-  if (!Number.isFinite(slope) || Math.abs(slope) >= 1)
+  if (!Number.isFinite(slope) || Math.abs(slope) >= 1) {
     return {
       naive,
       ar: naive,
@@ -250,6 +256,7 @@ function forecastCandidates(prices: number[]) {
       slope: 0,
       rejected: "unstable_return_fit",
     };
+  }
   const ar = naive * Math.exp(intercept + slope * returns[returns.length - 1]!);
   if (!positive(ar)) throw Error("index4_forecast_numeric");
   return { naive, ar, intercept, slope, rejected: null };
@@ -277,8 +284,9 @@ export function researchForecast(rows: DailyReference[], asOf: string) {
       !positive(r.usd_per_kg) ||
       !https(r.source_url) ||
       r.source_id !== "bcrp"
-    )
+    ) {
       throw Error("index4_invalid_daily_reference");
+    }
     const expected =
       r.metal_id === "copper"
         ? "PD04701XD"
@@ -291,10 +299,12 @@ export function researchForecast(rows: DailyReference[], asOf: string) {
       r.source_url !==
         `https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/${expected}/html` ||
       r.metal_id !== sorted[0].metal_id
-    )
+    ) {
       throw Error("index4_reference_lineage_mismatch");
-    if (unique.has(r.observed_on))
+    }
+    if (unique.has(r.observed_on)) {
       throw Error("index4_duplicate_reference_day");
+    }
     unique.add(r.observed_on);
   }
   if (sorted.length < 60) return null;
@@ -499,8 +509,9 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
     input.daily.length > 10000 ||
     input.history.length > 10000 ||
     input.calibration.length > 10000
-  )
+  ) {
     throw Error("index4_input_limit");
+  }
   const fx =
     input.rubFx &&
     day(input.rubFx.date) &&
@@ -524,6 +535,7 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
     const analytical = !commercial
       ? analyticalEstimate(input, m.metalId)
       : null;
+    const productCost = analyticalEstimate(input, m.metalId, true);
     const key = commercial
         ? commercialKey(commercial.spec)
         : analytical
@@ -552,12 +564,13 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
         (s, r) => s + weights![r.publisherId],
         0,
       );
-      if (total > 0)
+      if (total > 0) {
         price =
           commercial.inputs.reduce(
             (s, r) => s + r.value * weights![r.publisherId],
             0,
           ) / total;
+      }
     }
     const minimum = commercial
         ? commercial.minimum
@@ -619,6 +632,14 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
             (commercial || research ? "preliminary" : "insufficient")
         ],
       analytical,
+      productCost,
+      admission: {
+        target: "wholesale_market",
+        productCostExcludedFromMarketPrice: productCost !== null,
+        reason: productCost
+          ? "specified_product_small_lot_or_unverified_grade_not_world_wholesale_market"
+          : null,
+      },
       model: {
         ...m.method,
         revision: ENGINE4_REVISION,
