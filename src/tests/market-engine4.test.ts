@@ -47,8 +47,8 @@ describe("ALFA INDEX 4 actual history, independent chronological tests and stric
     expect(r.publicPriceWrites).toBe(false);
     const cu = r.metals.find((m) => m.metalId === "copper")!,
       zn = r.metals.find((m) => m.metalId === "zinc")!;
-    expect(cu.usdKg).toBeCloseTo(12.147451013972919, 10);
-    expect(zn.usdKg).toBeCloseTo(3.710391744871339, 10);
+    expect(cu.usdKg).toBeCloseTo(12.177000120679411, 10);
+    expect(zn.usdKg).toBeCloseTo(3.7149999997451677, 10);
     expect(cu.rubKg).toBeCloseTo(cu.usdKg! * 82.8, 10);
     expect(cu.research!.sourceRows).toBe(63);
     expect(cu.independentSources).toBe(1);

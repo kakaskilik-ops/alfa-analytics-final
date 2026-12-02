@@ -6,8 +6,10 @@ import {
   type Engine3Input,
 } from "./marketEngine3.ts";
 import { commercialKey } from "./commercialPrices.ts";
+import { analyticalEstimate, ESTIMATE_LABELS } from "./adaptiveIndex.ts";
+import { evaluateMarketFactors } from "./marketFactors.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-02.1" as const;
+export const ENGINE4_REVISION = "2026-12-02.2" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -56,6 +58,15 @@ export interface Engine4Input {
   calibration: SourceCalibration[];
   inputRevision: string;
   contracts?: ContractEvidence[];
+  surveys?: {
+    record_key: string;
+    metal_ids: string[];
+    value: number;
+    period_start: string;
+    period_end: string;
+    source_url: string;
+    record: { specification: { grade: string; form: string } };
+  }[];
 }
 export interface ContractEvidence {
   record_key: string;
@@ -69,6 +80,14 @@ export interface ContractEvidence {
     quantityKg: number;
     normalization: {
       usdPerKg: number | null;
+      revaluation?: {
+        date: string;
+        rate: number;
+        sourceUrl: string;
+        origin: string;
+        usdPerKg: number;
+        assumption: string;
+      } | null;
       method: string;
       fx: {
         date: string;
@@ -502,11 +521,16 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
           asOf,
         )
       : null;
+    const analytical = !commercial
+      ? analyticalEstimate(input, m.metalId)
+      : null;
     const key = commercial
         ? commercialKey(commercial.spec)
-        : research
-          ? "reference:bcrp:" + m.metalId + ":next_observation"
-          : "insufficient:" + m.metalId,
+        : analytical
+          ? analytical.profile
+          : research
+            ? "reference:bcrp:" + m.metalId + ":next_observation"
+            : "insufficient:" + m.metalId,
       reliability = sourceReliability(
         input.calibration,
         commercial ? commercialKey(commercial.spec) : "",
@@ -521,7 +545,8 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
           (s) => typeof weights[s.publisherId] === "number",
         ) &&
         reliability.models.every((s) => s.holdoutMape <= 5);
-    let price = commercial?.price ?? research?.price ?? null;
+    let price =
+      commercial?.price ?? analytical?.price ?? research?.price ?? null;
     if (commercial && canWeight) {
       const total = commercial.inputs.reduce(
         (s, r) => s + weights![r.publisherId],
@@ -534,13 +559,25 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
             0,
           ) / total;
     }
-    const minimum = commercial?.minimum ?? research?.minimum ?? null,
-      maximum = commercial?.maximum ?? research?.maximum ?? null,
+    const minimum = commercial
+        ? commercial.minimum
+        : analytical
+          ? analytical.minimum
+          : (research?.minimum ?? null),
+      maximum = commercial
+        ? commercial.maximum
+        : analytical
+          ? analytical.maximum
+          : (research?.maximum ?? null),
       kind = commercial
         ? "commercial_assessment"
-        : research
-          ? "reference_forecast"
-          : "insufficient_evidence";
+        : analytical
+          ? analytical.category === "analytical"
+            ? "analytical_estimate"
+            : "preliminary_estimate"
+          : research
+            ? "reference_forecast"
+            : "insufficient_evidence";
     return {
       metalId: m.metalId,
       symbol: m.symbol,
@@ -553,15 +590,35 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
       maximum,
       rubKg: price !== null && fx ? price * fx.rate : null,
       rubFx: fx,
-      taxStatus: commercial?.spec.taxStatus ?? "unknown",
-      massBasis: commercial?.spec.massBasis ?? m.method.basis,
-      specification: commercial?.spec ?? research?.specification ?? m.material,
+      taxStatus:
+        commercial?.spec.taxStatus ?? analytical?.taxStatus ?? "unknown",
+      massBasis:
+        commercial?.spec.massBasis ?? analytical?.massBasis ?? m.method.basis,
+      specification:
+        commercial?.spec ??
+        analytical?.specification ??
+        research?.specification ??
+        m.material,
       independentSources:
         commercial?.independentObservations ??
+        analytical?.independentSources ??
         research?.independentSources ??
         0,
       calculatedOn: asOf,
-      sourceAsOf: commercial?.observedOn ?? research?.observedOn ?? null,
+      sourceAsOf:
+        commercial?.observedOn ??
+        analytical?.sourceAsOf ??
+        research?.observedOn ??
+        null,
+      category:
+        analytical?.category ??
+        (commercial || research ? "preliminary" : "insufficient"),
+      categoryLabel:
+        ESTIMATE_LABELS[
+          analytical?.category ??
+            (commercial || research ? "preliminary" : "insufficient")
+        ],
+      analytical,
       model: {
         ...m.method,
         revision: ENGINE4_REVISION,
@@ -570,9 +627,11 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
       },
       confidence: commercial
         ? "experimental_without_independent_commercial_validation"
-        : research
-          ? "research_reference_only"
-          : "insufficient_data",
+        : analytical
+          ? analytical.uncertainty
+          : research
+            ? "research_reference_only"
+            : "insufficient_data",
       eligiblePublic: false,
       commercialValidated: false,
       benchmark: commercial
@@ -591,6 +650,7 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
       research,
       historicalContext: m.history,
       relationships: m.relationships,
+      factorStudies: evaluateMarketFactors(input.market, m.metalId),
       commercialInputs: commercial?.inputs ?? [],
       contractEvidence: (input.contracts ?? []).filter((c) =>
         c.metal_ids.includes(m.metalId),
@@ -608,6 +668,9 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
     observedOn: asOf,
     inputRevision: input.inputRevision,
     experimentalMetals: metals.filter((m) => m.usdKg !== null).length,
+    analyticalMetals: metals.filter((m) => m.category === "analytical").length,
+    preliminaryMetals: metals.filter((m) => m.category === "preliminary")
+      .length,
     commercialExperimentalMetals: metals.filter(
       (m) => m.kind === "commercial_assessment",
     ).length,

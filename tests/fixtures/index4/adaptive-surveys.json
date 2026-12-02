@@ -1,0 +1,146 @@
+[
+  {
+    "value": 23787.1,
+    "record": {
+      "specification": {
+        "grade": "A00; Al ≥99,7%",
+        "form": "слиток"
+      }
+    },
+    "metal_ids": [
+      "aluminum"
+    ],
+    "period_end": "2026-10-31",
+    "record_key": "aluminum:2026-10-31",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261103_1965738.html",
+    "period_start": "2026-10-21"
+  },
+  {
+    "value": 23407.1,
+    "record": {
+      "specification": {
+        "grade": "A00; Al ≥99,7%",
+        "form": "слиток"
+      }
+    },
+    "metal_ids": [
+      "aluminum"
+    ],
+    "period_end": "2026-11-10",
+    "record_key": "aluminum:2026-11-10",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261113_1965820.html",
+    "period_start": "2026-11-01"
+  },
+  {
+    "value": 22800,
+    "record": {
+      "specification": {
+        "grade": "A00; Al ≥99,7%",
+        "form": "слиток"
+      }
+    },
+    "metal_ids": [
+      "aluminum"
+    ],
+    "period_end": "2026-11-20",
+    "record_key": "aluminum:2026-11-20",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261123_1965935.html",
+    "period_start": "2026-11-11"
+  },
+  {
+    "value": 110175,
+    "record": {
+      "specification": {
+        "grade": "1#; Cu+Ag ≥99,95%",
+        "form": "электролитическая медь"
+      }
+    },
+    "metal_ids": [
+      "copper"
+    ],
+    "period_end": "2026-10-31",
+    "record_key": "copper:2026-10-31",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261103_1965738.html",
+    "period_start": "2026-10-21"
+  },
+  {
+    "value": 109779.3,
+    "record": {
+      "specification": {
+        "grade": "1#; Cu+Ag ≥99,95%",
+        "form": "электролитическая медь"
+      }
+    },
+    "metal_ids": [
+      "copper"
+    ],
+    "period_end": "2026-11-10",
+    "record_key": "copper:2026-11-10",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261113_1965820.html",
+    "period_start": "2026-11-01"
+  },
+  {
+    "value": 107780.7,
+    "record": {
+      "specification": {
+        "grade": "1#; Cu+Ag ≥99,95%",
+        "form": "электролитическая медь"
+      }
+    },
+    "metal_ids": [
+      "copper"
+    ],
+    "period_end": "2026-11-20",
+    "record_key": "copper:2026-11-20",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261123_1965935.html",
+    "period_start": "2026-11-11"
+  },
+  {
+    "value": 25635,
+    "record": {
+      "specification": {
+        "grade": "0#; Zn ≥99,995%",
+        "form": "слиток"
+      }
+    },
+    "metal_ids": [
+      "zinc"
+    ],
+    "period_end": "2026-10-31",
+    "record_key": "zinc:2026-10-31",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261103_1965738.html",
+    "period_start": "2026-10-21"
+  },
+  {
+    "value": 25501.4,
+    "record": {
+      "specification": {
+        "grade": "0#; Zn ≥99,995%",
+        "form": "слиток"
+      }
+    },
+    "metal_ids": [
+      "zinc"
+    ],
+    "period_end": "2026-11-10",
+    "record_key": "zinc:2026-11-10",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261113_1965820.html",
+    "period_start": "2026-11-01"
+  },
+  {
+    "value": 25034.3,
+    "record": {
+      "specification": {
+        "grade": "0#; Zn ≥99,995%",
+        "form": "слиток"
+      }
+    },
+    "metal_ids": [
+      "zinc"
+    ],
+    "period_end": "2026-11-20",
+    "record_key": "zinc:2026-11-20",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261123_1965935.html",
+    "period_start": "2026-11-11"
+  }
+]
