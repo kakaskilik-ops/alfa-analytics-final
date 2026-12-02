@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-02T11:25:01.432Z",
-  "scope": "138 potential channels screened, not 138 connected or legally approved sources",
+  "scope": "138 potential channels screened, not 138 connected. Prozorro subsequently reviewed using its official rights page and actual contract API.",
   "sources": [
     {
       "id": "agmk",
@@ -2870,7 +2870,7 @@
       "id": "prozorro",
       "name": "Ukraine Prozorro",
       "category": "tender",
-      "url": "https://prozorro-api-docs.readthedocs.io/en/latest/",
+      "url": "https://public.api.openprocurement.org/api/2.5/tenders/910ef2fe12cc45db80a8c0c0ca46e36d",
       "symbols": [
         "W",
         "Mo",
@@ -2888,16 +2888,16 @@
       ],
       "region": "Ukraine",
       "purpose": "Official public OCDS API; incremental feed and original item descriptions",
-      "checkedAt": "2026-12-02T11:24:11.394Z",
-      "depth": "access_and_channel_screen",
-      "rights": "unconfirmed",
+      "checkedAt": "2026-12-02T13:04:20.355Z",
+      "depth": "official_rights_and_real_tender_award_contract_validated",
+      "rights": "approved_open",
       "connected": false,
       "status": 200,
       "effectiveUrl": "https://prozorro-api-docs.readthedocs.io/en/latest/",
       "contentType": "text/html; charset=utf-8",
-      "bytesRead": 94162,
+      "bytesRead": 83518,
       "fullResponse": true,
-      "sha256": "d0ce1986dc90c55e4dc046ffa6b851910d8c861f7ddeb469d01958993574116e",
+      "sha256": "000770130198346dfe0a5a9608e96a587174a033f4f085b3f7f08b44a3ec70c0",
       "title": "OpenProcurement API &mdash; openprocurement.api 2.5 documentation",
       "access": "page_accessible_not_data_connected",
       "legalLinks": [
@@ -2905,7 +2905,9 @@
         "https://prozorro-api-docs.readthedocs.io/en/latest/features/config_has_legal_regulation.html#framework",
         "https://prozorro-api-docs.readthedocs.io/en/latest/features/config_has_legal_regulation.html#belowthreshold",
         "https://prozorro-api-docs.readthedocs.io/en/latest/features/config_has_legal_regulation.html#id1"
-      ]
+      ],
+      "licenseUrl": "https://prozorro.gov.ua/openprocurement",
+      "limitation": "Connection is database-derived. Awards without their own quantity are not unit metal prices."
     },
     {
       "id": "rio-tinto",

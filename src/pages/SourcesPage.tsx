@@ -1,3 +1,4 @@
+import ExperimentalPriceIndex from "@/components/market/ExperimentalPriceIndex";
 import SourceControl from "@/components/market/SourceControl";
 import DataCenterPanel from "@/components/market/DataCenterPanel";
 import AutomationStatus from "@/components/market/AutomationStatus";
@@ -102,6 +103,7 @@ export default function SourcesPage({ liveData, updatedAt }: SourcesPageProps) {
         description="Сравнение подключённых источников, матрица покрытия металлов и мониторинг сбора данных."
       />
       <DataCenterPanel />
+      <ExperimentalPriceIndex />
 
       {error && (
         <p role="status" className="mb-4 text-sm text-ink-400">

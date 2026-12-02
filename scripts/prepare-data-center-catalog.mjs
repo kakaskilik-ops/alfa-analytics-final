@@ -31,8 +31,20 @@ const existing = [
   "usaspending",
   "contracts-finder",
 ];
-const remote = ["eurostat", "statcan", "ecb", "bank-canada", "find-a-tender"];
+const remote = [
+  "eurostat",
+  "statcan",
+  "ecb",
+  "bank-canada",
+  "find-a-tender",
+  "prozorro",
+];
 const legal = {
+  prozorro: [
+    "https://prozorro.gov.ua/openprocurement",
+    ["public.api.openprocurement.org", "prozorro.gov.ua"],
+    "Official public API permits free reuse including commercial use with attribution; published data only. No private documents/contacts, no inheritance of tender quantities into awards or contracts.",
+  ],
   "world-bank": [
     "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
     ["thedocs.worldbank.org", "www.worldbank.org", "api.worldbank.org"],
@@ -182,7 +194,11 @@ const records = candidates.map(
       allowed_hosts: l?.[1] ?? [new URL(url).hostname],
       can_collect: !!l,
       min_interval_seconds:
-        id === "cftc-cot" ? 21600 : id === "find-a-tender" ? 3600 : 86400,
+        id === "cftc-cot"
+          ? 21600
+          : ["find-a-tender", "prozorro"].includes(id)
+            ? 3600
+            : 86400,
       metadata: {
         purpose,
         research: a,

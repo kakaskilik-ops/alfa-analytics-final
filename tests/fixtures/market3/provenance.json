@@ -1,0 +1,28 @@
+{
+  "attribution": [
+    "World Bank, Pink Sheet",
+    "Prozorro public procurement system"
+  ],
+  "terms": [
+    "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "https://prozorro.gov.ua/openprocurement"
+  ],
+  "records": [
+    {
+      "file": "world-bank-history.json",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "capturedDate": "2026-12-02",
+      "sha256": "382d7f8c7c7e7f73cd296c67de2ed1fab4f6a490fdb204dba7b64632ac8a39e8",
+      "note": "716 existing source-attributed DB observations, 2011-12 through 2026-10; selected public fields, USD per metric tonne. Raw source links are preserved per row.",
+      "productionSeed": false
+    },
+    {
+      "file": "prozorro-copper.json",
+      "url": "https://public.api.openprocurement.org/api/2.5/tenders/910ef2fe12cc45db80a8c0c0ca46e36d",
+      "capturedDate": "2026-12-02",
+      "sha256": "069940626b973d01400c30f0214f195533799fd28a8c4d4cc42337784c23f2d2",
+      "note": "Documented excerpt from the real API response: contacts, addresses, attachments and bids excluded; budget, award and contract remain distinct.",
+      "productionSeed": false
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-02",
+  "purpose": "Targeted free commercial evidence investigation; HTTP availability is not a license or a verified price",
+  "probes": [
+    {
+      "id": "prozorro_contract",
+      "url": "https://public.api.openprocurement.org/api/2.5/tenders/910ef2fe12cc45db80a8c0c0ca46e36d",
+      "at": "2026-12-02T13:04:20.355Z",
+      "status": 200,
+      "bytes": 83518,
+      "contentType": "application/json",
+      "sha256": "000770130198346dfe0a5a9608e96a587174a033f4f085b3f7f08b44a3ec70c0"
+    },
+    {
+      "id": "prozorro_docs",
+      "url": "https://prozorro-api-docs.readthedocs.io/uk/master/",
+      "at": "2026-12-02T13:04:21.484Z",
+      "status": 200,
+      "bytes": 104064,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "d4b253a616b4a39b3ca5174a20fb0c78ff9100e62b289048f8b0224993bb59cc"
+    },
+    {
+      "id": "ctia_prices",
+      "url": "https://wiki.ctia.com.cn/category/tungsten-price/",
+      "at": "2026-12-02T13:04:21.643Z",
+      "status": 404,
+      "bytes": 138,
+      "contentType": "text/html",
+      "sha256": "301bd9f16f94feedfae7a946a14bac38cb73c43efe6117bc5586835af03d7d6f"
+    },
+    {
+      "id": "ctia_license",
+      "url": "https://wiki.ctia.com.cn/wp-content/uploads/2025/04/09082719593.pdf",
+      "at": "2026-12-02T13:04:23.530Z",
+      "error": "Error"
+    },
+    {
+      "id": "jinchuan",
+      "url": "https://www.jnmc.com/",
+      "at": "2026-12-02T13:04:32.206Z",
+      "status": 200,
+      "bytes": 93968,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6d828e0daee32f17f03b1b3d3faca7262859be738ebbe40f9820823de4de2864"
+    },
+    {
+      "id": "jiugang",
+      "url": "https://eps.jiugang.com/",
+      "at": "2026-12-02T13:04:36.049Z",
+      "error": "TypeError"
+    },
+    {
+      "id": "ansteel",
+      "url": "https://bid.ansteel.cn/zbjjxx/001001/20260728/ac23cce8-7062-43fe-b98c-fbfdf748005a.html",
+      "at": "2026-12-02T13:04:36.372Z",
+      "status": 200,
+      "bytes": 47224,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "bdd2f42640da5c00623e6b34c9f2b230e323c8b943654598e6e1532442ba3bcf"
+    },
+    {
+      "id": "ted_xml",
+      "url": "https://ted.europa.eu/en/notice/837220-2026/xml",
+      "at": "2026-12-02T13:04:37.950Z",
+      "status": 202,
+      "bytes": 0,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "ted_cat",
+      "url": "https://ted.europa.eu/en/notice/289736-2026/xml",
+      "at": "2026-12-02T13:04:38.405Z",
+      "status": 202,
+      "bytes": 0,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "cssc",
+      "url": "https://www.ebuy.csemc.com/",
+      "at": "2026-12-02T13:04:38.645Z",
+      "error": "TypeError"
+    },
+    {
+      "id": "cbex",
+      "url": "https://www.cbex.com.cn/",
+      "at": "2026-12-02T13:04:38.726Z",
+      "status": 521,
+      "bytes": 886,
+      "contentType": null,
+      "sha256": "195db03156b3f0d21ff738378c4220d81e0ba1fc4aaa35f786a7fb4921147c91"
+    },
+    {
+      "id": "kme",
+      "url": "https://www.kme.com/en/services/metal-prices",
+      "at": "2026-12-02T13:04:40.389Z",
+      "error": "TypeError"
+    },
+    {
+      "id": "usgs_tungsten",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tungsten.pdf",
+      "at": "2026-12-02T13:21:31.263Z",
+      "status": 403,
+      "bytes": 25,
+      "type": "text/plain",
+      "sha256": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b"
+    },
+    {
+      "id": "usgs_molybdenum",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-molybdenum.pdf",
+      "at": "2026-12-02T13:21:31.408Z",
+      "status": 403,
+      "bytes": 25,
+      "type": "text/plain",
+      "sha256": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b"
+    },
+    {
+      "id": "usgs_niobium",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-niobium.pdf",
+      "at": "2026-12-02T13:21:31.525Z",
+      "status": 403,
+      "bytes": 25,
+      "type": "text/plain",
+      "sha256": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b"
+    },
+    {
+      "id": "usgs_data",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/",
+      "at": "2026-12-02T13:21:31.615Z",
+      "status": 403,
+      "bytes": 25,
+      "type": "text/plain",
+      "sha256": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b"
+    },
+    {
+      "id": "ctia_price",
+      "url": "https://news.chinatungsten.com/en/tungsten-price.html",
+      "at": "2026-12-02T13:21:31.681Z",
+      "status": 200,
+      "bytes": 70165,
+      "type": "text/html; charset=utf-8",
+      "sha256": "80b3a896725157a424d27e48d20db84848a5f9b6e90c966d4b50502cb6ac61ba"
+    },
+    {
+      "id": "ctia_info",
+      "url": "https://www.chinatungsten.com/tungsten-price.html",
+      "at": "2026-12-02T13:21:36.464Z",
+      "status": 404,
+      "bytes": 268,
+      "type": "text/html; charset=iso-8859-1",
+      "sha256": "d907436c03cc12b97f08862ca0ceb252d87a7840b1d8a3b312e12373e4f03c78"
+    },
+    {
+      "id": "ctia_robots",
+      "url": "https://news.chinatungsten.com/robots.txt",
+      "at": "2026-12-02T13:21:39.694Z",
+      "status": 200,
+      "bytes": 1781,
+      "type": "text/plain",
+      "sha256": "f5b48bdaa2963f49c16d06cc7fc13c40dcc89eb667feb134b145818d1084dd9a"
+    },
+    {
+      "id": "smm_minor",
+      "url": "https://www-old.metal.com/price/Minor-Metals/Tungsten",
+      "at": "2026-12-02T13:21:42.768Z",
+      "status": 200,
+      "bytes": 117610,
+      "type": "text/html; charset=utf-8",
+      "sha256": "92a485befc8e21f5782bfc1e4fb79095d1b7221e4e7bfdaa54b59c1fde535f91"
+    },
+    {
+      "id": "qqthj_few",
+      "url": "https://www.qqthj.com/news/202612023702156.html",
+      "at": "2026-12-02T13:21:44.593Z",
+      "status": 200,
+      "bytes": 40607,
+      "type": "text/html; charset=utf-8",
+      "sha256": "98480decfaef47ba29a0ecb5fcbd694646ab504e70b8ebd26c95573ab0c1154a"
+    },
+    {
+      "id": "nbu_fx",
+      "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date=20261019&json",
+      "at": "2026-12-02T13:21:52.510Z",
+      "status": 403,
+      "bytes": 55,
+      "type": "application/json",
+      "sha256": "35e642f0e1bd426b9d8b0ee0284aefe801873dc13c18819fbeeaf2bf47136664"
+    }
+  ]
+}
