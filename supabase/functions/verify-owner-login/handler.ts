@@ -26,6 +26,7 @@ export async function handler(req: Request): Promise<Response> {
   let testEngine = false;
   let testDataCenter = false;
   let testIndex = false;
+  let testIndex4 = false;
   let world = false;
   try {
     const body = await req.json();
@@ -33,6 +34,7 @@ export async function handler(req: Request): Promise<Response> {
     testEngine = body.testEngine === true;
     testDataCenter = body.testDataCenter === true;
     testIndex = body.testIndex === true;
+    testIndex4 = body.testIndex4 === true;
     world = body.world === true;
   } catch {
     /* Default: no model request. */
@@ -50,6 +52,9 @@ export async function handler(req: Request): Promise<Response> {
   let dataCenterObservations = 0;
   let indexRlsAccess = false;
   let indexMaterials = 0;
+  let index4RlsAccess = false;
+  let index4Materials = 0;
+  let index4HistoryRows = 0;
   let aiVerified = false,
     aiFacts = 0,
     aiPricePoints = 0,
@@ -174,6 +179,28 @@ export async function handler(req: Request): Promise<Response> {
         report.publicPriceWrites === false &&
         indexMaterials === 13;
     }
+    if (testIndex4 && passed && ownerOperations) {
+      const [r, h] = await Promise.all([
+        client
+          .from("alfa_index_reports")
+          .select("report")
+          .order("generated_at", { ascending: false })
+          .limit(1),
+        client.from("alfa_index_history").select("metal_id"),
+      ]);
+      const report = r.data?.[0]?.report;
+      index4Materials = report?.metals?.length ?? 0;
+      index4HistoryRows = h.data?.length ?? 0;
+      index4RlsAccess =
+        !r.error &&
+        !h.error &&
+        report?.method === "ALFA-ME-4.0" &&
+        report.scope === "owner_experimental" &&
+        report.publicPriceWrites === false &&
+        report.validatedMetals === 0 &&
+        index4Materials === 13 &&
+        index4HistoryRows >= 13;
+    }
     if (testAi && passed && ownerOperations) {
       // Real owner session through the public chat handler and its usual quotas; never the service key.
       const ai = await client.functions.invoke("ai-analyze", {
@@ -230,6 +257,14 @@ export async function handler(req: Request): Promise<Response> {
       ...(testIndex
         ? { testedIndex: true, indexRlsAccess, indexMaterials }
         : {}),
+      ...(testIndex4
+        ? {
+            testedIndex4: true,
+            index4RlsAccess,
+            index4Materials,
+            index4HistoryRows,
+          }
+        : {}),
       ...(testDataCenter
         ? {
             testedDataCenter: true,
@@ -246,6 +281,7 @@ export async function handler(req: Request): Promise<Response> {
       (!testEngine || engineRlsAccess) &&
       (!testDataCenter || dataCenterRlsAccess) &&
       (!testIndex || indexRlsAccess) &&
+      (!testIndex4 || index4RlsAccess) &&
       (!testAi || aiVerified)
       ? 200
       : 503,

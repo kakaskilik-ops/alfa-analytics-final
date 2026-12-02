@@ -1,0 +1,168 @@
+[
+  {
+    "data": {
+      "id": "2d8fab20be534e75abede143228e6228",
+      "tender_id": "6a3bba4effa14ae188ebff81f3546820",
+      "tenderID": "UA-2026-11-13-010118-a",
+      "contractID": "UA-2026-11-13-010118-a-a1",
+      "title": "Молібденовий штабік МШВ",
+      "dateSigned": "2026-11-13T00:00:00+02:00",
+      "dateModified": "2026-11-13T14:12:07.260116+02:00",
+      "status": "active",
+      "value": {
+        "amount": 171187.2,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": true,
+        "amountNet": 142656
+      },
+      "period": {
+        "startDate": "2026-11-13T00:00:00+02:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "366876b93cc74271bde6f6b29351e39a",
+          "description": "Молібденовий штабік МШВ",
+          "quantity": 29.72,
+          "unit": {
+            "name": "кілограм",
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Молібден, технецій, рутеній і родій",
+            "scheme": "ДК021",
+            "id": "14740000-0"
+          },
+          "deliveryDate": {
+            "endDate": "2026-12-10T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "documentType": "contractSigned",
+          "format": "application/pdf",
+          "title": "Договір від 13.11.2026 № 280_26-юр.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "data": {
+      "id": "8f07fcfbf8c545f7a45b9ef84a8b5f2d",
+      "tender_id": "0234556fba4647ab856cddd85f3e9bf8",
+      "tenderID": "UA-2026-11-27-005978-a",
+      "contractID": "UA-2026-11-27-005978-a-a1",
+      "title": "Молібден штабік МШВ",
+      "dateSigned": "2026-11-26T00:00:00+02:00",
+      "dateModified": "2026-11-27T11:36:41.981940+02:00",
+      "status": "active",
+      "value": {
+        "amount": 13500,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": true,
+        "amountNet": 11250
+      },
+      "period": {
+        "startDate": "2026-11-26T00:00:00+02:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "3526c5effec54a2e8ee28047fec9145a",
+          "description": "Молібден штабік МШВ",
+          "quantity": 2.5,
+          "unit": {
+            "name": "кілограм",
+            "value": {
+              "amount": 4500,
+              "currency": "UAH",
+              "valueAddedTaxIncluded": false
+            },
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Молібден",
+            "scheme": "ДК021",
+            "id": "14741000-7"
+          },
+          "deliveryDate": {
+            "startDate": "2026-11-26T00:00:00+02:00",
+            "endDate": "2026-12-31T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "documentType": "contractSigned",
+          "format": "application/pdf",
+          "title": "Дог#25-22.pdf"
+        },
+        {
+          "documentType": "contractAnnexe",
+          "format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "title": "Іформація КБ до Дог.№ 25-22 від 26.11.2026 р..docx"
+        }
+      ]
+    }
+  },
+  {
+    "data": {
+      "id": "6aac18beb74f42ea98b8f7c0c95d52a1",
+      "tender_id": "b423de65a6a749e389a1141d4367d166",
+      "tenderID": "UA-2026-11-27-005577-a",
+      "contractID": "UA-2026-11-27-005577-a-a1",
+      "title": "Кобальт металевий",
+      "dateSigned": "2026-11-26T00:00:00+02:00",
+      "dateModified": "2026-11-27T11:26:40.852660+02:00",
+      "status": "active",
+      "value": {
+        "amount": 13860,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": true,
+        "amountNet": 11550
+      },
+      "period": {
+        "startDate": "2026-11-26T00:00:00+02:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "87e7cbf9bf2b46739dfa7cfbb55f1ac4",
+          "description": "Кобальт металевий",
+          "quantity": 2.75,
+          "unit": {
+            "name": "кілограм",
+            "value": {
+              "amount": 4200,
+              "currency": "UAH",
+              "valueAddedTaxIncluded": false
+            },
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Кобальт",
+            "scheme": "ДК021",
+            "id": "14733000-8"
+          },
+          "deliveryDate": {
+            "startDate": "2026-11-26T00:00:00+02:00",
+            "endDate": "2026-12-03T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "documentType": "contractSigned",
+          "format": "application/pdf",
+          "title": "Дог#25-22.pdf"
+        },
+        {
+          "documentType": "contractAnnexe",
+          "format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "title": "Іформація КБ до Дог.№ 25-22 від 26.11.2026 р..docx"
+        }
+      ]
+    }
+  }
+]

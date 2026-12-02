@@ -7,6 +7,13 @@ import {
   parseProzorro,
   prozorroExcerpt,
 } from "../../../shared/prozorro.ts";
+import {
+  CONTRACT_SEEDS,
+  contractExcerpt,
+  contractFxUrl,
+  parseContract,
+} from "../../../shared/prozorroContracts.ts";
+import { sourceDay } from "../../../shared/monitor.ts";
 export async function collectProzorro(
   cursor: Record<string, unknown>,
   now: number,
@@ -79,7 +86,18 @@ export async function collectProzorro(
       ]),
     ],
     records = [],
-    raws = [];
+    raws: unknown[] = [];
+  const pendingContracts = Array.isArray(cursor.pendingContracts)
+    ? cursor.pendingContracts
+    : [];
+  if (
+    pendingContracts.length > 100 ||
+    pendingContracts.some(
+      (x) => typeof x !== "string" || !/^[a-f0-9]{32}$/.test(x),
+    )
+  )
+    throw Error("dc_prozorro_contract_cursor");
+  const foundContracts: string[] = [];
   for (const id of selected) {
     await new Promise((r) => setTimeout(r, 350));
     const body = await get(PROZORRO_ORIGIN + path + "/" + id);
@@ -89,6 +107,77 @@ export async function collectProzorro(
     if (rows.length) {
       raws.push(excerpt);
       records.push(...rows);
+      foundContracts.push(
+        ...(Array.isArray(body.data.contracts) ? body.data.contracts : [])
+          .map((c: { id?: unknown }) => c.id)
+          .filter(
+            (x: unknown): x is string =>
+              typeof x === "string" && /^[a-f0-9]{32}$/.test(x),
+          ),
+      );
+    }
+  }
+  const queue = [
+      ...new Set([...(pendingContracts as string[]), ...foundContracts]),
+    ]
+      .filter((x) => !CONTRACT_SEEDS.includes(x))
+      .slice(0, 100),
+    contractIds = [...CONTRACT_SEEDS, ...queue.slice(0, 1)],
+    contracts: unknown[] = [],
+    warnings: { id: string; code: string }[] = [];
+  for (const id of contractIds) {
+    await new Promise((r) => setTimeout(r, 350));
+    try {
+      const body = await get(PROZORRO_ORIGIN + "/api/2.5/contracts/" + id);
+      if (body.data?.id !== id) throw Error("dc_prozorro_contract_id_mismatch");
+      contracts.push(contractExcerpt(body));
+    } catch (e) {
+      if (e instanceof CenterSourceError && e.code === "dc_prozorro_http_404")
+        warnings.push({ id, code: "contract_not_published" });
+      else throw e;
+    }
+  }
+  let fx: unknown = Array.isArray(cursor.fxRates) ? cursor.fxRates : [],
+    fxRaw: unknown = null,
+    fxWarning: string | null = null,
+    fxNextAt =
+      typeof cursor.fxNextAt === "number" && Number.isFinite(cursor.fxNextAt)
+        ? cursor.fxNextAt
+        : 0;
+  const fxUrl = contractFxUrl(now),
+    dates = new Set(
+      contracts
+        .map((c) =>
+          sourceDay((c as { data: { dateSigned?: unknown } }).data.dateSigned),
+        )
+        .filter(Boolean),
+    );
+  if (contracts.length && now >= fxNextAt) {
+    fxNextAt = now + 86400000;
+    try {
+      const r = await fetchFeed(fxUrl, ["api.frankfurter.dev"], {
+        Accept: "application/json",
+      });
+      if (!r.ok) {
+        fxNextAt =
+          now +
+          Math.max(86400, retryDelay(r.headers.get("retry-after"))) * 1000;
+        await r.body?.cancel();
+        throw Error("fx_http_" + r.status);
+      }
+      fxRaw = JSON.parse(await limitedText(r, 2097152));
+      if (Array.isArray(fxRaw))
+        fx = fxRaw.filter((r) => r && dates.has(r.date)).slice(0, 8);
+      else throw Error("fx_schema");
+    } catch {
+      fxWarning = "dated_fx_unavailable_native_prices_preserved";
+    }
+  }
+  for (const c of contracts) {
+    const parsed = parseContract(c, fx, now);
+    if (parsed.length) {
+      records.push(...parsed);
+      raws.push(c);
     }
   }
   return {
@@ -98,13 +187,27 @@ export async function collectProzorro(
       license: "https://prozorro.gov.ua/openprocurement",
       source: feedUrl,
       excerpts: raws,
+      contractsEndpoint: PROZORRO_ORIGIN + "/api/2.5/contracts",
+      contractWarnings: warnings,
+      fx: {
+        sourceUrl: fxUrl,
+        attribution: "Frankfurter v2 blended reference rates",
+        rightsUrl: "https://frankfurter.dev/",
+        warning: fxWarning,
+        response: fxRaw ?? fx,
+        cached: fxRaw === null,
+      },
     }),
     records,
-    seen: Math.max(seen, selected.length),
+    seen: Math.max(seen, selected.length) + contractIds.length,
     cursor: {
       next: next ?? first,
       pending: cursor.seeded === true ? ids.slice(6) : ids,
       seeded: true,
+      pendingContracts: queue.slice(1),
+      contractWarnings: warnings,
+      fxRates: fx,
+      fxNextAt,
       coverage: "bounded_feed_sampling_not_complete_procurement_market",
     },
   };

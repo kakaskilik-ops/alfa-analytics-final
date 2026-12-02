@@ -65,6 +65,7 @@ for (const name of [
   "collect-market-engine",
   "collect-data-center",
   "compute-market-index",
+  "compute-alfa-index",
 ])
   run([
     "functions",

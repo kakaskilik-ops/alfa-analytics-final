@@ -89,3 +89,5 @@ Frontend: Cloudflare Pages `alfa-analytics-final`, домен https://alfammetal
 ## Автоматизация и хостинг
 
 `npm run deploy:plan` готовит игнорируемый пакет SQL/Edge Functions. Перед применением сверяйте историю миграций, не запускайте старые миграции повторно. Фактический CI/CD находится в `.github/workflows/verify.yml` и `deploy.yml`: PR проверяется без production-ключей, main публикуется прежним workflow в существующий Pages project. В Actions передаются только публичные `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`. Сборка содержит `release.json`; публикация сохраняет предыдущие модули и проверяет SHA-256/HTML/404 на рабочем домене. [Расписания, резервирование и откат](docs/FINAL-RELEASE-2026-12-01.md).
+
+[ALFA INDEX 4.0: расчёты, договорные входы и фактические ограничения](docs/ALFA-INDEX-4.md).

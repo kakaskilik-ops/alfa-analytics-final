@@ -1,0 +1,1010 @@
+[
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-30",
+    "usd_per_kg": 12.177000120679411,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-30"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-30",
+    "usd_per_kg": 3.7149999997451677,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-30"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-27",
+    "usd_per_kg": 12.311500122012347,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-27"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-27",
+    "usd_per_kg": 3.676999999747769,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-27"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-26",
+    "usd_per_kg": 11.965000118578384,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-26"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-26",
+    "usd_per_kg": 3.6459999997499075,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-26"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-25",
+    "usd_per_kg": 11.703000115981867,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-25"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-25",
+    "usd_per_kg": 3.520499999758506,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-25"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-24",
+    "usd_per_kg": 12.035000119272112,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-24"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-24",
+    "usd_per_kg": 3.664999999748607,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-24"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-23",
+    "usd_per_kg": 12.165000120560471,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-23"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-23",
+    "usd_per_kg": 3.630499999750966,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-23"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-20",
+    "usd_per_kg": 12.230500121209623,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-20"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-20",
+    "usd_per_kg": 3.669999999748254,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-20"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-19",
+    "usd_per_kg": 12.570000124574207,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-19"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-19",
+    "usd_per_kg": 3.714499999745212,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-19"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-18",
+    "usd_per_kg": 12.750000126358078,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-18"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-18",
+    "usd_per_kg": 3.731999999743999,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-18"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-17",
+    "usd_per_kg": 13.225500131070502,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-17"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-17",
+    "usd_per_kg": 3.775999999740979,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-17"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-16",
+    "usd_per_kg": 13.375000132552119,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-16"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-16",
+    "usd_per_kg": 3.8479999997360403,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-16"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-13",
+    "usd_per_kg": 13.61000013488106,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-13"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-13",
+    "usd_per_kg": 3.7449999997431176,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-13"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-12",
+    "usd_per_kg": 13.712000135891925,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-12"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-12",
+    "usd_per_kg": 3.760499999742059,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-12"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-11",
+    "usd_per_kg": 13.875500137512278,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-11"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-11",
+    "usd_per_kg": 3.7939999997397442,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-11"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-10",
+    "usd_per_kg": 13.99200013866686,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-10"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-10",
+    "usd_per_kg": 3.76799999974153,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-10"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-09",
+    "usd_per_kg": 14.030000139043455,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-09"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-09",
+    "usd_per_kg": 3.7539999997425,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-09"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-06",
+    "usd_per_kg": 13.955000138300166,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-06"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-06",
+    "usd_per_kg": 3.7589999997421475,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-06"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-05",
+    "usd_per_kg": 14.11000013983628,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-05"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-05",
+    "usd_per_kg": 3.8769999997340565,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-05"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-04",
+    "usd_per_kg": 14.201000140738126,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-04"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-04",
+    "usd_per_kg": 3.8749999997341886,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-04"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-03",
+    "usd_per_kg": 14.11050013984124,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-03"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-03",
+    "usd_per_kg": 3.8689999997346076,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-03"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-11-02",
+    "usd_per_kg": 14.380000142512097,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-11-02"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-11-02",
+    "usd_per_kg": 3.934999999730088,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-11-02"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-30",
+    "usd_per_kg": 14.449000143195928,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-30"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-30",
+    "usd_per_kg": 3.9554999997286773,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-30"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-29",
+    "usd_per_kg": 14.560000144295989,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-29"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-29",
+    "usd_per_kg": 3.9799999997270015,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-29"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-28",
+    "usd_per_kg": 14.67550014544063,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-28"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-28",
+    "usd_per_kg": 3.9599999997283684,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-28"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-27",
+    "usd_per_kg": 14.625000144940158,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-27"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-27",
+    "usd_per_kg": 3.926999999730639,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-27"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-26",
+    "usd_per_kg": 14.500000143701358,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-26"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-26",
+    "usd_per_kg": 3.8999999997324912,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-26"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-23",
+    "usd_per_kg": 14.415000142858974,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-23"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-23",
+    "usd_per_kg": 3.789999999740031,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-23"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-22",
+    "usd_per_kg": 14.215000140876885,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-22"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-22",
+    "usd_per_kg": 3.726999999744352,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-22"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-21",
+    "usd_per_kg": 14.441000143116627,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-21"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-21",
+    "usd_per_kg": 3.7709999997413317,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-21"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-20",
+    "usd_per_kg": 14.540000144097773,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-20"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-20",
+    "usd_per_kg": 3.7359999997437345,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-20"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-19",
+    "usd_per_kg": 14.49600014366172,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-19"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-19",
+    "usd_per_kg": 3.775999999740979,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-19"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-16",
+    "usd_per_kg": 14.595000144642842,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-16"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-16",
+    "usd_per_kg": 3.738999999743536,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-16"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-15",
+    "usd_per_kg": 14.53900014408785,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-15"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-15",
+    "usd_per_kg": 3.7239999997445503,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-15"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-14",
+    "usd_per_kg": 14.75100014618888,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-14"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-14",
+    "usd_per_kg": 3.802999999739127,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-14"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-13",
+    "usd_per_kg": 14.741000146089759,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-13"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-13",
+    "usd_per_kg": 3.8209999997378925,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-13"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-12",
+    "usd_per_kg": 14.822000146892506,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-12"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-12",
+    "usd_per_kg": 3.810999999738598,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-12"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-09",
+    "usd_per_kg": 14.689000145574429,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-09"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-09",
+    "usd_per_kg": 3.839999999736592,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-09"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-08",
+    "usd_per_kg": 14.526000143959013,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-08"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-08",
+    "usd_per_kg": 3.780999999740648,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-08"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-07",
+    "usd_per_kg": 14.510000143800458,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-07"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-07",
+    "usd_per_kg": 3.7989999997394137,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-07"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-06",
+    "usd_per_kg": 14.505000143750896,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-06"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-06",
+    "usd_per_kg": 3.802999999739127,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-06"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-05",
+    "usd_per_kg": 14.43000014300763,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-05"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-05",
+    "usd_per_kg": 3.7739999997411333,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-05"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-02",
+    "usd_per_kg": 14.355000142264341,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-02"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-02",
+    "usd_per_kg": 3.7979999997394795,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-02"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-10-01",
+    "usd_per_kg": 14.335000142066125,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-10-01"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-10-01",
+    "usd_per_kg": 3.8339999997370104,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-10-01"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-30",
+    "usd_per_kg": 14.487000143572521,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-30"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-30",
+    "usd_per_kg": 3.9539999997287874,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-30"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-29",
+    "usd_per_kg": 14.474500143448642,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-29"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-29",
+    "usd_per_kg": 3.9769999997272,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-29"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-28",
+    "usd_per_kg": 14.544500144142372,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-28"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-28",
+    "usd_per_kg": 3.9569999997285668,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-28"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-25",
+    "usd_per_kg": 14.74000014607986,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-25"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-25",
+    "usd_per_kg": 4.059999999721512,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-25"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-24",
+    "usd_per_kg": 14.765000146327615,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-24"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-24",
+    "usd_per_kg": 3.980999999726935,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-24"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-23",
+    "usd_per_kg": 14.7350001460303,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-23"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-23",
+    "usd_per_kg": 3.948999999729118,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-23"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-22",
+    "usd_per_kg": 14.79700014664475,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-22"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-22",
+    "usd_per_kg": 4.005999999725216,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-22"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-21",
+    "usd_per_kg": 14.788000146555552,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-21"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-21",
+    "usd_per_kg": 4.0179999997244,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-21"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-18",
+    "usd_per_kg": 14.529000143988753,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-18"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-18",
+    "usd_per_kg": 4.009999999724929,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-18"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-17",
+    "usd_per_kg": 14.400500142715254,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-17"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-17",
+    "usd_per_kg": 3.9409999997296694,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-17"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-16",
+    "usd_per_kg": 14.227000140995802,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-16"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-16",
+    "usd_per_kg": 3.936999999729956,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-16"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-15",
+    "usd_per_kg": 14.045000139192112,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-15"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-15",
+    "usd_per_kg": 3.92199999973097,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-15"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-14",
+    "usd_per_kg": 14.044000139182192,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-14"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-14",
+    "usd_per_kg": 3.9509999997289857,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-14"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-11",
+    "usd_per_kg": 14.238500141109782,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-11"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-11",
+    "usd_per_kg": 4.014999999724599,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-11"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-10",
+    "usd_per_kg": 14.390000142611195,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-10"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-10",
+    "usd_per_kg": 4.104999999718426,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-10"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-09",
+    "usd_per_kg": 14.672000145405951,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-09"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-09",
+    "usd_per_kg": 4.18599999971287,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-09"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-08",
+    "usd_per_kg": 14.73700014605012,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-08"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-08",
+    "usd_per_kg": 4.109999999718073,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-08"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-07",
+    "usd_per_kg": 14.540000144097773,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-07"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-07",
+    "usd_per_kg": 4.156999999714854,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-07"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-04",
+    "usd_per_kg": 14.371000142422899,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-04"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-04",
+    "usd_per_kg": 4.08699999971966,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-04"
+  },
+  {
+    "metal_id": "copper",
+    "observed_on": "2026-09-03",
+    "usd_per_kg": 14.35900014230398,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04701XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04701XD:2026-09-03"
+  },
+  {
+    "metal_id": "zinc",
+    "observed_on": "2026-09-03",
+    "usd_per_kg": 3.9954999997259435,
+    "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04703XD/html",
+    "source_id": "bcrp",
+    "record_key": "PD04703XD:2026-09-03"
+  }
+]
