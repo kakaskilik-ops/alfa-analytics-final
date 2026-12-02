@@ -279,7 +279,9 @@ export function eurostatRequest(now = Date.now()) {
     freq: "M",
     reporter: "DE",
     partner: "WORLD",
-    sinceTimePeriod: `${date.getUTCFullYear() - 1}-01`,
+    // Ten years provide a meaningful paired price/flow history; the fixed 13-product
+    // request still stays below the parser's 10,000-cell and ingestion limits.
+    sinceTimePeriod: `${date.getUTCFullYear() - 9}-01`,
     untilTimePeriod: previous,
   }))
     u.searchParams.set(k, v);
@@ -296,6 +298,15 @@ export function parseEurostat(
   url: string,
   now = Date.now(),
 ): CenterObservation[] {
+  const request = new URL(url),
+    endpoint = new URL(EUROSTAT_ENDPOINT);
+  if (
+    request.origin !== endpoint.origin ||
+    request.pathname !== endpoint.pathname ||
+    request.username ||
+    request.password
+  )
+    throw Error("dc_eurostat_source");
   const b = object(input),
     ids = b.id as string[],
     sizes = b.size as number[],
@@ -335,10 +346,6 @@ export function parseEurostat(
     throw Error("dc_eurostat_dimensions");
   const labels = object(object(object(dims.product).category).label),
     status = typeof b.status === "string" ? b.status : object(b.status);
-  const updated =
-    typeof b.updated === "string" && Number.isFinite(Date.parse(b.updated))
-      ? new Date(b.updated).toISOString()
-      : null;
   const out: CenterObservation[] = [];
   for (const [index, v] of Object.entries(values)) {
     let n = Number(index);
@@ -367,6 +374,22 @@ export function parseEurostat(
     if (flag === "c" || flag === "C") continue;
     const money = selected.indicators === "VALUE_IN_EUROS",
       period = periodMonth(selected.time);
+    // Stable single-cell citation and semantic coordinates prevent every overlapping
+    // history window/dataset timestamp from creating thousands of false revisions.
+    // The full batch URL, JSON indices and dataset update timestamp remain in raw provenance.
+    const cellUrl = new URL(EUROSTAT_ENDPOINT);
+    for (const [k, v] of Object.entries({
+      lang: "en",
+      freq: "M",
+      reporter: "DE",
+      partner: "WORLD",
+      product: selected.product,
+      flow: selected.flow,
+      indicators: selected.indicators,
+      sinceTimePeriod: selected.time,
+      untilTimePeriod: selected.time,
+    }))
+      cellUrl.searchParams.set(k, v);
     out.push(
       validateCenterObservation(
         {
@@ -384,8 +407,8 @@ export function parseEurostat(
           currency: money ? "EUR" : null,
           ...period,
           datePrecision: "month",
-          sourceUpdatedAt: updated,
-          sourceUrl: url,
+          sourceUpdatedAt: null,
+          sourceUrl: cellUrl.href,
           region: "Германия; таможенный репортёр, не место поставки",
           specification: {
             commodityCode: selected.product,
@@ -402,7 +425,10 @@ export function parseEurostat(
           provenance: {
             provider: "Eurostat Comext",
             upstreamGroup: "customs:DE",
-            fieldPath: `value[${index}]`,
+            fieldPath: "JSON-stat value at exact dimension coordinates",
+            dimensionCoordinates: selected,
+            timestampMeaning:
+              "individual observation update unknown; dataset updated timestamp retained in raw batch",
             status: flag,
             flow: selected.flow,
             partner: "WORLD",

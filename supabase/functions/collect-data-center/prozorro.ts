@@ -166,18 +166,40 @@ export async function collectProzorro(
         throw Error("fx_http_" + r.status);
       }
       fxRaw = JSON.parse(await limitedText(r, 2097152));
-      if (Array.isArray(fxRaw))
+      if (Array.isArray(fxRaw)) {
+        const latest = fxRaw
+          .filter(
+            (r) =>
+              r &&
+              r.base === "UAH" &&
+              r.quote === "USD" &&
+              sourceDay(r.date) &&
+              r.date <= new Date(now).toISOString().slice(0, 10),
+          )
+          .map((r) => r.date)
+          .sort()
+          .slice(-1)[0];
+        if (latest) dates.add(latest);
         fx = fxRaw.filter((r) => r && dates.has(r.date)).slice(0, 8);
-      else throw Error("fx_schema");
+      } else throw Error("fx_schema");
     } catch {
       fxWarning = "dated_fx_unavailable_native_prices_preserved";
     }
   }
   for (const c of contracts) {
-    const parsed = parseContract(c, fx, now);
-    if (parsed.length) {
-      records.push(...parsed);
-      raws.push(c);
+    try {
+      const parsed = parseContract(c, fx, now);
+      if (parsed.length) {
+        records.push(...parsed);
+        raws.push(c);
+      }
+    } catch (e) {
+      if (e instanceof Error && e.message === "dc_contract_amount_mismatch")
+        warnings.push({
+          id: (c as { data: { id: string } }).data.id,
+          code: "contract_amount_mismatch_quarantined",
+        });
+      else throw e;
     }
   }
   return {

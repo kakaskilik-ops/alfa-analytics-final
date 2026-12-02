@@ -1,0 +1,81 @@
+{
+  "data": {
+    "id": "38a214f0116f440baec639ff88747061",
+    "tender_id": "ee921780357c4f69afb751bcd3964b66",
+    "tenderID": "UA-2026-09-28-004134-a",
+    "contractID": "UA-2026-09-28-004134-a-a1",
+    "title": "Хром металевий, кобальт за кодом ДК 021:2015:14730000-7 Хром, марганець, кобальт, ітрій і цирконій",
+    "dateSigned": "2026-09-25T00:00:00+03:00",
+    "dateModified": "2026-09-28T11:38:40.780467+03:00",
+    "status": "active",
+    "value": {
+      "amount": 59200.08,
+      "currency": "UAH",
+      "valueAddedTaxIncluded": true,
+      "amountNet": 49333.4
+    },
+    "period": {
+      "startDate": "2026-09-25T00:00:00+03:00",
+      "endDate": "2026-12-31T00:00:00+02:00"
+    },
+    "items": [
+      {
+        "id": "0b96851fc2684829ade8207c4b9860b2",
+        "description": "Хром металевий",
+        "quantity": 20,
+        "unit": {
+          "name": "кілограм",
+          "value": {
+            "amount": 860.004,
+            "currency": "UAH",
+            "valueAddedTaxIncluded": false
+          },
+          "code": "KGM"
+        },
+        "classification": {
+          "description": "Хром, марганець, кобальт, ітрій і цирконій",
+          "scheme": "ДК021",
+          "id": "14730000-7"
+        },
+        "deliveryDate": {
+          "startDate": "2026-09-25T00:00:00+03:00",
+          "endDate": "2026-09-30T00:00:00+03:00"
+        }
+      },
+      {
+        "id": "ed74827f95594725869c1a65bbc4ebc9",
+        "description": "Кобальт",
+        "quantity": 10,
+        "unit": {
+          "name": "кілограм",
+          "value": {
+            "amount": 4200,
+            "currency": "UAH",
+            "valueAddedTaxIncluded": false
+          },
+          "code": "KGM"
+        },
+        "classification": {
+          "description": "Хром, марганець, кобальт, ітрій і цирконій",
+          "scheme": "ДК021",
+          "id": "14730000-7"
+        },
+        "deliveryDate": {
+          "startDate": "2026-09-25T00:00:00+03:00",
+          "endDate": "2026-09-30T00:00:00+03:00"
+        }
+      }
+    ],
+    "documents": [
+      {
+        "documentType": "contractSigned",
+        "format": "application/pdf",
+        "title": "Договір 315-26.pdf"
+      },
+      {
+        "format": "application/pkcs7-signature",
+        "title": "sign.p7s"
+      }
+    ]
+  }
+}

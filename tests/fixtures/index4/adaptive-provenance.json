@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "file": "adaptive-contracts.json",
+      "sha256": "cffd596213eddddb586417823935d7e94f65057be9bac4b5e2d742413d7082d1",
+      "capturedDate": "2026-12-02",
+      "productionSeed": false
+    },
+    {
+      "file": "adaptive-contract-fx.json",
+      "sha256": "434a23c52729ae43ed5667624465d28223ff8cf8ec7a0e317d71cbb673f563c0",
+      "capturedDate": "2026-12-02",
+      "productionSeed": false
+    },
+    {
+      "file": "adaptive-surveys.json",
+      "sha256": "013171960ebfcedd230e3d7a34f3d5ed41160a2a6afda7c5ba5897b75c2ddae5",
+      "capturedDate": "2026-12-02",
+      "productionSeed": false
+    },
+    {
+      "file": "adaptive-survey-fx.json",
+      "sha256": "7d02bdf72235a840c4276006622218cc0651adcdf43034c1c88ba95bb57efc0d",
+      "capturedDate": "2026-12-02",
+      "productionSeed": false
+    },
+    {
+      "file": "contract-net-conflict.json",
+      "sha256": "a32d8eff3aea53262da538e526c8b1c31c9fcffc128f93d3a78ae141470a88ad",
+      "capturedDate": "2026-12-02",
+      "productionSeed": false
+    },
+    {
+      "file": "eurostat-history.json",
+      "sha256": "d1d34d46392e4ea2bab7ca0f33caae2da521268dbf0e9fb4c04cfe2a6db10a31",
+      "capturedDate": "2026-12-02",
+      "productionSeed": false,
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=en&freq=M&reporter=DE&partner=WORLD&sinceTimePeriod=2017-01&untilTimePeriod=2026-11&product=720270&product=720280&product=740311&product=760110&product=790111&product=800110&product=810110&product=810210&product=810320&product=810520&product=810921&product=811221&product=81129240&flow=1&flow=2&indicators=VALUE_IN_EUROS&indicators=QUANTITY_IN_100KG",
+      "note": "4,976 actual source cells for 13 products. Values are customs values/masses, not metal price observations."
+    }
+  ],
+  "attribution": [
+    "Prozorro public contracting API",
+    "NBS China",
+    "Frankfurter v2 attributed blended reference FX"
+  ],
+  "sources": [
+    "https://prozorro.gov.ua/openprocurement",
+    "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+    "https://frankfurter.dev/"
+  ],
+  "note": "Sanitized actual records, no contacts or identity fields. Currency conversions retain actual observation-day reference FX; fixtures are not current production prices."
+}

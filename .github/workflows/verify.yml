@@ -1,5 +1,6 @@
 name: Verify ALFA ANALYTICS
 on:
+  workflow_dispatch:
   push:
     branches: [main, feature/world-markets-news-ai]
   pull_request:

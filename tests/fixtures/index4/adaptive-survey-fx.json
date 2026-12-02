@@ -1,0 +1,23 @@
+[
+  {
+    "to": "USD",
+    "date": "2026-10-31",
+    "from": "CNY",
+    "rate": 0.15031265031265031,
+    "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR%2CRUB%2CCNY&expand=providers&from=2026-10-31&to=2026-11-30"
+  },
+  {
+    "to": "USD",
+    "date": "2026-11-10",
+    "from": "CNY",
+    "rate": 0.14999925000375,
+    "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR%2CRUB%2CCNY&expand=providers&from=2026-11-02&to=2026-12-02"
+  },
+  {
+    "to": "USD",
+    "date": "2026-11-20",
+    "from": "CNY",
+    "rate": 0.1499542639494954,
+    "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR%2CRUB%2CCNY&expand=providers&from=2026-11-02&to=2026-12-02"
+  }
+]

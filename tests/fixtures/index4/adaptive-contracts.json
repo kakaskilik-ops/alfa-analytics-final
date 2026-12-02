@@ -1,0 +1,284 @@
+[
+  {
+    "data": {
+      "id": "5a36b13c45ab40dfa769d6c398eaa288",
+      "tender_id": "de585cae6633498b940f2c0e687dc0c6",
+      "tenderID": "UA-2026-11-05-003239-a",
+      "contractID": "UA-2026-11-05-003239-a-a1",
+      "title": "Лист вольфрамовий",
+      "dateSigned": "2026-11-03T16:00:00+02:00",
+      "dateModified": "2026-12-02T10:30:44.358709+02:00",
+      "status": "terminated",
+      "value": {
+        "amount": 18576,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false,
+        "amountNet": 18576
+      },
+      "amountPaid": {
+        "amount": 18576,
+        "currency": "UAH",
+        "amountNet": 18576,
+        "valueAddedTaxIncluded": false
+      },
+      "terminationDetails": "",
+      "period": {
+        "startDate": "2026-11-03T00:00:00+02:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "217088a87bae47d6b9c73c7d3475644b",
+          "description": "Вольфрамовий лист ВА 0,5мм",
+          "quantity": 1.2,
+          "unit": {
+            "name": "кілограм",
+            "value": {
+              "amount": 15480,
+              "currency": "UAH",
+              "valueAddedTaxIncluded": false
+            },
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Вольфрам",
+            "scheme": "ДК021",
+            "id": "14755000-8"
+          },
+          "deliveryDate": {
+            "endDate": "2026-12-15T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "documentType": "contractSigned",
+          "format": "application/pdf",
+          "title": "147-26 СНП.pdf"
+        },
+        {
+          "format": "application/pkcs7-signature",
+          "title": "sign.p7s"
+        }
+      ]
+    }
+  },
+  {
+    "data": {
+      "id": "546a9b519bb84e0c9b5e47d10344ed1d",
+      "tender_id": "fb82f338b8c14c948f67f63f64ffaabb",
+      "tenderID": "UA-2026-11-09-005296-a",
+      "contractID": "UA-2026-11-09-005296-a-a1",
+      "title": "Цирконій йодидний.",
+      "dateSigned": "2026-11-06T11:45:00+02:00",
+      "dateModified": "2026-11-27T12:23:12.254049+02:00",
+      "status": "terminated",
+      "value": {
+        "amount": 46900,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false,
+        "amountNet": 46900
+      },
+      "amountPaid": {
+        "amount": 46900,
+        "currency": "UAH",
+        "amountNet": 46900,
+        "valueAddedTaxIncluded": false
+      },
+      "period": {
+        "startDate": "2026-11-06T00:00:00+02:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "5209c2f0f9b446f6ba2e4805b0c12b81",
+          "description": "Цирконій йодидний.",
+          "quantity": 7,
+          "unit": {
+            "name": "кілограм",
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Хром, марганець, кобальт, ітрій і цирконій",
+            "scheme": "ДК021",
+            "id": "14730000-7"
+          },
+          "deliveryDate": {
+            "startDate": "2026-11-09T00:00:00+02:00",
+            "endDate": "2026-11-18T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "documentType": "contractSigned",
+          "format": "application/pdf",
+          "title": "Д 8_26 від 06_11_2026_Цирконій йодидний.pdf"
+        },
+        {
+          "documentType": "notice",
+          "format": "application/pkcs7-signature",
+          "title": "sign.p7s"
+        }
+      ]
+    }
+  },
+  {
+    "data": {
+      "id": "f87a47d99f994f388098a5e9d3eccd7c",
+      "tender_id": "634238ba9ef84ea8a6c725bda79a7901",
+      "tenderID": "UA-2026-11-27-006100-a",
+      "contractID": "UA-2026-11-27-006100-a-a1",
+      "title": "Ніобій штабік",
+      "dateSigned": "2026-11-26T00:00:00+02:00",
+      "dateModified": "2026-11-27T11:40:18.899514+02:00",
+      "status": "active",
+      "value": {
+        "amount": 12000,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": true,
+        "amountNet": 10000
+      },
+      "period": {
+        "startDate": "2026-11-26T00:00:00+02:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "6030ee53646b44cdbea38501ead61da3",
+          "description": "Ніобій штабік",
+          "quantity": 2,
+          "unit": {
+            "name": "кілограм",
+            "value": {
+              "amount": 5000,
+              "currency": "UAH",
+              "valueAddedTaxIncluded": false
+            },
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Ніобій",
+            "scheme": "ДК021",
+            "id": "14791000-2"
+          },
+          "deliveryDate": {
+            "startDate": "2026-11-26T00:00:00+02:00",
+            "endDate": "2026-12-03T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "documentType": "contractSigned",
+          "format": "application/pdf",
+          "title": "Дог#25-22.pdf"
+        },
+        {
+          "documentType": "contractAnnexe",
+          "format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "title": "Іформація КБ до Дог.№ 25-22 від 26.11.2026 р..docx"
+        }
+      ]
+    }
+  },
+  {
+    "data": {
+      "id": "ce909bf1eaa94af3b295dfc74b537bcc",
+      "tender_id": "3dfca74309a444ed9c6b595378ba94dc",
+      "tenderID": "UA-2026-10-12-010027-a",
+      "contractID": "UA-2026-10-12-010027-a-a1",
+      "title": "Тантал",
+      "dateSigned": "2026-10-12T15:39:00+03:00",
+      "dateModified": "2026-10-12T15:46:07.826411+03:00",
+      "status": "active",
+      "value": {
+        "amount": 36900,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": false,
+        "amountNet": 36900
+      },
+      "period": {
+        "startDate": "2026-10-12T00:00:00+03:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "37be96a663b74b58ac1288a67cade760",
+          "description": "Тантал",
+          "quantity": 3,
+          "unit": {
+            "name": "кілограм",
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Кадмій, лютецій, гафній, тантал і вольфрам",
+            "scheme": "ДК021",
+            "id": "14750000-3"
+          },
+          "deliveryDate": {
+            "endDate": "2026-12-31T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "format": "application/pdf",
+          "title": "Договір 215-ХПІ від 12.10.2026 р..pdf"
+        }
+      ]
+    }
+  },
+  {
+    "data": {
+      "id": "f6ce0872ac244689a68893fa51145782",
+      "tender_id": "5ab99f0021ac4d90bbdc411dd8940760",
+      "tenderID": "UA-2026-10-20-014129-a",
+      "contractID": "UA-2026-10-20-014129-a-a1",
+      "title": "Порошок хрому",
+      "dateSigned": "2026-10-19T00:00:00+03:00",
+      "dateModified": "2026-10-20T19:00:12.950875+03:00",
+      "status": "active",
+      "value": {
+        "amount": 2160,
+        "currency": "UAH",
+        "valueAddedTaxIncluded": true,
+        "amountNet": 1800
+      },
+      "period": {
+        "startDate": "2026-10-19T00:00:00+03:00",
+        "endDate": "2026-12-31T00:00:00+02:00"
+      },
+      "items": [
+        {
+          "id": "b2e3c0fd9260405c883a58d5d08683b5",
+          "description": "Порошок хрому",
+          "quantity": 1,
+          "unit": {
+            "name": "кілограм",
+            "code": "KGM"
+          },
+          "classification": {
+            "description": "Хром, марганець, кобальт, ітрій і цирконій",
+            "scheme": "ДК021",
+            "id": "14730000-7"
+          },
+          "deliveryDate": {
+            "endDate": "2026-12-10T00:00:00+02:00"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "documentType": "contractSigned",
+          "format": "application/pdf",
+          "title": "БО-272.pdf"
+        },
+        {
+          "format": "application/pkcs7-signature",
+          "title": "sign.p7s"
+        }
+      ]
+    }
+  }
+]

@@ -5,6 +5,7 @@ import PriceChart from "@/components/charts/PriceChart";
 import { useSiteRole } from "@/lib/siteRole";
 import { supabase } from "@/lib/supabase";
 import { METALS } from "@/data/metals";
+import { ESTIMATE_LABELS } from "../../shared/adaptiveIndex";
 import type {
   runMarketEngine4,
   IndexHistory,
@@ -145,9 +146,9 @@ function OwnerIndex() {
           </button>
         </div>
         <p className="mt-2 text-ink-400">
-          Здесь показаны результаты собственных моделей. Экспериментальные
-          прогнозы справочных рядов не подтверждают стоимость физического
-          металла и не изменяют котировки главной страницы.
+          Собственные расчёты на основе ценовых наблюдений. Для предварительной
+          оценки не требуются три физические сделки. Спецификации и налоговый
+          базис сохраняются; предварительные результаты доступны только вам.
         </p>
         {state === "loading" && <p className="mt-3">Загрузка…</p>}
         {!!error && (
@@ -168,8 +169,9 @@ function OwnerIndex() {
           <>
             <p className="my-3">
               Рассчитано предварительно:{" "}
-              <strong>{report.experimentalMetals}/13</strong>. Коммерческих
-              предварительных: {report.commercialExperimentalMetals}/13.
+              <strong>{report.experimentalMetals}/13</strong>. Расчётных
+              аналитических: {report.analyticalMetals ?? 0}/13. С повышенной
+              неопределённостью: {report.preliminaryMetals ?? 0}/13.
               Подтверждённых коммерческих:{" "}
               <strong>{report.validatedMetals}/13</strong>.
             </p>
@@ -219,11 +221,13 @@ function OwnerIndex() {
                       <td>
                         {m.minimum !== null
                           ? fmt(m.minimum) + " — " + fmt(m.maximum)
-                          : "Нет расчёта"}
+                          : m.usdKg !== null
+                            ? "Границы не определены"
+                            : "Нет расчёта"}
                       </td>
                       <td>{fmt(m.rubKg, 2)}</td>
                       <td className="max-w-[200px] p-2 text-ink-300">
-                        {kind(m.kind)}
+                        {m.categoryLabel ?? kind(m.kind)}
                       </td>
                       <td>{m.independentSources}</td>
                       <td>
@@ -266,8 +270,11 @@ function OwnerIndex() {
               {basis(metal.massBasis)}
             </h2>
             <p className="mt-2 text-ink-400">
-              {kind(metal.kind)}. Расчёт: {metal.calculatedOn}. Основание:{" "}
+              {metal.categoryLabel ?? kind(metal.kind)}. Расчёт:{" "}
+              {metal.calculatedOn}. Основание:{" "}
               {metal.sourceAsOf ?? "недостаточно данных"}.
+              {metal.sourceAsOf &&
+                ` Возраст основания: ${Math.round((Date.parse(metal.calculatedOn) - Date.parse(metal.sourceAsOf)) / 86400000)} дней; дата расчёта не делает старое наблюдение сегодняшней сделкой.`}
             </p>
             <p className="mt-2">
               {typeof metal.specification === "string"
@@ -339,7 +346,221 @@ function OwnerIndex() {
               модели не смешивается.
             </p>
           </Panel>
-          {metal.research && (
+          {metal.analytical && (
+            <Panel className="p-5 text-sm">
+              <div data-testid="index-adaptive-valuation">
+                <h3 className="font-semibold">
+                  {ESTIMATE_LABELS[metal.analytical.category]}
+                </h3>
+                <p className="mt-2">
+                  Метод: {metal.analytical.method}. Наблюдений в выбранном
+                  контуре: {metal.analytical.observationCount}; независимых
+                  издателей: {metal.analytical.independentSources}.
+                </p>
+                <p className="mt-2 text-amber-300">
+                  {metal.minimum === null
+                    ? "Численный диапазон неопределённости не установлен. Это не означает нулевую ошибку."
+                    : `Расчётный диапазон: ${fmt(metal.minimum)} — ${fmt(metal.maximum)} USD/кг; гарантированная вероятность покрытия не заявляется.`}
+                </p>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  {metal.analytical.limitations.map((s, i) => (
+                    <li key={i}>{s}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs text-ink-400">
+                  Веса издателей:{" "}
+                  {metal.analytical.sourceWeights
+                    .map((w) => `${w.publisher} — ${fmt(w.weight * 100, 2)}%`)
+                    .join("; ")}
+                  . При одном издателе вес 100% обозначает единственное ценовое
+                  основание, а не 100% достоверность. Равные веса без калибровки
+                  — нейтральное начало, не оценка качества.
+                </p>
+                <div className="mt-3 space-y-2">
+                  {metal.analytical.inputs.map((r) => (
+                    <p key={r.id} className="text-xs">
+                      <a
+                        href={r.sourceUrl}
+                        className="text-brand-400"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {r.sourceId} · {r.date}
+                      </a>{" "}
+                      — {fmt(r.price)} USD/кг; {r.specification}.{" "}
+                      {r.taxStatus === "excluded"
+                        ? "Без НДС."
+                        : "НДС не установлен."}
+                      {r.conditionalFx && (
+                        <>
+                          {" "}
+                          Исторический USD-эквивалент: {fmt(r.historicalUsdKg)};
+                          текущий пересчёт условен при неизменной цене в
+                          исходной валюте.
+                        </>
+                      )}
+                      {r.fx && (
+                        <>
+                          {" "}
+                          Пересчёт по {fmt(r.fx.rate, 6)} USD/
+                          {r.fx.from ?? "ед. валюты"}
+                          на {r.fx.date}:{" "}
+                          <a
+                            className="text-brand-400"
+                            href={r.fx.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            справочный курс
+                          </a>
+                          .
+                        </>
+                      )}
+                    </p>
+                  ))}
+                </div>
+                {metal.analytical.timeModel && (
+                  <>
+                    <p className="mt-4">
+                      Горизонт: {metal.analytical.timeModel.horizon}{" "}
+                      {metal.analytical.timeModel.frequency === "day"
+                        ? "календарных дней"
+                        : "месяцев"}
+                      ; целевой период {metal.analytical.timeModel.targetDate}.{" "}
+                      {metal.analytical.timeModel.frequency === "month"
+                        ? "Прогноз средней цены месяца, не дневной спот."
+                        : "Модельная текущая стоимость исходного справочного базиса."}
+                    </p>
+                    <p className="mt-2">
+                      Настройка:{" "}
+                      {metal.analytical.timeModel.validation.calibrationRows}{" "}
+                      наблюдений, закончилась{" "}
+                      {metal.analytical.timeModel.validation.calibrationEnd}.
+                      Отдельная последующая проверка:{" "}
+                      {metal.analytical.timeModel.validation.holdoutRows}{" "}
+                      наблюдений с{" "}
+                      {metal.analytical.timeModel.validation.holdoutStart}. Веса
+                      и выбор алгоритма зафиксированы до этой проверки.
+                    </p>
+                    <p className="mt-2">
+                      MAPE выбранной модели:{" "}
+                      {fmt(
+                        metal.analytical.timeModel.validation.holdoutMape,
+                        3,
+                      )}
+                      %; перенос последней цены на том же горизонте:{" "}
+                      {fmt(
+                        metal.analytical.timeModel.validation.baselineMape,
+                        3,
+                      )}
+                      %. Это ошибка относительно ряда источника, не Argus.
+                    </p>
+                    <p className="mt-2 text-xs text-ink-400">
+                      На независимом проверочном отрезке эмпирический диапазон
+                      покрыл{" "}
+                      {fmt(
+                        metal.analytical.timeModel.validation.intervalCoverage *
+                          100,
+                        1,
+                      )}
+                      % наблюдений. Это измеренное покрытие, а не обещанный
+                      уровень доверия.
+                    </p>
+                    <p className="mt-2 text-amber-300">
+                      {metal.analytical.timeModel.validation.betterThanBaseline
+                        ? "На проверочном отрезке модель лучше простого переноса."
+                        : "На проверочном отрезке улучшение относительно простого переноса не подтверждено."}{" "}
+                      Публичная коммерческая валидация не пройдена.
+                    </p>
+                    <div className="mt-3 overflow-x-auto">
+                      <table className="min-w-[450px] w-full text-xs">
+                        <thead>
+                          <tr>
+                            <th className="p-2 text-left">Кандидат</th>
+                            <th>Ошибка выбора (log MSE)</th>
+                            <th>MAPE последующей проверки</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {metal.analytical.timeModel.validation.candidates.map(
+                            (c) => (
+                              <tr key={c.method}>
+                                <td className="p-2">{c.method}</td>
+                                <td>{fmt(c.selectionMse, 8)}</td>
+                                <td>{fmt(c.holdoutMape, 3)}%</td>
+                              </tr>
+                            ),
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="mt-2 text-xs text-ink-400">
+                      Веса ансамбля по прошлым ошибкам:{" "}
+                      {Object.entries(metal.analytical.timeModel.weights)
+                        .map(([k, v]) => `${k} ${fmt(v * 100, 2)}%`)
+                        .join("; ")}
+                      . Выбран: {metal.analytical.timeModel.selectedMethod}.
+                      Аргус и ваши исторические контрольные цифры при обучении
+                      не используются.
+                    </p>
+                    <PriceChart
+                      data={metal.analytical.timeModel.replay.map((p) => ({
+                        date: Date.parse(p.date),
+                        price: p.predicted,
+                      }))}
+                      period={
+                        metal.analytical.timeModel.frequency === "month"
+                          ? "1Y"
+                          : "1M"
+                      }
+                      positive
+                      animate={false}
+                      valueFormatter={(n) => fmt(n)}
+                    />
+                    <details className="mt-3">
+                      <summary className="text-brand-400">
+                        Историческая проверка и первоисточники
+                      </summary>
+                      <div className="overflow-x-auto">
+                        <table className="min-w-[500px] w-full text-xs">
+                          <thead>
+                            <tr>
+                              <th>Дата</th>
+                              <th>Обучение до</th>
+                              <th>Наш расчёт</th>
+                              <th>Факт источника</th>
+                              <th>Источник</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {metal.analytical.timeModel.replay.map((p) => (
+                              <tr key={p.date}>
+                                <td className="p-2">{p.date}</td>
+                                <td>{p.trainingEnd}</td>
+                                <td>{fmt(p.predicted)}</td>
+                                <td>{fmt(p.actual)}</td>
+                                <td>
+                                  <a
+                                    href={p.sourceUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-brand-400"
+                                  >
+                                    Первоисточник
+                                  </a>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
+                  </>
+                )}
+              </div>
+            </Panel>
+          )}
+          {!metal.analytical && metal.research && (
             <Panel className="p-5 text-sm">
               <div data-testid="index-research-validation">
                 <h3 className="font-semibold">
@@ -461,12 +682,15 @@ function OwnerIndex() {
             </Panel>
           )}
           <Panel className="p-5 text-sm">
-            <h3 className="font-semibold">Методика и недостающие данные</h3>
+            <h3 className="font-semibold">
+              Методика и данные для уточнения оценки
+            </h3>
             <p className="mt-2">
               {metal.material}. Исключаются: {metal.exclude}.
             </p>
             <p className="mt-2 text-ink-400">
-              Коммерческий контур: {metal.model.method}.{" "}
+              Строгий контур проверки: {metal.model.method}. Предварительный
+              расчёт от этой проверки не зависит.{" "}
               {metal.model.sourceReliability.weights
                 ? "Есть калибровка весов по независимым физическим сделкам."
                 : "Адаптивные веса источников не обучены: нет достаточной независимой истории сопоставимых физических сделок."}
@@ -482,6 +706,45 @@ function OwnerIndex() {
               Объяснение математического прогноза не доказывает причины движения
               рынка.
             </p>
+            {!!metal.factorStudies?.length && (
+              <details className="mt-4">
+                <summary className="text-brand-400">
+                  Проверка влияния торговли, производства и запасов (
+                  {metal.factorStudies.length})
+                </summary>
+                <div className="mt-3 space-y-3">
+                  {metal.factorStudies.map((f) => (
+                    <div
+                      key={f.feature}
+                      className="rounded border border-ink-800 p-3 text-xs"
+                    >
+                      <p className="break-words">{f.feature}</p>
+                      <p className="mt-1">
+                        Совмещённых месяцев: {f.alignedMonths}; лаг информации:{" "}
+                        {f.lagMonths} месяца. Коэффициент:{" "}
+                        {fmt(f.coefficient, 5)}. Скорректированный p-value:{" "}
+                        {fmt(f.adjustedPValue, 4)}.
+                      </p>
+                      <p>
+                        MAPE проверки: {fmt(f.holdoutMape, 3)}%; перенос цены:{" "}
+                        {fmt(f.baselineMape, 3)}%.{" "}
+                        {f.appliedToPrice
+                          ? "Применён в модели."
+                          : "Поправка в цену не внесена: предсказательное влияние не подтверждено для текущего расчёта."}
+                      </p>
+                      <a
+                        href={String(f.sourceUrl)}
+                        className="text-brand-400"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Данные фактора
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
             {!!metal.contractEvidence.length && (
               <details className="mt-4">
                 <summary className="text-brand-400">
@@ -491,8 +754,8 @@ function OwnerIndex() {
                 <p className="mt-2 text-xs text-ink-400">
                   Цены конкретных подписанных договоров. Исполнение,
                   сопоставимость партии, физическая премия и все коммерческие
-                  условия не подтверждены. Они не заменяют собственную рыночную
-                  оценку.
+                  условия не подтверждены. Пригодные записи могут служить
+                  основанием предварительной оценки конкретной формы металла.
                 </p>
                 <div className="mt-2 overflow-x-auto">
                   <table className="w-full min-w-[700px] text-xs">
