@@ -84,7 +84,8 @@ Deno.test(
           return json(init?.method === "POST" ? { id: "TEST_ONLY_RUN" } : null);
         if (u.includes("/market_engine_reports") && init?.method === "HEAD")
           return new Response(null, { headers: { "Content-Range": "0-0/0" } });
-        if (u.endsWith("/rpc/claim_engine_source")) return json(true);
+        if (u.endsWith("/rpc/claim_engine_source"))
+          return json(body.p_source !== "nbs-circulation");
         if (u.endsWith("/rpc/finish_engine_source")) {
           if (body.p_source === "gold-api-hg")
             retry =
@@ -112,6 +113,16 @@ Deno.test(
               body[0].details.commercialPrice === false,
           );
           return json([{ id: "TEST_ONLY" }]);
+        }
+        if (u.includes("/ingestion_payloads")) {
+          if (init?.method === "POST") {
+            assert(
+              body.source_id === "cftc-cot" &&
+                body.content_sha256.length === 64,
+            );
+            return json(null);
+          }
+          return json({ id: "TEST_ONLY_RAW_CFTC" });
         }
         if (u.includes("/data_sources")) return json(null);
         if (u.endsWith("/rpc/market_engine_runtime_inputs"))

@@ -1,0 +1,50 @@
+{
+  "attribution": "Eurostat, Statistics Canada, European Central Bank, Bank of Canada. Reuse subject to the linked source-specific terms; no endorsement.",
+  "records": [
+    {
+      "file": "eurostat.json",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409",
+      "licence": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "capturedDate": "2026-12-02",
+      "sha256": "4914bc9bbcc96cae0b5ab11ed08bd45d1933cc4bad1fab270a2228403c04c498",
+      "note": "Real JSON-stat response, reporter DE, partner WORLD, 13 products. No missing-value interpolation.",
+      "productionSeed": false
+    },
+    {
+      "file": "statcan.json",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromCubePidCoordAndLatestNPeriods",
+      "licence": "https://www.statcan.gc.ca/en/reference/licence",
+      "capturedDate": "2026-12-02",
+      "sha256": "79d366d3682aa625844d802321037abec94a37f299d690dfda24ada2dc9c436e",
+      "note": "Real POST response for 24 coordinates / latest 12 periods, includes suppression flags.",
+      "productionSeed": false
+    },
+    {
+      "file": "statcan-metadata.json",
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
+      "licence": "https://www.statcan.gc.ca/en/reference/licence",
+      "capturedDate": "2026-12-02",
+      "sha256": "ebccd1ace51ddca3be54d2f067bc913b0fea2a560670e5d52b022e4abb6821b3",
+      "note": "Documented excerpt from real metadata for cube 16100019: all dimension descriptors, selected eight products, Canada, and three variables.",
+      "productionSeed": false
+    },
+    {
+      "file": "ecb.csv",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&lastNObservations=35",
+      "licence": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+      "capturedDate": "2026-12-02",
+      "sha256": "d8c35094b1e30495a33218626cfaecc938afb75f0a4100437b3d3724d4db4cac",
+      "note": "Real 35-row reference-rate response.",
+      "productionSeed": false
+    },
+    {
+      "file": "bank-canada.json",
+      "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD,FXEURCAD,FXCNYCAD/json?recent=30",
+      "licence": "https://www.bankofcanada.ca/terms/",
+      "capturedDate": "2026-12-02",
+      "sha256": "a8a8243afa923f6385c39949495b0408708248b704b8706570b1d7c4944868fa",
+      "note": "Real Valet response, 30 days / 90 reference rates.",
+      "productionSeed": false
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+    "terms": {
+        "url": "https://www.bankofcanada.ca/terms/"
+    },
+    "seriesDetail": {
+        "FXCNYCAD": {
+            "label": "CNY/CAD",
+            "description": "Daily average exchange rate of the Chinese renminbi in Canadian dollars.",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            },
+            "dateFormat": "daily",
+            "metadata": {
+                "unit": "Canadian dollars per Chinese renminbi",
+                "frequency": "Business daily"
+            }
+        },
+        "FXEURCAD": {
+            "label": "EUR/CAD",
+            "description": "Daily average exchange rate of the euro in Canadian dollars.",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            },
+            "dateFormat": "daily",
+            "metadata": {
+                "unit": "Canadian dollars per euro",
+                "frequency": "Business daily"
+            }
+        },
+        "FXUSDCAD": {
+            "label": "USD/CAD",
+            "description": "Daily average exchange rate of the US dollar in Canadian dollars.",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            },
+            "dateFormat": "daily",
+            "metadata": {
+                "unit": "Canadian dollars per US dollar",
+                "frequency": "Business daily"
+            }
+        }
+    },
+    "observations": [
+        {
+            "d": "2026-12-01",
+            "FXUSDCAD": {
+                "v": "1.4265"
+            },
+            "FXCNYCAD": {
+                "v": "0.2141"
+            },
+            "FXEURCAD": {
+                "v": "1.5508"
+            }
+        },
+        {
+            "d": "2026-11-30",
+            "FXUSDCAD": {
+                "v": "1.4275"
+            },
+            "FXCNYCAD": {
+                "v": "0.2146"
+            },
+            "FXEURCAD": {
+                "v": "1.5536"
+            }
+        },
+        {
+            "d": "2026-11-27",
+            "FXUSDCAD": {
+                "v": "1.4247"
+            },
+            "FXCNYCAD": {
+                "v": "0.2141"
+            },
+            "FXEURCAD": {
+                "v": "1.5587"
+            }
+        },
+        {
+            "d": "2026-11-26",
+            "FXUSDCAD": {
+                "v": "1.4243"
+            },
+            "FXCNYCAD": {
+                "v": "0.2139"
+            },
+            "FXEURCAD": {
+                "v": "1.5630"
+            }
+        },
+        {
+            "d": "2026-11-25",
+            "FXUSDCAD": {
+                "v": "1.4219"
+            },
+            "FXCNYCAD": {
+                "v": "0.2130"
+            },
+            "FXEURCAD": {
+                "v": "1.5591"
+            }
+        },
+        {
+            "d": "2026-11-24",
+            "FXUSDCAD": {
+                "v": "1.4296"
+            },
+            "FXCNYCAD": {
+                "v": "0.2145"
+            },
+            "FXEURCAD": {
+                "v": "1.5679"
+            }
+        },
+        {
+            "d": "2026-11-23",
+            "FXUSDCAD": {
+                "v": "1.4369"
+            },
+            "FXCNYCAD": {
+                "v": "0.2156"
+            },
+            "FXEURCAD": {
+                "v": "1.5672"
+            }
+        },
+        {
+            "d": "2026-11-20",
+            "FXUSDCAD": {
+                "v": "1.4325"
+            },
+            "FXCNYCAD": {
+                "v": "0.2145"
+            },
+            "FXEURCAD": {
+                "v": "1.5727"
+            }
+        },
+        {
+            "d": "2026-11-19",
+            "FXUSDCAD": {
+                "v": "1.4317"
+            },
+            "FXCNYCAD": {
+                "v": "0.2148"
+            },
+            "FXEURCAD": {
+                "v": "1.5726"
+            }
+        },
+        {
+            "d": "2026-11-18",
+            "FXUSDCAD": {
+                "v": "1.4326"
+            },
+            "FXCNYCAD": {
+                "v": "0.2149"
+            },
+            "FXEURCAD": {
+                "v": "1.5717"
+            }
+        },
+        {
+            "d": "2026-11-17",
+            "FXUSDCAD": {
+                "v": "1.4291"
+            },
+            "FXCNYCAD": {
+                "v": "0.2144"
+            },
+            "FXEURCAD": {
+                "v": "1.5726"
+            }
+        },
+        {
+            "d": "2026-11-16",
+            "FXUSDCAD": {
+                "v": "1.4298"
+            },
+            "FXCNYCAD": {
+                "v": "0.2145"
+            },
+            "FXEURCAD": {
+                "v": "1.5736"
+            }
+        },
+        {
+            "d": "2026-11-13",
+            "FXUSDCAD": {
+                "v": "1.4257"
+            },
+            "FXCNYCAD": {
+                "v": "0.2137"
+            },
+            "FXEURCAD": {
+                "v": "1.5734"
+            }
+        },
+        {
+            "d": "2026-11-12",
+            "FXUSDCAD": {
+                "v": "1.4255"
+            },
+            "FXCNYCAD": {
+                "v": "0.2137"
+            },
+            "FXEURCAD": {
+                "v": "1.5771"
+            }
+        },
+        {
+            "d": "2026-11-10",
+            "FXUSDCAD": {
+                "v": "1.4181"
+            },
+            "FXCNYCAD": {
+                "v": "0.2126"
+            },
+            "FXEURCAD": {
+                "v": "1.5839"
+            }
+        },
+        {
+            "d": "2026-11-09",
+            "FXUSDCAD": {
+                "v": "1.4123"
+            },
+            "FXCNYCAD": {
+                "v": "0.2117"
+            },
+            "FXEURCAD": {
+                "v": "1.5823"
+            }
+        },
+        {
+            "d": "2026-11-06",
+            "FXUSDCAD": {
+                "v": "1.4113"
+            },
+            "FXCNYCAD": {
+                "v": "0.2114"
+            },
+            "FXEURCAD": {
+                "v": "1.5732"
+            }
+        },
+        {
+            "d": "2026-11-05",
+            "FXUSDCAD": {
+                "v": "1.3989"
+            },
+            "FXCNYCAD": {
+                "v": "0.2098"
+            },
+            "FXEURCAD": {
+                "v": "1.5703"
+            }
+        },
+        {
+            "d": "2026-11-04",
+            "FXUSDCAD": {
+                "v": "1.3961"
+            },
+            "FXCNYCAD": {
+                "v": "0.2092"
+            },
+            "FXEURCAD": {
+                "v": "1.5688"
+            }
+        },
+        {
+            "d": "2026-11-03",
+            "FXUSDCAD": {
+                "v": "1.3994"
+            },
+            "FXCNYCAD": {
+                "v": "0.2098"
+            },
+            "FXEURCAD": {
+                "v": "1.5661"
+            }
+        },
+        {
+            "d": "2026-11-02",
+            "FXUSDCAD": {
+                "v": "1.3978"
+            },
+            "FXCNYCAD": {
+                "v": "0.2102"
+            },
+            "FXEURCAD": {
+                "v": "1.5660"
+            }
+        },
+        {
+            "d": "2026-10-30",
+            "FXUSDCAD": {
+                "v": "1.3960"
+            },
+            "FXCNYCAD": {
+                "v": "0.2098"
+            },
+            "FXEURCAD": {
+                "v": "1.5582"
+            }
+        },
+        {
+            "d": "2026-10-29",
+            "FXUSDCAD": {
+                "v": "1.3985"
+            },
+            "FXCNYCAD": {
+                "v": "0.2100"
+            },
+            "FXEURCAD": {
+                "v": "1.5601"
+            }
+        },
+        {
+            "d": "2026-10-28",
+            "FXUSDCAD": {
+                "v": "1.4036"
+            },
+            "FXCNYCAD": {
+                "v": "0.2105"
+            },
+            "FXEURCAD": {
+                "v": "1.5636"
+            }
+        },
+        {
+            "d": "2026-10-27",
+            "FXUSDCAD": {
+                "v": "1.4038"
+            },
+            "FXCNYCAD": {
+                "v": "0.2106"
+            },
+            "FXEURCAD": {
+                "v": "1.5643"
+            }
+        },
+        {
+            "d": "2026-10-26",
+            "FXUSDCAD": {
+                "v": "1.4025"
+            },
+            "FXCNYCAD": {
+                "v": "0.2103"
+            },
+            "FXEURCAD": {
+                "v": "1.5687"
+            }
+        },
+        {
+            "d": "2026-10-23",
+            "FXUSDCAD": {
+                "v": "1.3993"
+            },
+            "FXCNYCAD": {
+                "v": "0.2098"
+            },
+            "FXEURCAD": {
+                "v": "1.5667"
+            }
+        },
+        {
+            "d": "2026-10-22",
+            "FXUSDCAD": {
+                "v": "1.4021"
+            },
+            "FXCNYCAD": {
+                "v": "0.2101"
+            },
+            "FXEURCAD": {
+                "v": "1.5719"
+            }
+        },
+        {
+            "d": "2026-10-21",
+            "FXUSDCAD": {
+                "v": "1.4057"
+            },
+            "FXCNYCAD": {
+                "v": "0.2106"
+            },
+            "FXEURCAD": {
+                "v": "1.5785"
+            }
+        },
+        {
+            "d": "2026-10-20",
+            "FXUSDCAD": {
+                "v": "1.4054"
+            },
+            "FXCNYCAD": {
+                "v": "0.2104"
+            },
+            "FXEURCAD": {
+                "v": "1.5786"
+            }
+        }
+    ]
+}

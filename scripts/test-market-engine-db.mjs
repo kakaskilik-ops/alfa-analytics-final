@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parseNbsSurvey, NBS_BOOTSTRAP } from "../shared/nbsMarketSurvey.ts";
 import { createMonitorTestDb } from "./monitor-test-db.mjs";
 const db = await createMonitorTestDb();
 try {
@@ -24,6 +26,46 @@ try {
       `insert into analytics_internal.engine_evidence values('test','test','copper','{"id":"test","sourceId":"test","spec":{"metalId":"copper"},"marketBasis":"futures"}',now(),'TEST_ONLY');`,
     ),
   );
+  const survey = parseNbsSurvey(
+    readFileSync("tests/fixtures/prices/nbs-nov2026.html", "utf8"),
+    NBS_BOOTSTRAP[0],
+    Date.parse("2026-12-02T10:00:00Z"),
+  )[0];
+  const insertSignal = (r) =>
+    db.exec(
+      `insert into public.market_engine_signals select * from jsonb_populate_record(null::public.market_engine_signals,'${JSON.stringify(r).replace(/'/g, "''")}');`,
+    );
+  await insertSignal(survey);
+  await assert.rejects(
+    insertSignal({
+      ...survey,
+      id: "TEST_ONLY_BAD_TAX",
+      details: { ...survey.details, taxStatus: "excluded" },
+    }),
+  );
+  await assert.rejects(
+    insertSignal({ ...survey, id: "TEST_ONLY_BAD_UNIT", unit: "USD/kg" }),
+  );
+  await assert.rejects(
+    insertSignal({
+      ...survey,
+      id: "TEST_ONLY_BAD_PRICE_INPUT",
+      details: { ...survey.details, priceInput: true },
+    }),
+  );
+  await assert.rejects(
+    insertSignal({
+      ...survey,
+      id: "TEST_ONLY_BAD_PERMISSION",
+      details: { ...survey.details, commercialPrice: true },
+    }),
+  );
+  await insertSignal({
+    ...survey,
+    id: "TEST_ONLY_OLDER_REDOWNLOADED",
+    observed_at: "2026-11-10T00:00:00Z",
+    received_at: "2026-12-02T11:00:00Z",
+  });
   await assert.rejects(
     db.exec(
       `insert into market_engine_reports(input_hash,report,calculated_metals) values(repeat('b',64),'{}',0)`,
@@ -34,6 +76,10 @@ try {
       `reset role;select set_config('test.uid','${id}',false);set role authenticated`,
     );
   await asUser(owner);
+  assert.equal(
+    (await db.query("select * from market_engine_signals")).rows.length,
+    2,
+  );
   assert.equal(
     (await db.query("select * from market_engine_reports")).rows.length,
     1,
@@ -81,11 +127,19 @@ try {
   const envelope = (
     await db.query("select public.market_engine_runtime_inputs() value")
   ).rows[0].value;
+  assert.equal(envelope.context.signals[0].id, survey.id);
+  assert.equal(envelope.context.signals.length, 2);
+  assert(!Object.hasOwn(envelope.context.signals[0], "context_rank"));
   assert.equal(envelope.observations.length, 0);
-  assert.equal(envelope.sourceHealth.length, 2);
+  assert(
+    envelope.sourceHealth.some(
+      (s) =>
+        s.source_id === "nbs-circulation" && s.min_interval_seconds === 86400,
+    ),
+  );
   assert(!JSON.stringify(envelope).includes("private_smm"));
   console.log(
-    "PASS ALFA-MA-2 owner-only RLS, service-only inputs, zero-budget/physical constraints, atomic cooldown and Retry-After",
+    "PASS ALFA-MA-2 owner-only RLS, service-only inputs, context kind/tax/unit restrictions, observation-date history, atomic cooldown and Retry-After",
   );
 } finally {
   await db.close();

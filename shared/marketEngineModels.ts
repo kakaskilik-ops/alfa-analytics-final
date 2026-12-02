@@ -1,4 +1,6 @@
 import { METAL_IDS } from "../supabase/functions/_shared/universe.ts";
+import { nbsSurveyContext } from "./nbsMarketSurvey.ts";
+import { lmeBookContext } from "./lmeMifid.ts";
 import {
   assessCommercialSources,
   commercialKey,
@@ -205,6 +207,8 @@ export function marketContextFor(
     monthly: monthlySeries,
     trade,
     signals,
+    surveys: nbsSurveyContext(signals, context.fx ?? []),
+    orderBooks: lmeBookContext(signals),
     fxPairs: new Set(
       (context.fx ?? []).map((r) => r.base_currency + "/" + r.quote_currency),
     ).size,
