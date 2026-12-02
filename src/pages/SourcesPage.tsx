@@ -102,8 +102,8 @@ export default function SourcesPage({ liveData, updatedAt }: SourcesPageProps) {
         title="Источники данных"
         description="Сравнение подключённых источников, матрица покрытия металлов и мониторинг сбора данных."
       />
-      <DataCenterPanel />
       <ExperimentalPriceIndex />
+      <DataCenterPanel />
 
       {error && (
         <p role="status" className="mb-4 text-sm text-ink-400">
