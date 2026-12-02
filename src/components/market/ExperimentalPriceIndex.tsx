@@ -3,6 +3,7 @@ import Panel from "@/components/common/Panel";
 import { useSiteRole } from "@/lib/siteRole";
 import { supabase } from "@/lib/supabase";
 import { METALS } from "@/data/metals";
+import DailyMarketReferences from "./DailyMarketReferences";
 import type { runMarketEngine3 } from "../../../shared/marketEngine3";
 type Report = ReturnType<typeof runMarketEngine3>;
 const fmt = (x: number | null | undefined, d = 2) =>
@@ -330,6 +331,7 @@ function OwnerIndex() {
           </>
         )}
       </Panel>
+      <DailyMarketReferences />
     </div>
   );
 }

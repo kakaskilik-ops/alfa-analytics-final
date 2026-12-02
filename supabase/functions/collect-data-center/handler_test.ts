@@ -7,6 +7,45 @@ const json = (v: unknown, status = 200, headers = {}) =>
     status,
     headers: { "Content-Type": "application/json", ...headers },
   });
+Deno.test(
+  "BCRP uses only its official bounded API, preserves full raw warning and never publishes a commercial price",
+  async () => {
+    const original = globalThis.fetch,
+      now = Date.parse("2026-12-02T14:00:00Z"),
+      raw = await Deno.readTextFile("tests/fixtures/data-center/bcrp.response");
+    try {
+      globalThis.fetch = async (input) => {
+        assert(
+          String(input) ===
+            "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04701XD-PD04703XD/json/2026-09-03/2026-12-02/esp",
+        );
+        return new Response(raw);
+      };
+      const r = await collectCenterSource("bcrp", {}, now);
+      assert(
+        r.records.length === 126 &&
+          r.raw === raw &&
+          r.records.every((v) => v.isPriceInput === false),
+      );
+      assert(
+        r.records[0].quality.reasons.includes("bcrp_appended_php_notice_1862"),
+      );
+      globalThis.fetch = async () =>
+        new Response("PRIVATE_UPSTREAM", {
+          status: 429,
+          headers: { "Retry-After": "90000" },
+        });
+      try {
+        await collectCenterSource("bcrp", {}, now);
+        throw Error("should_reject");
+      } catch (e) {
+        assert(e instanceof Error && e.message === "dc_source_rate_limited");
+      }
+    } finally {
+      globalThis.fetch = original;
+    }
+  },
+);
 async function configured(task: () => Promise<void>) {
   const original = globalThis.fetch,
     url = Deno.env.get("SUPABASE_URL"),

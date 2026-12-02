@@ -1,4 +1,5 @@
 import { CenterSourceError } from "./errors.ts";
+import { bcrpRequest, parseBcrp } from "../../../shared/bcrp.ts";
 import { collectProzorro } from "./prozorro.ts";
 import { scheduledJob, JobError } from "../_shared/jobs.ts";
 import { fetchFeed, limitedText } from "../_shared/network.ts";
@@ -28,6 +29,7 @@ export const REMOTE_SOURCES = [
   "ecb",
   "find-a-tender",
   "prozorro",
+  "bcrp",
 ] as const;
 function safeError(e: unknown) {
   if (e instanceof JobError) return e.code;
@@ -92,6 +94,14 @@ export async function collectCenterSource(
   cursor: Record<string, unknown>;
 }> {
   if (id === "prozorro") return collectProzorro(cursor, now);
+  if (id === "bcrp") {
+    const url = bcrpRequest(now),
+      raw = await read(url, "estadisticas.bcrp.gob.pe"),
+      records = parseBcrp(raw, url, now);
+    if (!records.length)
+      throw new CenterSourceError("dc_source_no_observations");
+    return { url, raw, records, seen: records.length, cursor: {} };
+  }
   if (id === "eurostat") {
     const url = eurostatRequest(now),
       raw = await read(url, "ec.europa.eu"),

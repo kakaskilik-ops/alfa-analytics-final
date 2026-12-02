@@ -153,7 +153,7 @@ test("owner data center counts saved data instead of adapters, filters actual st
   await expect(panel).toBeVisible();
   await expect(
     panel.getByText("Исследовано каналов").locator(".."),
-  ).toContainText("138");
+  ).toContainText("139");
   await expect(
     panel.getByText("С данными / работают").locator(".."),
   ).toContainText("4 / 4");

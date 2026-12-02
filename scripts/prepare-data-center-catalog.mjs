@@ -38,8 +38,14 @@ const remote = [
   "bank-canada",
   "find-a-tender",
   "prozorro",
+  "bcrp",
 ];
 const legal = {
+  bcrp: [
+    "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+    ["estadisticas.bcrp.gob.pe"],
+    "BCRPData permits full or partial reproduction with source attribution. Official API, two London statistical price reference series; retain upstream Reuters lineage. This does not grant access to the underlying Reuters feed, confirm cash/futures basis or allow a commercial assessment claim. Owner-private reference use only.",
+  ],
   prozorro: [
     "https://prozorro.gov.ua/openprocurement",
     ["public.api.openprocurement.org", "prozorro.gov.ua"],
@@ -143,6 +149,7 @@ const registration = {
   },
 };
 const groups = {
+  bcrp: "reuters_london_reference",
   wolfram: "sandvik",
   sandvik: "sandvik",
   statcan: "statcan-nrcan",

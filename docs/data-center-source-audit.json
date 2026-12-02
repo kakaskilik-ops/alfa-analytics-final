@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-02T11:25:01.432Z",
-  "scope": "138 potential channels screened, not 138 connected. Prozorro subsequently reviewed using its official rights page and actual contract API.",
+  "scope": "138 initial candidates plus one subsequently verified official BCRPData channel. Registration, page availability and connected status are distinct.",
   "sources": [
     {
       "id": "agmk",
@@ -4190,6 +4190,30 @@
       "title": "",
       "access": "http_unavailable",
       "legalLinks": []
+    },
+    {
+      "id": "bcrp",
+      "name": "Banco Central de Reserva del Perú (BCRPData)",
+      "category": "statistics",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/cotizaciones-internacionales",
+      "symbols": [
+        "Cu",
+        "Zn"
+      ],
+      "region": "London",
+      "purpose": "Official daily London statistical reference, original US cents/lb; underlying Reuters is not an independent extra source",
+      "checkedAt": "2026-12-02T14:06:09.535287+00:00",
+      "depth": "official_api_rights_series_units_and_real_response_verified",
+      "rights": "approved_open",
+      "connected": false,
+      "status": 200,
+      "effectiveUrl": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04701XD-PD04703XD/json/2026-09-03/2026-12-02/esp",
+      "contentType": "application/json with appended vendor PHP notice",
+      "bytesRead": 10392,
+      "fullResponse": true,
+      "sha256": "d8fa83d47b6bcacb137900e842a39cef542c2ca9eca6bf18026100e7bf1654f8",
+      "licenseUrl": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "limitation": "Connection is database-derived. London contract basis, grade and VAT unspecified. Full raw response retained; exact known appended PHP notice explicitly flagged, never rendered."
     }
   ]
 }
