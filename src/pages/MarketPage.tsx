@@ -1,4 +1,5 @@
 import ReferencePriceControls from "@/components/market/ReferencePriceControls";
+import MarketEngineStatus from "@/components/market/MarketEngineStatus";
 import { useAsyncData } from "@/hooks/useAsyncData";
 import {
   fetchPrimaryPrices,
@@ -263,6 +264,7 @@ export default function MarketPage({
             unit={referenceUnit}
             onUnit={setReferenceUnit}
           />
+          <MarketEngineStatus />
           <p className="text-xs text-ink-400">
             Частный исторический снимок владельца. Это не текущий поток SMM.
             Неполные даты и статус проверки указаны у каждого значения. Снимок

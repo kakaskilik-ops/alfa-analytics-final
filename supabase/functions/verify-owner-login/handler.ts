@@ -23,10 +23,12 @@ export async function handler(req: Request): Promise<Response> {
   if (permission.error || permission.data !== true)
     return reply({ error: "unauthorized" }, 401);
   let testAi = false;
+  let testEngine = false;
   let world = false;
   try {
     const body = await req.json();
     testAi = body.testAi === true;
+    testEngine = body.testEngine === true;
     world = body.world === true;
   } catch {
     /* Default: no model request. */
@@ -37,6 +39,8 @@ export async function handler(req: Request): Promise<Response> {
   let referenceRows = 0;
   let wrongKeyRejected = false;
   let ownerOperations = false;
+  let engineRlsAccess = false;
+  let engineMetals = 0;
   let aiVerified = false,
     aiFacts = 0,
     aiPricePoints = 0,
@@ -111,6 +115,20 @@ export async function handler(req: Request): Promise<Response> {
       role.data === "owner" &&
       !operations.error &&
       Array.isArray(operations.data?.jobs);
+    if (testEngine && passed && ownerOperations) {
+      const engine = await client
+        .from("market_engine_reports")
+        .select("report,calculated_metals")
+        .order("generated_at", { ascending: false })
+        .limit(1);
+      const report = engine.data?.[0]?.report;
+      engineRlsAccess =
+        !engine.error &&
+        report?.method === "ALFA-MA-2" &&
+        report.budgetUsd === 0 &&
+        report.metals?.length === 13;
+      engineMetals = engineRlsAccess ? engine.data![0].calculated_metals : 0;
+    }
     if (testAi && passed && ownerOperations) {
       // Real owner session through the public chat handler and its usual quotas; never the service key.
       const ai = await client.functions.invoke("ai-analyze", {
@@ -160,12 +178,16 @@ export async function handler(req: Request): Promise<Response> {
       wrongKeyRejected,
       ownerOperations,
       testedAi: testAi,
+      ...(testEngine
+        ? { testedEngine: true, engineRlsAccess, engineMetals }
+        : {}),
       ...(testAi ? { aiVerified, aiFacts, aiPricePoints, aiError } : {}),
     },
     passed &&
       revoked &&
       wrongKeyRejected &&
       ownerOperations &&
+      (!testEngine || engineRlsAccess) &&
       (!testAi || aiVerified)
       ? 200
       : 503,

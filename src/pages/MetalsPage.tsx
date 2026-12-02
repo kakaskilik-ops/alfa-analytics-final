@@ -1,4 +1,5 @@
 import ReferencePriceControls from "@/components/market/ReferencePriceControls";
+import MarketEngineStatus from "@/components/market/MarketEngineStatus";
 import { useMemo, useState } from "react";
 import SearchInput from "@/components/common/SearchInput";
 import PageHeader from "@/components/layout/PageHeader";
@@ -184,6 +185,7 @@ export default function MetalsPage({
           unit={referenceUnit}
           onUnit={setReferenceUnit}
         />
+        <MarketEngineStatus />
         {priceData.state.status === "error" && (
           <p role="alert" className="mt-2 text-sm text-amber-300">
             {priceData.state.message}

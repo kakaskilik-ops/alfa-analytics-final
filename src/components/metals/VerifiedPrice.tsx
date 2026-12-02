@@ -36,9 +36,11 @@ export default function VerifiedPrice({
   const basis =
     price.massBasis === "contained_mo"
       ? " содержащегося Mo"
-      : price.massBasis === "alloy"
-        ? " сплава"
-        : "";
+      : price.massBasis === "contained_w"
+        ? " содержащегося W"
+        : price.massBasis === "alloy"
+          ? " сплава"
+          : "";
   const unitLabel = `USD/${unit === "kg" ? "кг" : "т"}${basis}`;
   const range =
     price.minimumPerKg !== undefined && price.maximumPerKg !== undefined;
@@ -110,7 +112,9 @@ export default function VerifiedPrice({
           ? "Без НДС"
           : price.taxStatus === "included"
             ? "С НДС"
-            : "НДС не указан"}
+            : price.taxStatus === "not_applicable"
+              ? "НДС не применим"
+              : "НДС не указан"}
       </p>
       {price.vatRate !== undefined && (
         <p className="text-xs text-ink-400">
@@ -173,6 +177,23 @@ export default function VerifiedPrice({
         </p>
       )}
       {price.notes && <p className="text-xs text-ink-400">{price.notes}</p>}
+      {price.category === "assessment" && (
+        <p className="text-xs text-ink-300">
+          Средняя: {fmt(price.pricePerKg * factor)} {unitLabel}
+        </p>
+      )}
+      {price.assessmentSources?.map((s, i) => (
+        <a
+          key={s.sourceId + String(i)}
+          href={s.url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="relative z-20 block text-xs text-brand-400"
+        >
+          Свидетельство: {s.sourceId} ↗
+        </a>
+      ))}
       {price.sourcePublishedOn && (
         <p className="text-xs text-ink-400">
           Публикация источника: {price.sourcePublishedOn} (не дата сделки)

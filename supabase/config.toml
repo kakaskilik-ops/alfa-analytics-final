@@ -69,3 +69,7 @@ entrypoint = "./functions/verify-owner-login/index.ts"
 [functions.owner-operations]
 verify_jwt = false
 entrypoint = "./functions/owner-operations/index.ts"
+
+[functions.collect-market-engine]
+verify_jwt = false
+entrypoint = "./functions/collect-market-engine/index.ts"

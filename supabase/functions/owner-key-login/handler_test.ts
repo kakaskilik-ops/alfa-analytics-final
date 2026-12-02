@@ -61,7 +61,24 @@ async function setup(
         data = mode !== "rls-denied";
       else if (url.pathname.endsWith("/site_access_role")) data = "owner";
       else if (url.pathname.endsWith("/owner-operations")) data = { jobs: [] };
-      else if (url.pathname.endsWith("/ai-analyze")) {
+      else if (url.pathname.endsWith("/market_engine_reports")) {
+        assert(
+          new Headers(init?.headers).get("authorization") === "Bearer " + token,
+        );
+        data =
+          mode === "engine-denied"
+            ? []
+            : [
+                {
+                  calculated_metals: 0,
+                  report: {
+                    method: "ALFA-MA-2",
+                    budgetUsd: 0,
+                    metals: Array(13).fill({}),
+                  },
+                },
+              ];
+      } else if (url.pathname.endsWith("/ai-analyze")) {
         assert(
           new Headers(init?.headers).get("authorization") === "Bearer " + token,
         );
@@ -334,5 +351,45 @@ Deno.test(
         r.status === 503 && !data.correctKeyLogin && data.testSessionRevoked,
       );
       assert(calls.some((c) => c.path.endsWith("/logout")));
+    }),
+);
+Deno.test(
+  "engine RLS smoke uses the actual owner bearer and discloses no report, key or token",
+  () =>
+    setup(async (calls, set) => {
+      for (const denied of [false, true]) {
+        set(denied ? "engine-denied" : "ok");
+        const r = await smoke(
+          new Request(
+            "https://test.supabase.co/functions/v1/verify-owner-login",
+            {
+              method: "POST",
+              headers: {
+                "x-collector-token": "TEST_COLLECTOR",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ testEngine: true }),
+            },
+          ),
+        );
+        const raw = await r.text(),
+          data = JSON.parse(raw);
+        assert(
+          r.status === (denied ? 503 : 200) &&
+            data.testedEngine &&
+            data.engineRlsAccess === !denied &&
+            data.testSessionRevoked,
+        );
+        for (const forbidden of [
+          key,
+          token,
+          "TEST_REFRESH",
+          owner,
+          user.email,
+          "ALFA-MA-2",
+        ])
+          assert(!raw.includes(forbidden));
+      }
+      assert(!calls.some((c) => c.path.endsWith("/ai-analyze")));
     }),
 );

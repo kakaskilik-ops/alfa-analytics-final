@@ -3,6 +3,10 @@ import { fetchReferencePrices } from "./referenceMarkets";
 import { WORLD_BANK_URL } from "../../shared/referenceMarkets";
 import { supabase } from "@/lib/supabase";
 import { priceUsdKg } from "../../shared/supplierPrices";
+import {
+  fetchMarketEngineReport,
+  type MarketEngineReport,
+} from "./marketEngine";
 export interface TaxView {
   taxStatus: "included" | "excluded";
   vatRate?: number;
@@ -38,13 +42,19 @@ export interface DisplayedPrice {
   dateLabel?: string;
   notes?: string;
   lowerBound?: boolean;
-  taxStatus?: "included" | "excluded" | "unknown";
-  category?: "reference" | "supplier" | "market" | "owner_reference";
+  taxStatus?: "included" | "excluded" | "not_applicable" | "unknown";
+  category?:
+    | "reference"
+    | "supplier"
+    | "market"
+    | "owner_reference"
+    | "assessment";
+  assessmentSources?: { url: string; sourceId: string }[];
   marketRegion?: "Europe" | "USA" | "Asia" | "global";
   regionVerified?: boolean;
   minimumPerKg?: number;
   maximumPerKg?: number;
-  massBasis?: "metal" | "alloy" | "contained_mo";
+  massBasis?: "metal" | "alloy" | "contained_mo" | "contained_w";
   verificationStatus?: "unverified" | "source_matched" | "verified";
   sourcePublishedOn?: string;
 }
@@ -267,7 +277,13 @@ export function selectPrimaryPrices(
 ) {
   const selected = new Map<string, DisplayedPrice>();
   const priority = (p: DisplayedPrice) =>
-    p.category === "owner_reference" ? 3 : p.category === "market" ? 2 : 1;
+    p.category === "assessment"
+      ? 4
+      : p.category === "owner_reference"
+        ? 3
+        : p.category === "market"
+          ? 2
+          : 1;
   for (const r of rows) {
     if (r.category === "supplier") continue;
     if (scope !== "all" && !(r.regionVerified && r.marketRegion === scope))
@@ -432,7 +448,7 @@ export function parseOwnerReferences(
 }
 /** Private UI model only: never passed to quote calculations, model context or exports. */
 export async function fetchPrimaryPrices(): Promise<DisplayedPrice[]> {
-  const [publicResult, privateResult] = await Promise.allSettled([
+  const [publicResult, privateResult, engineResult] = await Promise.allSettled([
     fetchDisplayedPrices(),
     supabase
       ? supabase
@@ -444,6 +460,7 @@ export async function fetchPrimaryPrices(): Promise<DisplayedPrice[]> {
           .order("id", { ascending: false })
           .limit(500)
       : Promise.resolve(null),
+    fetchMarketEngineReport(),
   ]);
   if (privateResult.status === "rejected")
     throw Error(
@@ -459,5 +476,119 @@ export async function fetchPrimaryPrices(): Promise<DisplayedPrice[]> {
     throw publicResult.reason;
   const rows = publicResult.status === "fulfilled" ? publicResult.value : [];
   // Preserve public monthly references as a separate source; choose per region before precedence.
-  return [...owner, ...rows.filter((r) => r.category !== "supplier")];
+  const assessments =
+    engineResult.status === "fulfilled"
+      ? parseEnginePrices(engineResult.value)
+      : [];
+  return [
+    ...assessments,
+    ...owner,
+    ...rows.filter((r) => r.category !== "supplier"),
+  ];
+}
+
+/** Only fresh, fully specified computed results can outrank a preserved historical snapshot. */
+export function parseEnginePrices(
+  report: MarketEngineReport | null,
+  now = Date.now(),
+): DisplayedPrice[] {
+  if (
+    !report ||
+    report.method !== "ALFA-MA-2" ||
+    report.budgetUsd !== 0 ||
+    !Number.isFinite(Date.parse(report.generatedAt)) ||
+    Date.parse(report.generatedAt) > now + 120000 ||
+    now - Date.parse(report.generatedAt) > 3 * 3600000
+  )
+    return [];
+  return report.metals.flatMap((m) =>
+    m.assessments.flatMap((a) => {
+      if (
+        a.status !== "calculated_assessment" ||
+        !(a.price > 0) ||
+        !Number.isFinite(a.price) ||
+        (a.minimum !== null &&
+          (!Number.isFinite(a.minimum) ||
+            a.minimum <= 0 ||
+            a.minimum > a.price)) ||
+        (a.maximum !== null &&
+          (!Number.isFinite(a.maximum) || a.maximum < a.price)) ||
+        (a.minimum === null) !== (a.maximum === null) ||
+        !Number.isFinite(Date.parse(a.validUntil)) ||
+        Date.parse(a.validUntil) <= now ||
+        !["excluded", "not_applicable"].includes(a.spec.taxStatus) ||
+        a.independentSources < 3 ||
+        a.inputs.length < 3 ||
+        a.inputs.some(
+          (i) =>
+            !Number.isFinite(i.weight) ||
+            i.weight <= 0 ||
+            !Number.isFinite(i.normalized.mean) ||
+            i.normalized.mean <= 0,
+        ) ||
+        Math.abs(a.inputs.reduce((sum, i) => sum + i.weight, 0) - 1) > 1e-8 ||
+        Math.abs(
+          a.inputs.reduce((sum, i) => sum + i.weight * i.normalized.mean, 0) -
+            a.price,
+        ) > Math.max(1e-8, a.price * 1e-8) ||
+        new Set(a.inputs.map((i) => i.publisherId)).size < 3 ||
+        a.inputs.some((i) => {
+          try {
+            const u = new URL(i.url);
+            return u.protocol !== "https:" || !!u.username || !!u.password;
+          } catch {
+            return true;
+          }
+        })
+      )
+        return [];
+      return [
+        {
+          metalId: m.metalId,
+          category: "assessment" as const,
+          pricePerKg: a.price,
+          pricePerTon: a.price * 1000,
+          minimumPerKg: a.minimum ?? undefined,
+          maximumPerKg: a.maximum ?? undefined,
+          observedOn: a.observedOn,
+          sourceName: "ALFA-MA-2",
+          sourceUrl: a.inputs[0].url,
+          kind:
+            a.calculation === "verified_transaction_vwap"
+              ? "Расчётная оценка по подтверждённым сделкам (VWAP)"
+              : "Расчётная оценка независимых источников",
+          specification: [
+            a.spec.grade,
+            a.spec.form,
+            a.spec.delivery,
+            a.spec.paymentTerms,
+          ].join(" · "),
+          region: a.spec.region + " · " + a.spec.country,
+          checkedAt: Date.parse(report.generatedAt),
+          stale: false,
+          taxStatus: a.spec.taxStatus,
+          taxStatusVerified: true,
+          massBasis:
+            a.spec.massBasis === "product"
+              ? m.metalId.startsWith("ferro")
+                ? ("alloy" as const)
+                : ("metal" as const)
+              : a.spec.massBasis,
+          marketRegion:
+            a.spec.region === "Европа"
+              ? ("Europe" as const)
+              : a.spec.region === "США"
+                ? ("USA" as const)
+                : ("Asia" as const),
+          regionVerified: true,
+          assessmentSources: a.inputs.map((i) => ({
+            url: i.url,
+            sourceId: i.sourceId,
+          })),
+          notes:
+            "Расчётная оценка. Точность относительно Argus не установлена; разброс источников не вероятность прогноза.",
+        },
+      ];
+    }),
+  );
 }
