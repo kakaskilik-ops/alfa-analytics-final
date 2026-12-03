@@ -356,8 +356,9 @@ Deno.test(
       raw = await Deno.readTextFile("tests/fixtures/hybrid/imf-pcps.csv");
     try {
       const calls: string[] = [];
-      globalThis.fetch = async (input) => {
+      globalThis.fetch = async (input, init) => {
         calls.push(String(input));
+        assert(new Headers(init?.headers).get("Accept") === "text/csv");
         return new Response(raw);
       };
       const result = await collectCenterSource(

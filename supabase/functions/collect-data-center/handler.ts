@@ -45,9 +45,13 @@ function safeError(e: unknown) {
   }
   return "dc_source_transport_or_validation_failed";
 }
-async function read(url: string, host: string) {
+async function read(
+  url: string,
+  host: string,
+  accept = "application/json,text/csv;q=0.9",
+) {
   const r = await fetchFeed(url, [host], {
-    Accept: "application/json,text/csv;q=0.9",
+    Accept: accept,
   });
   if (!r.ok) {
     const retry = retryDelay(r.headers.get("retry-after"));
@@ -102,7 +106,8 @@ export async function collectCenterSource(
 }> {
   if (id === "foundry-guidance") return collectFoundry(cursor, now);
   if (id === "imf-pcps") {
-    const raw = await read(IMF_REQUEST, "api.imf.org"),
+    // IMF negotiates by Accept before the format query parameter; JSON-first returns SDMX JSON.
+    const raw = await read(IMF_REQUEST, "api.imf.org", "text/csv"),
       records = parseImfMarkets(raw, IMF_REQUEST, now);
     return {
       url: IMF_REQUEST,
