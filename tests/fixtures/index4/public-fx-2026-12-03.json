@@ -1,0 +1,9 @@
+{
+  "description": "Public reference FX used in the frozen ALFA INDEX calculation at 2026-12-03T11:45:16.504Z; test replay only, never seeded into production.",
+  "fx": {
+    "date": "2026-12-03",
+    "rate": 82.97,
+    "origin": "Frankfurter v2 — расчётный справочный курс",
+    "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR%2CRUB%2CCNY&expand=providers&from=2026-11-03&to=2026-12-03"
+  }
+}

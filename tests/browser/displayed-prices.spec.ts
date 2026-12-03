@@ -52,7 +52,7 @@ const snapshots = METAL_IDS.map((id, i) => ({
   verification_note: "Synthetic fixture, not real market data",
   recorded_at: "2026-11-18T00:00:00Z",
 }));
-test("13 owner historical references match lower quotations and catalogue; buyer prices absent; regional and unit isolation", async ({
+test("catalogue retains historical references while home uses only ALFA INDEX; buyer prices absent and catalogue regions/tax/units stay isolated", async ({
   page,
 }) => {
   await installOwnerSession(page);
@@ -133,17 +133,27 @@ test("13 owner historical references match lower quotations and catalogue; buyer
   await expect(
     page.getByRole("region", { name: "Цены на металлы", exact: true }),
   ).toHaveCount(0);
-  for (const id of METAL_IDS)
-    await expect(
-      page.getByLabel("Ценовой ориентир: " + id, { exact: true }),
-    ).toHaveText(texts.get(id)!);
+  await expect(page.getByLabel(/^Ценовой ориентир:/)).toHaveCount(0);
+  await expect(
+    page.getByTestId("compact-index-prices").locator("li"),
+  ).toHaveCount(13);
+  await expect(
+    page
+      .getByTestId("compact-index-prices")
+      .getByText("Нет данных", { exact: true }),
+  ).toHaveCount(13);
   const currency = await page
     .getByRole("heading", { name: "Курсы валют", exact: true })
     .boundingBox();
   const quotes = await page
     .getByRole("heading", { name: "Котировки металлов", exact: true })
     .boundingBox();
-  expect(currency!.y).toBeLessThan(quotes!.y);
+  expect(quotes!.y).toBeLessThan(currency!.y);
+  await page.goto("http://127.0.0.1:5183/#metals");
+  for (const id of METAL_IDS)
+    await expect(
+      page.getByLabel("Ценовой ориентир: " + id, { exact: true }),
+    ).toHaveText(texts.get(id)!);
   await page
     .getByLabel("Единица ориентира", { exact: true })
     .selectOption("ton");
@@ -175,7 +185,9 @@ test("13 owner historical references match lower quotations and catalogue; buyer
   await expect(
     page.getByLabel("Ценовой ориентир: copper", { exact: true }),
   ).toContainText("14 508");
-  await page.getByRole("button", { name: "Медь", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Открыть карточку: Медь", exact: true })
+    .click();
   await expect(
     page
       .getByRole("dialog")
@@ -199,7 +211,7 @@ test("13 owner historical references match lower quotations and catalogue; buyer
     .selectOption("primary");
   await expect(
     page.getByRole("button", { name: "CSV", exact: true }),
-  ).toBeDisabled();
+  ).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(
