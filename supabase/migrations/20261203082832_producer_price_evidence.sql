@@ -90,3 +90,8 @@ insert into public.data_center_health(source_id,mode,adapter_enabled) values('ve
 insert into analytics_internal.data_center_state(source_id) values('vedanta-producers') on conflict(source_id) do nothing;
 -- Requests remain subject to the existing lease/cache. The five-minute dispatcher catches up this checked release.
 update analytics_internal.alfa_index_schedule set expected_revision='2026-12-03.2' where singleton;
+
+-- A dedicated worker keeps PDF parsing out of the existing multi-source job; its source lease still enforces one fetch/day.
+alter table analytics_internal.automation_state drop constraint automation_state_job_check;
+alter table analytics_internal.automation_state add constraint automation_state_job_check check(job in('collect-fx','collect-quotes','collect-reference-prices','collect-trade','compute-orientations','generate-market-report','collect-price-evidence','generate-market-report-daily','generate-market-report-weekly','collect-market-engine','collect-data-center','compute-market-index','compute-alfa-index','collect-producer-prices'));
+insert into analytics_internal.automation_state(job,enabled,min_interval_seconds) values('collect-producer-prices',false,3500);

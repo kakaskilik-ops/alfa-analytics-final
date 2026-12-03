@@ -85,3 +85,7 @@ entrypoint = "./functions/compute-market-index/index.ts"
 [functions.compute-alfa-index]
 verify_jwt = false
 entrypoint = "./functions/compute-alfa-index/index.ts"
+
+[functions.collect-producer-prices]
+verify_jwt = false
+entrypoint = "./functions/collect-producer-prices/index.ts"

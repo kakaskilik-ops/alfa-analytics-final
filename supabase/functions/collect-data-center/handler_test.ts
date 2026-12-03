@@ -1,5 +1,6 @@
 import { collectCenterSource, handler } from "./handler.ts";
 import { guideRobotsAllowed } from "./foundry.ts";
+import { collectProducers } from "./producers.ts";
 const assert = (v: unknown) => {
   if (!v) throw Error("assertion_failed");
 };
@@ -24,7 +25,7 @@ Deno.test(
         );
       };
       try {
-        await collectCenterSource("vedanta-producers", {});
+        await collectProducers({}, Date.now());
         throw Error("expected_denial");
       } catch (e) {
         assert(
@@ -39,7 +40,7 @@ Deno.test(
             : "Permission revoked; access by agreement only",
         );
       try {
-        await collectCenterSource("vedanta-producers", {});
+        await collectProducers({}, Date.now());
         throw Error("expected_denial");
       } catch (e) {
         assert(
