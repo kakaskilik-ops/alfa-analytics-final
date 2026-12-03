@@ -7,6 +7,7 @@ import {
   Database,
   Radar,
   ChartNoAxesCombined,
+  Download,
   type LucideIcon,
 } from "lucide-react";
 import Logo from "@/components/brand/Logo";
@@ -22,6 +23,7 @@ export type Section =
   | "news"
   | "monitor"
   | "alfa-index"
+  | "reports"
   | "smm";
 
 const NAV_ITEMS: {
@@ -44,6 +46,7 @@ const NAV_ITEMS: {
   { id: "sources", label: "Источники", icon: Database },
   { id: "ai", label: "ИИ-аналитик", icon: Bot },
   { id: "smm", label: "SMM · личный кабинет", icon: Database },
+  { id: "reports", label: "Скачать отчёты", icon: Download },
 ];
 
 interface SidebarProps {
@@ -63,38 +66,39 @@ export default function Sidebar({ active, onChange }: SidebarProps) {
         aria-label="Основная навигация"
         className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-visible md:px-4 md:pb-0"
       >
-        {NAV_ITEMS.filter((v) => role === "owner" || v.id !== "smm").map(
-          ({ id, label, icon: Icon, subtitle }) => {
-            const isActive = active === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onChange(id)}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "group relative flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 md:w-full",
-                  isActive
-                    ? "bg-brand-500/10 text-brand-400 ring-1 ring-inset ring-brand-500/20"
-                    : "text-ink-300 hover:bg-ink-800 hover:text-ink-100",
+        {NAV_ITEMS.filter(
+          (v) => role === "owner" || !["smm", "reports"].includes(v.id),
+        ).map(({ id, label, icon: Icon, subtitle }) => {
+          const isActive = active === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onChange(id)}
+              aria-current={isActive ? "page" : undefined}
+              className={cn(
+                "group relative flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 md:w-full",
+                id === "reports" && "md:mt-auto md:mb-4",
+                isActive
+                  ? "bg-brand-500/10 text-brand-400 ring-1 ring-inset ring-brand-500/20"
+                  : "text-ink-300 hover:bg-ink-800 hover:text-ink-100",
+              )}
+            >
+              {isActive && (
+                <span className="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-brand-500 md:block" />
+              )}
+              <Icon className="h-[18px] w-[18px] shrink-0" />
+              <span className="text-left">
+                {label}
+                {subtitle && (
+                  <span className="mt-0.5 block text-[10px] font-normal text-ink-400">
+                    {subtitle}
+                  </span>
                 )}
-              >
-                {isActive && (
-                  <span className="absolute inset-y-2 left-0 hidden w-0.5 rounded-full bg-brand-500 md:block" />
-                )}
-                <Icon className="h-[18px] w-[18px] shrink-0" />
-                <span className="text-left">
-                  {label}
-                  {subtitle && (
-                    <span className="mt-0.5 block text-[10px] font-normal text-ink-400">
-                      {subtitle}
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          },
-        )}
+              </span>
+            </button>
+          );
+        })}
       </nav>
 
       <div className="hidden border-t border-ink-800 p-5 md:block">
