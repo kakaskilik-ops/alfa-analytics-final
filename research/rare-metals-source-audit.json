@@ -1,0 +1,272 @@
+{
+  "reviewedOn": "2026-12-03",
+  "budgetRub": 0,
+  "scope": "owner_private_research",
+  "independentCommercialValidation": false,
+  "argusAccuracy": null,
+  "newConnectedPublishers": 1,
+  "newPriceSeries": 5,
+  "historicalArgusUsedAsInputs": false,
+  "sources": [
+    {
+      "id": "specmetal-references",
+      "market": "Russia",
+      "metals": ["W", "Mo", "Zr", "Nb", "Ta"],
+      "url": "https://specmetal.ru/mirovye-ceny/",
+      "status": "connected_private_factual_reference",
+      "checkedVia": "direct_http",
+      "finding": "Explicit USD/kg, purity and source dates 1–2 Dec 2026 verified in public list and detail JSON. Only five latest numeric facts retained. Unknown upstream, VAT, price-series region, lot and delivery. One chain, not independent commercial validation.",
+      "usage": "Limited attributed owner research; no public/commercial feed licence asserted. robots and reviewed supply terms checked each run."
+    },
+    {
+      "id": "polema",
+      "market": "Russia",
+      "metals": ["W", "Mo"],
+      "url": "https://polema.net/catalog/molibden/molibdenovyy-poroshok/",
+      "status": "technical_primary_no_numeric_price",
+      "checkedVia": "direct_http",
+      "finding": "Primary manufacturer has product/purity descriptions, no dated numerical wholesale list in inspected page.",
+      "usage": "Public technical catalogue; no priced adapter enabled."
+    },
+    {
+      "id": "ezocm",
+      "market": "Russia",
+      "metals": ["Ta"],
+      "url": "https://ezocm.ru/",
+      "status": "primary_no_public_ingot_price",
+      "checkedVia": "search_index",
+      "finding": "Ta production confirmed, no current dated numerical ingot quote found.",
+      "usage": "No pricing extraction enabled."
+    },
+    {
+      "id": "specstali",
+      "market": "Russia",
+      "metals": ["Nb"],
+      "url": "https://chel.specstali.ru/catalog/Metallurgicheskoe_syrie/niobiy-v-slitkah/",
+      "status": "undated_unverified_offer",
+      "checkedVia": "direct_http",
+      "finding": "Search index advertises NB1 ingot from-price; source quote date and full conditions not verified in direct page. Search snippets not ingested.",
+      "usage": "No pricing extraction enabled."
+    },
+    {
+      "id": "metal100-asia",
+      "market": "Russia",
+      "metals": ["Mo"],
+      "url": "https://metal100.ru/prodazha/Cvetnoj-prokat/Molibden/krug/22/MCH_p2",
+      "status": "dated_regional_offer_not_comparable",
+      "checkedVia": "direct_http",
+      "finding": "Distributor Asia Trade MCh diameter 22 mm with RUB/kg and seller price date 26 Nov. Other seller numeric price lacks explicit per-kg marker. Unknown VAT/lot/delivery. Page update date is not seller quote date; no grade/region premium inferred.",
+      "usage": "Only research audit; no systematic collection licence asserted or adapter enabled."
+    },
+    {
+      "id": "metal100-ta",
+      "market": "Russia",
+      "metals": ["Ta"],
+      "url": "https://metal100.ru/prodazha/Cvetnoj-prokat/Tantal/list/1/200x300_p1",
+      "status": "fabricated_product_unit_ambiguous",
+      "checkedVia": "search_index",
+      "finding": "TVCh sheet 1x200x300, seller price date 2 Dec. Not a raw Ta ingot; mass denominator/lot not established.",
+      "usage": "Not admitted."
+    },
+    {
+      "id": "infogeo-zr",
+      "market": "Russia",
+      "metals": ["Zr"],
+      "url": "https://www.infogeo.ru/metalls/price/?act=show&okp=176200",
+      "status": "historical_only",
+      "checkedVia": "search_index",
+      "finding": "Iodide Zr listing dated 11 March 2017, not a current reference.",
+      "usage": "No current-price adapter."
+    },
+    {
+      "id": "infogeo-nb",
+      "market": "Russia",
+      "metals": ["Nb"],
+      "url": "https://www.infogeo.ru/metalls/price/?act=show&okp=176300",
+      "status": "historical_only",
+      "checkedVia": "search_index",
+      "finding": "NB1 ingot listing dated 11 March 2017; same SpecMetalMaster publisher, not independent.",
+      "usage": "No current-price adapter."
+    },
+    {
+      "id": "ta-tender1217836",
+      "market": "Russia",
+      "metals": ["Ta"],
+      "url": "https://zakupki.kontur.ru/IS66810977",
+      "status": "no_awarded_unit_price",
+      "checkedVia": "search_index",
+      "finding": "Semax Metal, Ta ELP-2 100 kg, request dated 14 Jul 2026. Amount not specified, documents/results absent.",
+      "usage": "Tender event cannot become a price."
+    },
+    {
+      "id": "ta-tender1219920",
+      "market": "Russia",
+      "metals": ["Ta"],
+      "url": "https://zakupki.kontur.ru/IS67386525",
+      "status": "no_awarded_unit_price",
+      "checkedVia": "search_index",
+      "finding": "Second stage 20 Jul 2026, 100 kg, no final contract price. Same tender chain, not independent.",
+      "usage": "No priced ingest."
+    },
+    {
+      "id": "zr-tender3512975",
+      "market": "Russia",
+      "metals": ["Zr"],
+      "url": "https://zakupki.kontur.ru/3512975",
+      "status": "placeholder_not_transaction",
+      "checkedVia": "search_index",
+      "finding": "Zirconium sponge monitoring request 700000 kg; technical 1 RUB. No actual executed unit-price evidence.",
+      "usage": "Excluded from all valuation inputs."
+    },
+    {
+      "id": "nb-tender4590462",
+      "market": "Russia",
+      "metals": ["Nb"],
+      "url": "https://zakupki.kontur.ru/4590462_4",
+      "status": "specification_only_no_award_price",
+      "checkedVia": "search_index",
+      "finding": "NB1 chips GOST16099-80, 900 kg, tender7 Sep, deliveries Oct-Dec. No public awarded price.",
+      "usage": "No priced ingest."
+    },
+    {
+      "id": "mo-nb-scrap1269941",
+      "market": "Russia",
+      "metals": ["Mo", "Nb"],
+      "url": "https://zakupki.kontur.ru/IS90725305",
+      "status": "scrap_budget_not_metal_trade",
+      "checkedVia": "search_index",
+      "finding": "Kamensk-Ural plant18 Nov request, scrap Mo/Nb and mixed alloy items. Budget estimates not executed pure-metal transaction.",
+      "usage": "Excluded from selected prices."
+    },
+    {
+      "id": "mysteel-zr",
+      "market": "China",
+      "metals": ["Zr"],
+      "url": "https://youse.mysteel.com/m/26120208/64B67CE6FEF79741.html",
+      "status": "numeric_fields_restricted",
+      "checkedVia": "search_index",
+      "finding": "2 Dec sponge Zr+Hf99.4%min series located; numeric fields not available without access.",
+      "usage": "No login/paywall bypass; not connected."
+    },
+    {
+      "id": "smm",
+      "market": "China",
+      "metals": ["W", "Mo", "Zr", "Nb", "Ta"],
+      "url": "https://www-old.metal.com/price/Minor-Metals/Tungsten",
+      "status": "permanent_feed_permission_pending",
+      "checkedVia": "prior_review",
+      "finding": "Useful grade/region methodologies. Free trial is not a permanent storage/redistribution licence.",
+      "usage": "No SMM price scraping/API or mirror licence assumed."
+    },
+    {
+      "id": "china-tungsten-online",
+      "market": "China",
+      "metals": ["W", "Mo"],
+      "url": "https://news.molybdenum.com.cn/cn",
+      "status": "reuse_restricted",
+      "checkedVia": "search_index",
+      "finding": "Current 1–2 Dec Mo/W publications; concentrate/oxide/ferroalloy types remain distinct from pure metal.",
+      "usage": "Prior usage restrictions require permission for systematic reuse; no adapter activated."
+    },
+    {
+      "id": "yatech",
+      "market": "China",
+      "metals": ["W"],
+      "url": "https://www.yatechmaterials.com/tungsten-price/index.html",
+      "status": "shared_upstream_reuse_restricted",
+      "checkedVia": "prior_review",
+      "finding": "Daily aggregate relays China Tungsten Online/associations; not extra independent publishers per mirror.",
+      "usage": "RSS reading permission does not imply bulk-price dataset reuse."
+    },
+    {
+      "id": "tremor",
+      "market": "India",
+      "metals": ["Mo"],
+      "url": "https://www.tremoralloys.net/molybdenum.html",
+      "status": "undated_industrial_offer",
+      "checkedVia": "search_index",
+      "finding": "Pure rods and other products, Get Latest Price, no dated price list/fully comparable wholesale conditions.",
+      "usage": "Not current-price evidence."
+    },
+    {
+      "id": "metal-king",
+      "market": "India",
+      "metals": ["Mo"],
+      "url": "https://www.indiamart.com/metal-king/molybdenum-rods.html",
+      "status": "undated_mixed_forms",
+      "checkedVia": "search_index",
+      "finding": "Sintered bar, rods, electrodes, TZM; no price date and heterogeneous specs.",
+      "usage": "No systematic collection enabled."
+    },
+    {
+      "id": "manhar",
+      "market": "India",
+      "metals": ["Mo"],
+      "url": "https://www.manharmetal.in/molybdenum.html",
+      "status": "undated_industrial_offer",
+      "checkedVia": "search_index",
+      "finding": "Rod/disc/scrap catalogue, no dated confirmed wholesale quote.",
+      "usage": "Not admitted."
+    },
+    {
+      "id": "chemicalbook-zr",
+      "market": "India",
+      "metals": ["Zr"],
+      "url": "https://www.chemicalbook.com/price-india/ZIRCONIUM.htm",
+      "status": "historic_laboratory_pack",
+      "checkedVia": "search_index",
+      "finding": "Sigma-Aldrich sponge100 g listing dated 2022; laboratory package is not an industrial wholesale market.",
+      "usage": "Excluded."
+    },
+    {
+      "id": "rmc",
+      "market": "Europe",
+      "metals": ["W", "Mo", "Zr", "Nb", "Ta"],
+      "url": "https://rmcpolska.pl/en/purchase-of-raw-materials/",
+      "status": "scrap_buyer_small_lot",
+      "checkedVia": "prior_review",
+      "finding": "2 Dec buyer list, consumer lots from0.1kg and scrap/recycling. User excludes these as main prices.",
+      "usage": "Not selected or pooled."
+    },
+    {
+      "id": "asm-filing",
+      "market": "Australia / Europe",
+      "metals": ["Nb", "Zr"],
+      "url": "https://financialfilings.com/filings/australian-strategic-materials-limited/interim-quarterly-report/2026/49760286/",
+      "status": "historical_secondary_mirror",
+      "checkedVia": "search_index",
+      "finding": "Quarter ended30 June2026, European Nb ingot discussion. Not a current Dec quote; original primary PDF, underlying publisher and physical profile need validation.",
+      "usage": "Not admitted as a current independent price."
+    },
+    {
+      "id": "arcadia-asx",
+      "market": "Australia / China",
+      "metals": ["Ta"],
+      "url": "https://wcsecure.weblink.com.au/pdf/AM7/03167679.pdf",
+      "status": "ore_reference_not_pure_metal",
+      "checkedVia": "search_index",
+      "finding": "ASX27 Nov report cites27 Oct 30%Ta2O5 ore CIFChina. Cannot price pure Ta without validated refining/yield/premium.",
+      "usage": "Not substituted for metal."
+    },
+    {
+      "id": "us-dla-elmet",
+      "market": "USA",
+      "metals": ["W"],
+      "url": "https://www.elmettechnologies.com/",
+      "status": "contract_ceiling_no_unit_price",
+      "checkedVia": "prior_review",
+      "finding": "DLA framework procurement ceilings, individual delivery unit prices not established; ore/concentrates/sodium tungstate not pure W.",
+      "usage": "No price inference."
+    },
+    {
+      "id": "russian-bat",
+      "market": "Russia",
+      "metals": ["Zr", "W", "Mo", "Nb", "Ta"],
+      "url": "https://e-ecolog.ru/docs/GfCkQXMnmHme37U6kGAil/full",
+      "status": "resource_model_inputs_incomplete",
+      "checkedVia": "search_index",
+      "finding": "ITS24 manufacturing resource norms can inform cost models; current feedstock/energy/credit/capex/premium and paired validation missing. Cost is not market price.",
+      "usage": "No invented cost bridge."
+    }
+  ]
+}

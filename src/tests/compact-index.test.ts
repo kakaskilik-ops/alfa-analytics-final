@@ -54,7 +54,7 @@ describe("home reads saved ALFA INDEX values without a valuation or historical p
     ])
       expect(parseLatestIndexReport(bad)).toBeNull();
   });
-  it("does not alter price algorithms, migrations, secrets configuration or authentication", () => {
+  it("keeps the approved homepage, authentication, existing migrations and reviewed pricing invariants", () => {
     const lock = JSON.parse(
       readFileSync("research/compact-home-invariants.json", "utf8"),
     );

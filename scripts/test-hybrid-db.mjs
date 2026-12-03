@@ -136,7 +136,7 @@ try {
   assert.equal((await dispatch()).reason, "current");
   // A newer release satisfies an older required revision, preventing an endless five-minute revision mismatch loop.
   await db.exec(
-    "update public.alfa_index_reports set report=jsonb_set(report,'{revision}','\"2026-12-03.3\"');update public.automation_runs set details=jsonb_set(details,'{revision}','\"2026-12-03.3\"') where job='compute-alfa-index'",
+    "update public.alfa_index_reports set report=jsonb_set(report,'{revision}','\"2026-12-03.9\"');update public.automation_runs set details=jsonb_set(details,'{revision}','\"2026-12-03.9\"') where job='compute-alfa-index'",
   );
   assert.equal((await dispatch()).reason, "current");
   // An old success does not cover the current daily due time: retry remains possible, without resetting a claim.
