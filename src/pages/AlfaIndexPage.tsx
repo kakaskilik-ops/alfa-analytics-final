@@ -10,11 +10,8 @@ import IndexBenchmarkValidation from "@/components/market/IndexBenchmarkValidati
 import { downloadPrivateFile } from "@/lib/privateDownload";
 import { indexWorkbookSheets, writeWorkbook } from "../../shared/indexWorkbook";
 import type { IndexValidation } from "../../shared/indexValidation";
-import type {
-  IndexHistory,
-  runMarketEngine4,
-} from "../../shared/marketEngine4";
-type Report = ReturnType<typeof runMarketEngine4>;
+import { useLatestIndexReport } from "@/hooks/useLatestIndexReport";
+import type { IndexHistory } from "../../shared/marketEngine4";
 const names = new Map(METALS.map((m) => [m.id, m.nameRu]));
 const fmt = (v: number | null | undefined, d = 4) =>
   typeof v === "number" && Number.isFinite(v)
@@ -85,10 +82,15 @@ const localTime = (s?: string | null) =>
       " МСК"
     : "Нет данных";
 function OwnerIndex() {
+  const {
+    report,
+    status: reportStatus,
+    error: reportError,
+    reload: reloadReport,
+  } = useLatestIndexReport();
   const requestId = useRef(0);
   const [validation, setValidation] = useState<IndexValidation | null>(null);
-  const [report, setReport] = useState<Report | null>(null),
-    [automation, setAutomation] = useState<IndexAutomation | null>(null),
+  const [automation, setAutomation] = useState<IndexAutomation | null>(null),
     [history, setHistory] = useState<IndexHistory[]>([]),
     [selected, setSelected] = useState("copper"),
     [state, setState] = useState("loading"),
@@ -102,11 +104,6 @@ function OwnerIndex() {
       return;
     }
     Promise.all([
-      supabase
-        .from("alfa_index_reports")
-        .select("report")
-        .order("generated_at", { ascending: false })
-        .limit(1),
       supabase
         .from("alfa_index_history")
         .select(
@@ -122,41 +119,34 @@ function OwnerIndex() {
       supabase.functions.invoke("owner-operations", {
         body: { action: "indexStatus" },
       }),
-    ]).then(([r, h, a]) => {
-      if (request !== requestId.current) return;
-      if (r.error) {
-        setError("Сохранённый расчёт пока недоступен. Повторите загрузку.");
-        setState("error");
-        return;
-      }
-      const data = r.data?.[0]?.report;
-      setReport(
-        data?.method === "ALFA-ME-4.0" &&
-          data?.scope === "owner_experimental" &&
-          Array.isArray(data.metals) &&
-          data.metals.length === 13
-          ? (data as Report)
-          : null,
-      );
-      setHistory(Array.isArray(h.data) ? (h.data as IndexHistory[]) : []);
-      setAutomation(
-        !a.error && a.data && Array.isArray(a.data.runs)
-          ? (a.data as IndexAutomation)
-          : null,
-      );
-      if (h.error) {
-        setError(
-          "Историю расчётов не удалось загрузить. Последний результат доступен отдельно.",
+    ])
+      .then(([h, a]) => {
+        if (request !== requestId.current) return;
+        setHistory(Array.isArray(h.data) ? (h.data as IndexHistory[]) : []);
+        setAutomation(
+          !a.error && a.data && Array.isArray(a.data.runs)
+            ? (a.data as IndexAutomation)
+            : null,
         );
-      }
-      setState("ready");
-    });
+        if (h.error) {
+          setError(
+            "Историю расчётов не удалось загрузить. Последний результат доступен отдельно.",
+          );
+        }
+        setState("ready");
+      })
+      .catch(() => {
+        if (request === requestId.current) {
+          setError("История расчётов временно недоступна.");
+          setState("error");
+        }
+      });
   }, [selected]);
   useEffect(() => {
     load();
     const t = setInterval(load, 300000);
     return () => clearInterval(t);
-  }, [load]);
+  }, [load, report?.generatedAt]);
   const metal = report?.metals.find((m) => m.metalId === selected),
     dedup = new Map<string, IndexHistory>();
   for (const h of history.filter(
@@ -204,7 +194,10 @@ function OwnerIndex() {
           <button
             className="text-brand-400 disabled:opacity-40"
             disabled={state === "loading"}
-            onClick={load}
+            onClick={() => {
+              void reloadReport();
+              load();
+            }}
           >
             Проверить последний расчёт
           </button>
@@ -217,12 +210,12 @@ function OwnerIndex() {
           Подтверждённая средняя цена мирового рынка пока не установлена.
         </p>
         {state === "loading" && <p className="mt-3">Загрузка…</p>}
-        {!!error && (
+        {!!(error || reportError) && (
           <p role="status" className="mt-3 text-amber-300">
-            {error}
+            {error || reportError}
           </p>
         )}
-        {state === "ready" && !report && (
+        {state === "ready" && reportStatus === "ready" && !report && (
           <p className="mt-3">
             Первый серверный расчёт ещё не получен. Значения не подставляются из
             исходных котировок.

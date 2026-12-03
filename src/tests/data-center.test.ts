@@ -17,7 +17,7 @@ const root = "tests/fixtures/data-center/",
   json = (name: string) => JSON.parse(readFileSync(root + name, "utf8"));
 const now = Date.parse("2026-12-02T12:00:00Z");
 describe("ALFA DATA CENTER actual official datasets, never production price seeds", () => {
-  it("keeps the production quote surfaces and owner-key flow byte-for-byte unchanged", () => {
+  it("preserves protected catalogue/auth surfaces and the owner-authorized homepage presentation", () => {
     const lock = JSON.parse(
       readFileSync("research/data-center-price-surface-lock.json", "utf8"),
     );

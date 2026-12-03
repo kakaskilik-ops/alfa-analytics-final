@@ -5,9 +5,14 @@
     "src/services/displayedPrices.ts": "a86a56dbc5a3e52b55794e14092cca2080bd6aab3c0c3d66ca834f8985ad3e53",
     "src/components/metals/VerifiedPrice.tsx": "b87818ed22edc46e1bc0f7b31b615e80af533b8171b0584c2c5dd75b2b9a5b68",
     "src/components/market/MarketEngineStatus.tsx": "f6e1b41b38865989a1396f838856a554eb87f45fd6c9c676623317ac8dd37d60",
-    "src/pages/MarketPage.tsx": "771f9c5e41857278a7d57643f5435078c6454bb37bf637d646950a086d36755a",
+    "src/pages/MarketPage.tsx": "775205c74dd8983f0734e87b027c77a62450a32095a0832ac208bfc8e8b1fe03",
     "src/pages/MetalsPage.tsx": "737564b0bbc2086bcda293db5cf08e4cc665f5eef1a902418b808572797f3355",
     "supabase/functions/owner-key-login/handler.ts": "a120ef675dd4a787d0d7b01f1cf8b720ea464bd8eb3d2971fa951f47333776c4",
     "src/components/auth/OwnerKeyGate.tsx": "4f89c7de6eb93aefda8112f568b607b329a8084b7bc9f07897d4ee9bef311551"
+  },
+  "authorizedHomepageUpdate": {
+    "date": "2026-12-03",
+    "baselineMain": "1bcd7ec0f45bad1375a9edf0d90e3b4c0e179371",
+    "reason": "Owner explicitly requested compact ALFA INDEX-only home rows, with all legacy catalogue/auth surfaces retained."
   }
 }

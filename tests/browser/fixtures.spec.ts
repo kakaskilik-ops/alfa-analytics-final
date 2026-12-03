@@ -166,9 +166,9 @@ test("regional histories, FX, news and mobile rendering", async ({ page }) => {
     });
   });
   await page.goto("http://127.0.0.1:5183");
-  await page
-    .getByText("Данные источников загружены", { exact: true })
-    .waitFor();
+  await expect(
+    page.getByTestId("compact-index-prices").locator("li"),
+  ).toHaveCount(13);
   await page
     .getByRole("heading", { name: "Курсы валют", exact: true })
     .waitFor();

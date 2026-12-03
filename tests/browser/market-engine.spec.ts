@@ -25,7 +25,7 @@ test("owner sees hourly engine diagnostics without fabricated prices; catalogue 
       },
     });
   });
-  await page.goto("http://127.0.0.1:5183/#market");
+  await page.goto("http://127.0.0.1:5183/#metals");
   const status = page.getByTestId("market-engine-status");
   await expect(status).toContainText("расчётные оценки: 0/13");
   await status.locator("summary").click();
