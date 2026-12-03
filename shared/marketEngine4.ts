@@ -1,3 +1,4 @@
+import { indexRange, type RangeSummary } from "./indexRanges.ts";
 /** Owner-only experiments. No observed source price or statistical forecast is a verified physical assessment. */
 import {
   compareBenchmarks,
@@ -16,7 +17,7 @@ import {
   type ProducerEvidence,
 } from "./producerPrices.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-03.4" as const;
+export const ENGINE4_REVISION = "2026-12-03.5" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -69,6 +70,7 @@ export interface Engine4Input {
   producerEvidence?: ProducerEvidence[];
   rareReferences?: RareEvidence[];
   contracts?: ContractEvidence[];
+  rangeSummaries?: RangeSummary[];
   surveys?: {
     record_key: string;
     metal_ids: string[];
@@ -723,6 +725,10 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
       excluded: m.excluded,
     };
   });
+  const rangedMetals = metals.map((m) => ({
+    ...m,
+    ...indexRange(m, input, asOf),
+  }));
   return {
     method: ENGINE4_VERSION,
     revision: ENGINE4_REVISION,
@@ -741,6 +747,6 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
     ).length,
     validatedMetals: 0,
     argusAccuracy: "not_established",
-    metals,
+    metals: rangedMetals,
   };
 }

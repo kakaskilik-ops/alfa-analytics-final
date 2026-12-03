@@ -1,10 +1,26 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { installOwnerSession, ownerPermissionFixture } from "./auth-fixture";
 import { runMarketEngine4 } from "../../shared/marketEngine4";
 import { actualHybridPoints, hybridNow } from "../helpers/hybrid-input";
 import { actualAdaptiveInput } from "../helpers/adaptive-input";
+import { METALS } from "../../src/data/metals";
 import type { ProducerEvidence } from "../../shared/producerPrices";
+async function openMetal(page: Page, id: string) {
+  if (await page.getByRole("dialog").count()) {
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+  const m = METALS.find((m) => m.id === id)!;
+  await page
+    .getByTestId("alfa-index-table")
+    .getByRole("button", { name: `${m.nameRu} (${m.symbol})`, exact: true })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByText("Расширенная методология и проверки", { exact: true })
+    .click();
+}
 const now = Date.parse("2026-12-02T15:00:00Z"),
   report = runMarketEngine4(
     {
@@ -67,7 +83,7 @@ test("new regional producer evidence retains original amounts, dates and tax bas
     });
   });
   await page.goto("http://127.0.0.1:5183/#alfa-index");
-  await page.getByLabel("Материал ALFA INDEX").selectOption("zinc");
+  await openMetal(page, "zinc");
   const panel = page.getByTestId("index-producer-evidence");
   await expect(panel).toContainText("386");
   await expect(panel).toContainText("4,1686");
@@ -76,7 +92,7 @@ test("new regional producer evidence retains original amounts, dates and tax bas
     panel.getByRole("link", { name: "Прайс-лист производителя (PDF)" }),
   ).toHaveAttribute("href", /ListPriceCircular%2003\.12\.2026\.PDF/);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByLabel("Материал ALFA INDEX").selectOption("aluminum");
+  await openMetal(page, "aluminum");
   await expect(panel).toContainText("3,5448");
   await expect(panel).toContainText("Налоговый режим не указан");
   expect(
@@ -113,15 +129,20 @@ test("ALFA INDEX navigation, own forecasts/uncertainty/holdout, honest missing p
   await expect(panel).toContainText("Рассчитано предварительно: 2/13");
   await expect(panel).toContainText("Подтверждённых коммерческих: 0/13");
   await expect(panel).toContainText("12,177");
-  await expect(panel).toContainText("НДС не подтверждён");
-  await expect(panel).toContainText("Горизонт: 2 календарных дней");
-  await panel.getByLabel("Материал ALFA INDEX").selectOption("zinc");
-  await expect(panel.getByTestId("index-adaptive-valuation")).toContainText(
+  await openMetal(page, "copper");
+  await expect(page.getByRole("dialog")).toContainText(
+    "Налоговый базис не подтверждён",
+  );
+  await expect(page.getByRole("dialog")).toContainText(
+    "Горизонт: 2 календарных дней",
+  );
+  await openMetal(page, "zinc");
+  await expect(page.getByTestId("index-adaptive-valuation")).toContainText(
     "улучшение относительно простого переноса не подтверждено",
   );
-  await panel.getByText("Историческая проверка и первоисточники").click();
+  await page.getByText("Историческая проверка и первоисточники").click();
   await expect(
-    panel
+    page
       .getByTestId("index-adaptive-valuation")
       .locator("table")
       .last()
@@ -133,9 +154,11 @@ test("ALFA INDEX navigation, own forecasts/uncertainty/holdout, honest missing p
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await panel.getByLabel("Материал ALFA INDEX").selectOption("ferromolybdenum");
-  await expect(panel).toContainText("килограмм сплава или содержащегося Mo");
-  await expect(panel.getByTestId("index-research-validation")).toHaveCount(0);
+  await openMetal(page, "ferromolybdenum");
+  await expect(page.getByRole("dialog")).toContainText(
+    "килограмм сплава или содержащегося Mo",
+  );
+  await expect(page.getByTestId("index-research-validation")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 test("analyst sees publication status without any private index requests", async ({
@@ -219,37 +242,37 @@ test("wholesale estimates expose contained-metal bases and separate excluded pro
   await expect(panel.getByTestId("index-automation-status")).toContainText(
     "Пропущенный запрос не считается успешным пересчётом",
   );
-  await panel.getByLabel("Материал ALFA INDEX").selectOption("niobium");
-  await expect(panel).toContainText("110,69");
-  await expect(panel.getByTestId("index-product-cost")).toContainText(
+  await openMetal(page, "niobium");
+  await expect(page.getByRole("dialog")).toContainText("110,69");
+  await expect(page.getByTestId("index-product-cost")).toContainText(
     "исключена из оценки оптового рынка",
   );
-  await expect(panel.getByTestId("index-product-cost")).toContainText(
-    "Без НДС",
-  );
+  await expect(page.getByTestId("index-product-cost")).toContainText("Без НДС");
   await expect(
-    panel
+    page
       .getByTestId("index-product-cost")
       .getByRole("link", { name: /Исходный договор/ }),
   ).toHaveAttribute("href", /\/contracts\/f87a47d99f994f388098a5e9d3eccd7c$/);
-  await panel.getByLabel("Материал ALFA INDEX").selectOption("tungsten");
-  await expect(panel).toContainText("Вольфрамовий лист ВА");
+  await openMetal(page, "tungsten");
+  await expect(page.getByRole("dialog")).toContainText("Вольфрамовий лист ВА");
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await panel.getByLabel("Материал ALFA INDEX").selectOption("tin");
-  await expect(panel.getByTestId("index-adaptive-valuation")).toContainText(
+  await openMetal(page, "tin");
+  await expect(page.getByTestId("index-adaptive-valuation")).toContainText(
     "46,895",
   );
-  await expect(panel).toContainText("рекомендованный диапазон поставщика");
-  await panel.getByLabel("Материал ALFA INDEX").selectOption("ferrotungsten");
-  await expect(panel.getByTestId("index-adaptive-valuation")).toContainText(
+  await expect(page.getByRole("dialog")).toContainText(
+    "рекомендованный диапазон поставщика",
+  );
+  await openMetal(page, "ferrotungsten");
+  await expect(page.getByTestId("index-adaptive-valuation")).toContainText(
     "208,2308",
   );
-  await expect(panel).toContainText("кг содержащегося W");
+  await expect(page.getByRole("dialog")).toContainText("кг содержащегося W");
 });
 
 test("real IMF cobalt forecast stays private, shows dated model uncertainty and does not replace other quote profiles", async ({
@@ -289,13 +312,17 @@ test("real IMF cobalt forecast stays private, shows dated model uncertainty and 
   await page.goto("http://127.0.0.1:5183/#alfa-index");
   const panel = page.getByTestId("alfa-index-owner");
   await expect(panel).toContainText("Рассчитано предварительно: 8/13");
-  await panel.getByLabel("Материал ALFA INDEX").selectOption("cobalt");
-  await expect(panel.getByTestId("index-adaptive-valuation")).toContainText(
+  await openMetal(page, "cobalt");
+  await expect(page.getByTestId("index-adaptive-valuation")).toContainText(
     "36,2883",
   );
-  await expect(panel).toContainText("Контрольный ретроспективный MAPE: 10.95%");
-  await expect(panel).toContainText("Рыночные факторы не применены");
-  await expect(panel.getByTestId("index-product-cost")).toContainText(
+  await expect(page.getByRole("dialog")).toContainText(
+    "Контрольный ретроспективный MAPE: 10.95%",
+  );
+  await expect(page.getByRole("dialog")).toContainText(
+    "Рыночные факторы не применены",
+  );
+  await expect(page.getByTestId("index-product-cost")).toContainText(
     "исключена из оценки оптового рынка",
   );
   await expect(panel.getByTestId("index-automation-status")).toContainText(

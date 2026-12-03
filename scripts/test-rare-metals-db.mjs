@@ -180,7 +180,7 @@ try {
     5,
   );
   console.log(
-    "PASS 41 migrations; only the service RPC has a 30s deadline, role limits unchanged; guarded activation, exact real facts, dedup/corrections, 24-hour lease, private RLS/service-only RPC, immutable report history, disabled-source exclusion; public prices untouched",
+    "PASS 42 migrations; only the service RPC has a 30s deadline, role limits unchanged; guarded activation, exact real facts, dedup/corrections, 24-hour lease, private RLS/service-only RPC, immutable report history, disabled-source exclusion; public prices untouched",
   );
 } finally {
   await db.close();
