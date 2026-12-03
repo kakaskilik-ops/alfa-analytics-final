@@ -27,6 +27,7 @@ export async function handler(req: Request): Promise<Response> {
   let testDataCenter = false;
   let testIndex = false;
   let testIndex4 = false;
+  let testIndexValidation = false;
   let world = false;
   try {
     const body = await req.json();
@@ -35,6 +36,7 @@ export async function handler(req: Request): Promise<Response> {
     testDataCenter = body.testDataCenter === true;
     testIndex = body.testIndex === true;
     testIndex4 = body.testIndex4 === true;
+    testIndexValidation = body.testIndexValidation === true;
     world = body.world === true;
   } catch {
     /* Default: no model request. */
@@ -55,6 +57,7 @@ export async function handler(req: Request): Promise<Response> {
   let index4RlsAccess = false;
   let index4Materials = 0;
   let index4HistoryRows = 0;
+  let indexValidationAccessible = false;
   let aiVerified = false,
     aiFacts = 0,
     aiPricePoints = 0,
@@ -201,6 +204,23 @@ export async function handler(req: Request): Promise<Response> {
         index4Materials === 13 &&
         index4HistoryRows >= 13;
     }
+    if (testIndexValidation && passed && ownerOperations) {
+      const [validation, rows] = await Promise.all([
+        client.functions.invoke("owner-operations", {
+          body: { action: "indexValidation" },
+        }),
+        client.from("alfa_index_benchmarks").select("id").limit(1),
+      ]);
+      indexValidationAccessible =
+        !validation.error &&
+        !rows.error &&
+        validation.data?.pricingInputsChanged === false &&
+        Array.isArray(validation.data?.windows) &&
+        validation.data.windows
+          .map((w: { days: number }) => w.days)
+          .join(",") === "30,60,90" &&
+        Array.isArray(validation.data?.pairs);
+    }
     if (testAi && passed && ownerOperations) {
       // Real owner session through the public chat handler and its usual quotas; never the service key.
       const ai = await client.functions.invoke("ai-analyze", {
@@ -250,6 +270,9 @@ export async function handler(req: Request): Promise<Response> {
       wrongKeyRejected,
       ownerOperations,
       testedAi: testAi,
+      ...(testIndexValidation
+        ? { testedIndexValidation: true, indexValidationAccessible }
+        : {}),
       ...(testEngine
         ? { testedEngine: true, engineRlsAccess, engineMetals }
         : {}),
@@ -282,6 +305,7 @@ export async function handler(req: Request): Promise<Response> {
       (!testDataCenter || dataCenterRlsAccess) &&
       (!testIndex || indexRlsAccess) &&
       (!testIndex4 || index4RlsAccess) &&
+      (!testIndexValidation || indexValidationAccessible) &&
       (!testAi || aiVerified)
       ? 200
       : 503,
