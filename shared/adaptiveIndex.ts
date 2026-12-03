@@ -3,6 +3,8 @@ import { quantile } from "./marketEngine3.ts";
 import type { Engine4Input } from "./marketEngine4.ts";
 import { kalmanLogLevel } from "./kalmanPrice.ts";
 import { FOUNDRY_GUIDE_URL, guideFxRequest } from "./wholesaleGuidance.ts";
+import { hybridMonthlyModel } from "./hybridMarketModel.ts";
+import { IMF_REQUEST, IMF_SERIES } from "./imfMarkets.ts";
 export type EstimateCategory =
   | "confirmed"
   | "analytical"
@@ -449,6 +451,7 @@ export interface AnalyticalEstimate {
   inputs: PriceAnchor[];
   sourceWeights: { publisher: string; weight: number }[];
   timeModel: ReturnType<typeof selectTimeModel>;
+  hybridModel?: NonNullable<ReturnType<typeof hybridMonthlyModel>>;
   asOf: string;
   target: string;
 }
@@ -527,6 +530,72 @@ export function analyticalEstimate(
   productCostOnly = false,
 ): AnalyticalEstimate | null {
   const asOf = input.market.observedOn;
+  // The new reference profile does not replace existing physical/supplier/region profiles.
+  // Pure Mo is deliberately NOT inferred from the IMF oxide/concentrate series.
+  if (
+    !productCostOnly &&
+    metalId === "cobalt" &&
+    input.relatedMarkets?.length
+  ) {
+    const model = hybridMonthlyModel(input.relatedMarkets, metalId, asOf);
+    if (model) {
+      const periodEnd = new Date(
+        Date.UTC(
+          Number(model.sourceAsOf.slice(0, 4)),
+          Number(model.sourceAsOf.slice(5, 7)),
+          0,
+        ),
+      )
+        .toISOString()
+        .slice(0, 10);
+      const anchor: PriceAnchor = {
+        metalId,
+        profile: "imf:PCOBA:monthly_reference_basis_unresolved",
+        specification: IMF_SERIES.PCOBA.specification,
+        sourceId: "imf-pcps",
+        publisher: IMF_SERIES.PCOBA.upstream,
+        sourceUrl: IMF_REQUEST,
+        id: `PCOBA:${model.sourceAsOf}`,
+        date: periodEnd,
+        price: model.lastObservedUsdKg,
+        minimum: null,
+        maximum: null,
+        taxStatus: "unknown",
+        massBasis: "product",
+        region: "IMF reference; LME / US-cathode catalogue conflict unresolved",
+        kind: "monthly_reference",
+      };
+      return {
+        category: "preliminary",
+        price: model.price,
+        minimum: model.minimum,
+        maximum: model.maximum,
+        sourceAsOf: periodEnd,
+        profile: anchor.profile,
+        specification: anchor.specification,
+        taxStatus: "unknown",
+        massBasis: "product",
+        region: anchor.region,
+        method: `hybrid_monthly_selection:${model.method}`,
+        independentSources: 1,
+        observationCount: model.sourceRows,
+        uncertainty: model.validation.intervalKind,
+        limitations: [
+          ...model.limitations,
+          `Контрольный ретроспективный MAPE: ${model.validation.holdoutMape.toFixed(2)}%; baseline ${model.validation.baselineMape.toFixed(2)}%, ${model.validation.holdoutRows} месяцев. Это не точность Argus.`,
+          `Проверено десять вариантов; выбран ${model.method}. Рыночные факторы ${model.factorsApplied ? "применены после отдельного статистического допуска" : "не применены: улучшение не подтверждено"}.`,
+          "У IMF противоречат друг другу подписи USD/lb и USD/т, LME и US cathodes. Пересчёт /1000 основан на технической таблице USD/metric ton и проверенном XLSX; физический базис остаётся неподтверждённым.",
+        ],
+        inputs: [anchor],
+        sourceWeights: [{ publisher: anchor.publisher, weight: 1 }],
+        timeModel: null,
+        hybridModel: model,
+        asOf,
+        target:
+          "current_month_statistical_reference_forecast_not_physical_spot",
+      };
+    }
+  }
   const daily = input.daily.filter((r) => r.metal_id === metalId);
   if (!productCostOnly && daily.length) {
     const model = selectTimeModel(

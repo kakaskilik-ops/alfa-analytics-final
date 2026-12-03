@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { installOwnerSession, ownerPermissionFixture } from "./auth-fixture";
 import { runMarketEngine4 } from "../../shared/marketEngine4";
+import { actualHybridPoints, hybridNow } from "../helpers/hybrid-input";
 import { actualAdaptiveInput } from "../helpers/adaptive-input";
 const now = Date.parse("2026-12-02T15:00:00Z"),
   report = runMarketEngine4(
@@ -196,4 +197,61 @@ test("wholesale estimates expose contained-metal bases and separate excluded pro
     "208,2308",
   );
   await expect(panel).toContainText("кг содержащегося W");
+});
+
+test("real IMF cobalt forecast stays private, shows dated model uncertainty and does not replace other quote profiles", async ({
+  page,
+}) => {
+  const input = {
+    ...actualAdaptiveInput(),
+    relatedMarkets: actualHybridPoints(),
+  };
+  input.market.observedOn = "2026-12-03";
+  const actual = runMarketEngine4(input, hybridNow);
+  await installOwnerSession(page);
+  await page.route("http://127.0.0.1:54321/**", async (route) => {
+    if (await ownerPermissionFixture(route)) return;
+    const u = new URL(route.request().url());
+    await route.fulfill({
+      json: u.pathname.endsWith("/alfa_index_reports")
+        ? [{ report: actual }]
+        : u.pathname.endsWith("/owner-operations")
+          ? {
+              state: { enabled: true, minIntervalSeconds: 300 },
+              runs: [
+                {
+                  status: "success",
+                  started_at: "2026-12-03T00:00:00Z",
+                  finished_at: "2026-12-03T00:00:01Z",
+                  rows_written: 1,
+                  details: { revision: actual.revision, cached: false },
+                },
+              ],
+              latestReport: { savedAt: actual.generatedAt },
+            }
+          : [],
+      headers: { "Access-Control-Allow-Origin": "*" },
+    });
+  });
+  await page.goto("http://127.0.0.1:5183/#alfa-index");
+  const panel = page.getByTestId("alfa-index-owner");
+  await expect(panel).toContainText("Рассчитано предварительно: 8/13");
+  await panel.getByLabel("Материал ALFA INDEX").selectOption("cobalt");
+  await expect(panel.getByTestId("index-adaptive-valuation")).toContainText(
+    "36,2883",
+  );
+  await expect(panel).toContainText("Контрольный ретроспективный MAPE: 10.95%");
+  await expect(panel).toContainText("Рыночные факторы не применены");
+  await expect(panel.getByTestId("index-product-cost")).toContainText(
+    "исключена из оценки оптового рынка",
+  );
+  await expect(panel.getByTestId("index-automation-status")).toContainText(
+    "Последний запрос: успешно",
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });

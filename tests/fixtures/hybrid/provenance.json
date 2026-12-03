@@ -1,0 +1,16 @@
+{
+  "source": "International Monetary Fund, Primary Commodity Price System (PCPS)",
+  "url": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/G001.PCOBA+PCHROM+PLMMODY+PALUM+PCOPP+PZINC+PTIN+PNICK+POILAPSP.USD.M?c%5BTIME_PERIOD%5D=ge:2000-01&format=csvfile",
+  "rights": "https://www.imf.org/en/about/copyright-and-terms",
+  "scope": "attributed noncommercial statistical research; not a licence for the underlying live feeds",
+  "retrievedAt": "2026-12-02T23:51:28.484500+00:00",
+  "sha256": "d28516032fd647f2497b29fd57b04e33ee303cea82722b6dd9efeffddd230935",
+  "originalFormat": "SDMX CSV 2.0",
+  "technicalDefinitions": "https://www.imf.org/-/media/files/research/commodityprices/monthly/pcps-technical-documentation.pdf",
+  "warnings": [
+    "Cobalt catalogue contains conflicting pound/tonne and LME/US-cathode labels. USD/ton follows the official technical table and XLSX, not a magnitude guess.",
+    "Molybdenum is a roasted concentrate/oxide reference and is never substituted for pure Mo.",
+    "Current revision, not archived publication vintages.",
+    "No provided owner/Argus control enters these observations."
+  ]
+}

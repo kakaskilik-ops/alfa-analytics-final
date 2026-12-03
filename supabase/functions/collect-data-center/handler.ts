@@ -2,6 +2,7 @@ import { CenterSourceError } from "./errors.ts";
 import { bcrpRequest, parseBcrp } from "../../../shared/bcrp.ts";
 import { collectProzorro } from "./prozorro.ts";
 import { collectFoundry } from "./foundry.ts";
+import { IMF_REQUEST, parseImfMarkets } from "../../../shared/imfMarkets.ts";
 import { JobError, scheduledJob } from "../_shared/jobs.ts";
 import { fetchFeed, limitedText } from "../_shared/network.ts";
 import {
@@ -26,6 +27,7 @@ import {
 export const REMOTE_SOURCES = [
   "foundry-guidance",
   "bcrp",
+  "imf-pcps",
   "eurostat",
   "statcan",
   "bank-canada",
@@ -99,6 +101,22 @@ export async function collectCenterSource(
   cursor: Record<string, unknown>;
 }> {
   if (id === "foundry-guidance") return collectFoundry(cursor, now);
+  if (id === "imf-pcps") {
+    const raw = await read(IMF_REQUEST, "api.imf.org"),
+      records = parseImfMarkets(raw, IMF_REQUEST, now);
+    return {
+      url: IMF_REQUEST,
+      raw,
+      records,
+      seen: records.length,
+      cursor: {
+        latestMonth: records
+          .map((r) => r.periodStart!)
+          .sort()
+          .at(-1),
+      },
+    };
+  }
   if (id === "prozorro") return collectProzorro(cursor, now);
   if (id === "bcrp") {
     const url = bcrpRequest(now),
