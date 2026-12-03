@@ -342,6 +342,72 @@ function OwnerIndex() {
       </Panel>
       {metal && (
         <>
+          {!!metal.producerEvidence?.length && (
+            <Panel
+              className="p-5 text-sm"
+              data-testid="index-producer-evidence"
+            >
+              <h3 className="font-semibold">
+                Дополнительные ценовые основания производителей
+              </h3>
+              <p className="mt-2 text-ink-400">
+                Региональные предложения для вашего личного анализа. Они
+                сохраняют собственную спецификацию и не усредняются с выбранным
+                рядом ALFA INDEX. Предложение производителя не подтверждает
+                точность мировой оценки.
+              </p>
+              {metal.producerEvidence.map((p) => (
+                <div
+                  key={p.profile}
+                  className="mt-4 border-t border-ink-800 pt-3"
+                >
+                  <p>
+                    {p.publisher === "hindustan-zinc-vedanta"
+                      ? "Hindustan Zinc Limited"
+                      : "BALCO / Vedanta Ltd."}{" "}
+                    · {p.sourceAsOf} · {p.specification.region}
+                  </p>
+                  <p className="mt-1 font-semibold">
+                    {fmt(p.originalValue, 0)} INR/т · справочно {fmt(p.usdKg)}{" "}
+                    USD/кг
+                  </p>
+                  <p>
+                    {p.specification.grade} · {p.specification.form} ·{" "}
+                    {p.specification.taxStatus === "excluded"
+                      ? "Без GST; прочие сборы не включены"
+                      : "Налоговый режим не указан"}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-400">
+                    Курс INR/USD: {fmt(p.normalization.rate, 8)} за{" "}
+                    {p.normalization.date}. Диапазон от–до источником не
+                    опубликован. Возраст документа: {p.ageDays} дн.
+                  </p>
+                  <p className="mt-1 text-xs text-ink-400">
+                    Это прайс-лист, не совершённая сделка. Условия скидок и
+                    доставки — в первичном документе. Ничего не пересчитано в
+                    другой регион или сорт.
+                  </p>
+                  <a
+                    className="mt-2 inline-block text-brand-400"
+                    href={p.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Прайс-лист производителя (PDF)
+                  </a>
+                  {" · "}
+                  <a
+                    className="text-brand-400"
+                    href={p.licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Условия некоммерческого использования и атрибуция
+                  </a>
+                </div>
+              ))}
+            </Panel>
+          )}
           <Panel className="p-5 text-sm">
             <label>
               Материал ALFA INDEX{" "}

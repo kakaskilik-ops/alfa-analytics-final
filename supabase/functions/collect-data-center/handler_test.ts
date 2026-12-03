@@ -9,6 +9,49 @@ const json = (v: unknown, status = 200, headers = {}) =>
     headers: { "Content-Type": "application/json", ...headers },
   });
 Deno.test(
+  "producer collection stops before PDFs when licence clauses or robots deny the reviewed use",
+  async () => {
+    const original = globalThis.fetch;
+    try {
+      const calls: string[] = [];
+      globalThis.fetch = async (input) => {
+        const url = String(input);
+        calls.push(url);
+        return new Response(
+          url.endsWith("/robots.txt")
+            ? "User-agent: *\nDisallow: /"
+            : "No permission for copying",
+        );
+      };
+      try {
+        await collectCenterSource("vedanta-producers", {});
+        throw Error("expected_denial");
+      } catch (e) {
+        assert(
+          e instanceof Error && e.message === "dc_producer_robots_disallowed",
+        );
+      }
+      assert(!calls.some((u) => u.includes("amazonaws")));
+      globalThis.fetch = async (input) =>
+        new Response(
+          String(input).endsWith("/robots.txt")
+            ? "User-agent: *\nDisallow: /private"
+            : "Permission revoked; access by agreement only",
+        );
+      try {
+        await collectCenterSource("vedanta-producers", {});
+        throw Error("expected_denial");
+      } catch (e) {
+        assert(
+          e instanceof Error && e.message === "dc_producer_rights_changed",
+        );
+      }
+    } finally {
+      globalThis.fetch = original;
+    }
+  },
+);
+Deno.test(
   "supplier guidance obeys robots and declared FX dates; reads only the fixed route and does not combine futures with cash",
   async () => {
     const original = globalThis.fetch,

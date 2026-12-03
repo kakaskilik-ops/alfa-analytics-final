@@ -9,7 +9,7 @@ import {
   parseFoundryGuide,
 } from "../../../shared/wholesaleGuidance.ts";
 const AGENT = "ALFAAnalytics/1.0 (+https://alfammetal.ru)";
-export function guideRobotsAllowed(raw: string) {
+export function guideRobotsAllowed(raw: string, path = "/news/metal-prices") {
   const groups: {
     agents: string[];
     rules: { allow: boolean; path: string }[];
@@ -54,7 +54,7 @@ export function guideRobotsAllowed(raw: string) {
       const escaped = r.path
         .replace(/[.+?^{}()|[\]\\]/g, "\\$&")
         .replaceAll("*", ".*");
-      return new RegExp("^" + escaped).test("/news/metal-prices");
+      return new RegExp("^" + escaped).test(path);
     })
     .sort(
       (a, b) =>

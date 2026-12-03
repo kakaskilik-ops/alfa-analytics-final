@@ -2,6 +2,7 @@ import { CenterSourceError } from "./errors.ts";
 import { bcrpRequest, parseBcrp } from "../../../shared/bcrp.ts";
 import { collectProzorro } from "./prozorro.ts";
 import { collectFoundry } from "./foundry.ts";
+import { collectProducers } from "./producers.ts";
 import { IMF_REQUEST, parseImfMarkets } from "../../../shared/imfMarkets.ts";
 import { JobError, scheduledJob } from "../_shared/jobs.ts";
 import { fetchFeed, limitedText } from "../_shared/network.ts";
@@ -25,6 +26,7 @@ import {
 } from "../../../shared/dataCenterStatcan.ts";
 
 export const REMOTE_SOURCES = [
+  "vedanta-producers",
   "foundry-guidance",
   "bcrp",
   "imf-pcps",
@@ -105,6 +107,7 @@ export async function collectCenterSource(
   cursor: Record<string, unknown>;
 }> {
   if (id === "foundry-guidance") return collectFoundry(cursor, now);
+  if (id === "vedanta-producers") return collectProducers(cursor, now);
   if (id === "imf-pcps") {
     // IMF negotiates by Accept before the format query parameter; JSON-first returns SDMX JSON.
     const raw = await read(IMF_REQUEST, "api.imf.org", "text/csv"),
