@@ -1,231 +1,171 @@
-import ReferencePriceControls from "@/components/market/ReferencePriceControls";
-import MarketEngineStatus from "@/components/market/MarketEngineStatus";
 import { useMemo, useState } from "react";
-import SearchInput from "@/components/common/SearchInput";
 import PageHeader from "@/components/layout/PageHeader";
-import MetalCard from "@/components/metals/MetalCard";
-import MetalDetailDialog from "@/components/metals/MetalDetailDialog";
+import SearchInput from "@/components/common/SearchInput";
+import IndexMetalCard from "@/components/metals/IndexMetalCard";
+import AlfaIndexMetalDialog from "@/components/metals/AlfaIndexMetalDialog";
 import { CATEGORIES } from "@/data/categories";
 import { METALS } from "@/data/metals";
-import { cn } from "@/lib/cn";
+import { useLatestIndexReport } from "@/hooks/useLatestIndexReport";
+import { useSiteRole } from "@/lib/siteRole";
+import { indexValue, type IndexCurrency } from "@/services/alfaIndex";
 import type { FavoritesState } from "@/hooks/useFavorites";
-import { buildHybridQuotes } from "@/services/liveData";
-import type { LiveMarketData } from "@/services/liveData";
 import type { Metal, MetalCategoryId } from "@/types/market";
-import { useAsyncData } from "@/hooks/useAsyncData";
-import {
-  fetchPrimaryPrices,
-  selectPrimaryPrices,
-  regionalPriceReferences,
-  type ReferenceScope,
-} from "@/services/displayedPrices";
-
-type CategoryFilter = MetalCategoryId | "all";
-
-const CHIP_BASE =
-  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40";
-
-interface MetalsPageProps {
-  updatedAt: Date;
-  favorites: FavoritesState;
-  liveData: LiveMarketData | null;
-}
-
+const chip = (active: boolean) =>
+  `rounded-full border px-3 py-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-brand-400 ${active ? "border-brand-500/40 bg-brand-500/10 text-brand-400" : "border-ink-700 bg-ink-950 text-ink-300 hover:text-ink-100"}`;
 export default function MetalsPage({
-  updatedAt,
   favorites,
-  liveData,
-}: MetalsPageProps) {
-  const [referenceScope, setReferenceScope] = useState<ReferenceScope>("all");
-  const [referenceUnit, setReferenceUnit] = useState<"kg" | "ton">("kg");
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState("name");
-  const [category, setCategory] = useState<CategoryFilter>("all");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [selectedMetal, setSelectedMetal] = useState<Metal | null>(null);
-  const priceData = useAsyncData(
-    fetchPrimaryPrices,
-    "displayed-metal-prices",
-    true,
+}: {
+  favorites: FavoritesState;
+}) {
+  const owner = useSiteRole() === "owner",
+    { report, error } = useLatestIndexReport(owner);
+  const [currency, setCurrency] = useState<IndexCurrency>("USD"),
+    [selected, setSelected] = useState<Metal | null>(null),
+    [query, setQuery] = useState(""),
+    [category, setCategory] = useState<MetalCategoryId | "all">("all"),
+    [favoritesOnly, setFavoritesOnly] = useState(false),
+    [sort, setSort] = useState("name");
+  const count = METALS.filter((m) => favorites.isFavorite(m.id)).length;
+  const visible = useMemo(
+    () =>
+      METALS.filter((m) => {
+        const q = query.trim().toLowerCase();
+        return (
+          (category === "all" || m.categoryId === category) &&
+          (!favoritesOnly || favorites.isFavorite(m.id)) &&
+          (!q ||
+            [m.name, m.nameRu, m.symbol, ...m.aliases].some((s) =>
+              s.toLowerCase().includes(q),
+            ))
+        );
+      }).sort((a, b) => {
+        if (sort === "price") {
+          const x = indexValue(
+              report?.metals.find((r) => r.metalId === a.id),
+              currency,
+            ),
+            y = indexValue(
+              report?.metals.find((r) => r.metalId === b.id),
+              currency,
+            );
+          if (x !== y) return (y ?? -Infinity) - (x ?? -Infinity);
+        }
+        return a.nameRu.localeCompare(b.nameRu, "ru");
+      }),
+    [query, category, favoritesOnly, favorites, sort, report, currency],
   );
-  const references = selectPrimaryPrices(
-    [
-      ...(priceData.state.status === "ready" ? priceData.state.data : []),
-      ...regionalPriceReferences(liveData),
-    ],
-    referenceScope,
-  );
-
-  const quotes = useMemo(
-    () => buildHybridQuotes(METALS, "1M", updatedAt, liveData),
-    [updatedAt, liveData],
-  );
-  const liveCount = quotes.filter((q) => q.dataStatus === "live").length;
-  const favoriteCount = useMemo(
-    () => quotes.filter((quote) => favorites.isFavorite(quote.metal.id)).length,
-    [quotes, favorites],
-  );
-
-  const normalizedQuery = query.trim().toLowerCase();
-  const visibleQuotes = quotes
-    .filter(({ metal }) => {
-      if (category !== "all" && metal.categoryId !== category) return false;
-      if (favoritesOnly && !favorites.isFavorite(metal.id)) return false;
-      if (!normalizedQuery) return true;
-      return (
-        metal.name.toLowerCase().includes(normalizedQuery) ||
-        metal.nameRu.toLowerCase().includes(normalizedQuery) ||
-        metal.symbol.toLowerCase().includes(normalizedQuery) ||
-        metal.aliases.some((alias) => alias.includes(normalizedQuery))
-      );
-    })
-    .sort((a, b) =>
-      sort === "price"
-        ? (references.find((r) => r.metalId === b.metal.id)?.pricePerKg ??
-            -Infinity) -
-          (references.find((r) => r.metalId === a.metal.id)?.pricePerKg ??
-            -Infinity)
-        : a.metal.nameRu.localeCompare(b.metal.nameRu, "ru"),
-    );
-
-  const emptyText =
-    favoritesOnly && favoriteCount === 0
-      ? "В избранном пока нет металлов. Нажмите на звёздочку у металла, чтобы добавить его."
-      : normalizedQuery
-        ? `Ничего не найдено по запросу «${query.trim()}»`
-        : "В этой категории нет металлов";
-
   return (
     <>
       <PageHeader
         title="Металлы"
-        description={`13 металлов и сплавов. Региональных котировок: ${liveCount}; металлов с отдельными ценовыми наблюдениями: ${new Set(references.map((r) => r.metalId)).size}. Тип и спецификация указаны у каждой цены.`}
+        actions={
+          <div
+            role="group"
+            aria-label="Валюта каталога"
+            className="inline-flex rounded-lg border border-ink-700 bg-ink-950 p-0.5"
+          >
+            {(["RUB", "USD"] as const).map((c) => (
+              <button
+                type="button"
+                key={c}
+                aria-pressed={currency === c}
+                onClick={() => setCurrency(c)}
+                className={`rounded-md px-4 py-1.5 text-xs focus-visible:outline focus-visible:outline-brand-400 ${currency === c ? "bg-brand-500/10 text-brand-400" : "text-ink-400 hover:text-ink-100"}`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        }
       />
-
-      {priceData.state.status === "error" && (
-        <p role="status" className="mb-4 text-sm text-ink-400">
-          {priceData.state.message}
-        </p>
-      )}
-      <div className="mb-6 flex flex-col gap-4">
-        <label className="text-sm text-ink-300">
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder="Поиск по названию или символу"
+          className="min-w-0 max-w-sm flex-1"
+        />
+        <label className="text-xs text-ink-400">
           Сортировка{" "}
           <select
             aria-label="Сортировка"
-            className="mt-1 block w-full max-w-full rounded bg-ink-900 p-2 sm:ml-2 sm:mt-0 sm:inline-block sm:w-auto"
+            className="ml-2 rounded-lg border border-ink-700 bg-ink-900 p-2 text-ink-200"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
           >
             <option value="name">По названию</option>
-            <option value="price">
-              По показанной цене USD/кг (типы различаются)
-            </option>
+            <option value="price">По цене</option>
           </select>
         </label>
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          placeholder="Поиск по названию, символу или марке"
-          className="max-w-md"
-        />
-        <div
-          className="flex flex-wrap gap-2"
-          role="group"
-          aria-label="Фильтр по категории"
+      </div>
+      <div
+        role="group"
+        aria-label="Фильтр по категории"
+        className="mb-5 flex flex-wrap gap-2"
+      >
+        <button
+          type="button"
+          aria-pressed={category === "all"}
+          onClick={() => setCategory("all")}
+          className={chip(category === "all")}
         >
+          Все категории
+        </button>
+        {CATEGORIES.map((c) => (
           <button
             type="button"
-            onClick={() => setCategory("all")}
-            aria-pressed={category === "all"}
-            className={cn(
-              CHIP_BASE,
-              category === "all"
-                ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                : "border-ink-700 bg-ink-950 text-ink-300 hover:text-ink-100",
-            )}
+            key={c.id}
+            aria-pressed={category === c.id}
+            onClick={() => setCategory(c.id)}
+            className={chip(category === c.id)}
           >
-            Все категории
+            {c.shortName}
           </button>
-          {CATEGORIES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setCategory(item.id)}
-              aria-pressed={category === item.id}
-              className={cn(
-                CHIP_BASE,
-                category === item.id
-                  ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                  : "border-ink-700 bg-ink-950 text-ink-300 hover:text-ink-100",
-              )}
-            >
-              {item.shortName}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setFavoritesOnly((value) => !value)}
-            aria-pressed={favoritesOnly}
-            className={cn(
-              CHIP_BASE,
-              favoritesOnly
-                ? "border-brand-500/40 bg-brand-500/10 text-brand-400"
-                : "border-ink-700 bg-ink-950 text-ink-300 hover:text-ink-100",
-            )}
-          >
-            Избранное ({favoriteCount})
-          </button>
-        </div>
+        ))}
+        <button
+          type="button"
+          aria-pressed={favoritesOnly}
+          onClick={() => setFavoritesOnly((v) => !v)}
+          className={chip(favoritesOnly)}
+        >
+          Избранное ({count})
+        </button>
       </div>
-
-      <div className="mb-4">
-        <ReferencePriceControls
-          scope={referenceScope}
-          onScope={setReferenceScope}
-          unit={referenceUnit}
-          onUnit={setReferenceUnit}
-        />
-        <MarketEngineStatus />
-        {priceData.state.status === "error" && (
-          <p role="alert" className="mt-2 text-sm text-amber-300">
-            {priceData.state.message}
-          </p>
-        )}
-      </div>
-      {visibleQuotes.length === 0 ? (
-        <p className="rounded-2xl border border-ink-800 bg-ink-900/70 px-5 py-12 text-center text-sm text-ink-400">
-          {emptyText}
+      {error && (
+        <p role="status" className="mb-4 text-sm text-amber-300">
+          {error}
         </p>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visibleQuotes.map((quote) => (
-            <MetalCard
-              key={quote.metal.id}
-              quote={quote}
-              referencesOnly
-              referenceUnit={referenceUnit}
-              referencePrice={references.find(
-                (r) => r.metalId === quote.metal.id,
-              )}
-              isFavorite={favorites.isFavorite(quote.metal.id)}
-              onToggleFavorite={() => favorites.toggleFavorite(quote.metal.id)}
-              onSelect={() => setSelectedMetal(quote.metal)}
-            />
-          ))}
-        </div>
       )}
-
-      {selectedMetal && (
-        <MetalDetailDialog
-          metal={selectedMetal}
-          referenceScope={referenceScope}
-          referenceUnit={referenceUnit}
-          initialPeriod="1M"
-          updatedAt={updatedAt}
-          isFavorite={favorites.isFavorite(selectedMetal.id)}
-          onToggleFavorite={() => favorites.toggleFavorite(selectedMetal.id)}
-          onClose={() => setSelectedMetal(null)}
-          liveData={liveData}
+      <div
+        data-testid="index-metal-grid"
+        className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 xl:grid-cols-4"
+      >
+        {visible.map((m) => (
+          <IndexMetalCard
+            key={m.id}
+            metal={m}
+            row={report?.metals.find((r) => r.metalId === m.id)}
+            currency={currency}
+            isFavorite={favorites.isFavorite(m.id)}
+            onToggleFavorite={() => favorites.toggleFavorite(m.id)}
+            onSelect={() => setSelected(m)}
+          />
+        ))}
+      </div>
+      {!visible.length && (
+        <p className="rounded-2xl border border-ink-800 p-8 text-center text-sm text-ink-400">
+          {favoritesOnly
+            ? "В избранном пока нет подходящих металлов."
+            : "Металлы не найдены."}
+        </p>
+      )}
+      {selected && (
+        <AlfaIndexMetalDialog
+          metal={selected}
+          report={report}
+          currency={currency}
+          error={error}
+          onClose={() => setSelected(null)}
         />
       )}
     </>

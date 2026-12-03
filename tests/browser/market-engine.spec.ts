@@ -25,7 +25,7 @@ test("owner sees hourly engine diagnostics without fabricated prices; catalogue 
       },
     });
   });
-  await page.goto("http://127.0.0.1:5183/#metals");
+  await page.goto("http://127.0.0.1:5183/#alfa-index");
   const status = page.getByTestId("market-engine-status");
   await expect(status).toContainText("расчётные оценки: 0/13");
   await status.locator("summary").click();
@@ -41,6 +41,11 @@ test("owner sees hourly engine diagnostics without fabricated prices; catalogue 
   await expect(
     page.getByRole("button", { name: /Открыть карточку:/ }),
   ).toHaveCount(13);
+  await expect(page.getByTestId("market-engine-status")).toHaveCount(0);
+  await expect(
+    page.getByTestId("index-card-price").filter({ hasText: "Нет данных" }),
+  ).toHaveCount(13);
+  await page.getByRole("button", { name: /^ALFA INDEX/ }).click();
   await expect(page.getByTestId("market-engine-status")).toContainText("0/13");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByTestId("market-engine-status").locator("summary").click();

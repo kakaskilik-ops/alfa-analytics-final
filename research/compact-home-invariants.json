@@ -2,14 +2,14 @@
   "baselineMain": "1bcd7ec0f45bad1375a9edf0d90e3b4c0e179371",
   "purpose": "Approved homepage and authentication remain locked. New rare-metal pricing inputs are authorized in this phase; pricing hashes updated after review. All previously applied migrations remain byte-identical.",
   "sha256": {
-    "shared/marketEngine4.ts": "e091342c5524278d6e79e151fab94010f7b72c98a4f7237005f648088fbd6ba7",
+    "shared/marketEngine4.ts": "7ddb0c75d7a887a5bc8c883cd6a4c6abd4d4060cb2a38a96bd28c6bca1559d8f",
     "shared/adaptiveIndex.ts": "8dd54a3167282d0ccaff72e266ff2cf915f5c9abc19e6a78619893efe315a7b1",
     "shared/hybridMarketModel.ts": "015b8b8ed7ffc91195b313987dbcb34939aad0085bedcd9ae137880fa83f82d2",
     "shared/commercialPrices.ts": "5753e3c64e9f5848cc78719bc93f87065807a1b012e98f2474846d471bd79e77",
     "supabase/functions/owner-key-login/handler.ts": "a120ef675dd4a787d0d7b01f1cf8b720ea464bd8eb3d2971fa951f47333776c4",
     "src/components/auth/OwnerKeyGate.tsx": "4f89c7de6eb93aefda8112f568b607b329a8084b7bc9f07897d4ee9bef311551",
     "src/lib/supabase.ts": "5f23ebc28d275dae6e1e4208ed311ea92362d9f15eff357c7d75ba523a8a5d79",
-    "supabase/config.toml": "b1bcb20d29de7a22582293f8cf5ebceec44caf9634a0cb12f34f10df6a331491",
+    "supabase/config.toml": "e90a72a8bba7a4e83ed3935dc1058f2c10f86f094e2a126a475c314046a61038",
     "supabase/migrations/20261113131040_create_metals_analytics_schema.sql": "32eb68909849d3d78d16f0a439809e8c3bc975024d39feb0356daea8bf6af15a",
     "supabase/migrations/20261113131047_seed_metals_sources_coverage.sql": "250d2b75a50564408bf5f9bc64eb6a332972a03c88274beebda78d29650a56f7",
     "supabase/migrations/20261113131054_secure_collector_and_schedule.sql": "d47b7a00d15003395077f3eeb421f139f735305903ba3499ad1997b3951dd076",
@@ -51,12 +51,19 @@
     "supabase/migrations/20261203114418_index_validation_and_resilience.sql": "2d5eb8800df9b0ca23c2e7b385e62bfb8baa784c42056df6fdd46014c98cf0ba",
     "src/pages/MarketPage.tsx": "775205c74dd8983f0734e87b027c77a62450a32095a0832ac208bfc8e8b1fe03",
     "src/components/market/CompactIndexPrices.tsx": "0e955d62f82e1fbb57c3933e50166fc655591b9479ec31d2fb6322e46eef6396",
-    "src/components/metals/AlfaIndexMetalDialog.tsx": "a303d9509127340f858216606f4971044c07c2eb5e7a4461bc28a1235ee19c3b",
+    "src/components/metals/AlfaIndexMetalDialog.tsx": "5d0310422f091fcffbbcd846cac185561904391fffe1c786b2f5ceb21b7fbd37",
     "src/services/alfaIndex.ts": "92010b15d9ae5d0772df2d6f714b90bbb950c73a3890d356a1852f8c044f8517",
     "src/services/alfaIndexReports.ts": "71b248a29b85ed79d86cb87b7bfefd4dbfbdeffc3bdaa37f7a701bb99e46e36b",
     "src/hooks/useLatestIndexReport.ts": "e5aaa7ad75190d119b71d605c318b3e1e5e001c9b70d8bdec19db9c298300116",
-    "src/App.tsx": "1dbb152edcc2206f5f99267e63e4e442ba165fdf971a97d319bfe554623a24d4",
-    "src/pages/AlfaIndexPage.tsx": "d757c69b3baec1db6815ad6423cc808fbeaee1e9b6f94e1eff6afbc7f80b321d"
+    "src/App.tsx": "3995824154b8cbd24307082a187279fb737cfccec04024be2c7dbbe9bc0b2c46",
+    "src/pages/AlfaIndexPage.tsx": "80c7dad3cb1b69734cc5b5541b010efe0a02d63f97b7411f3ac1a29b07abd389",
+    "supabase/migrations/20261203133649_rare_metals_private_references.sql": "c40d806bcb51ba4ec82fe52ccef1ebd3c88d0de26ebc657a57f62acd9452da2d",
+    "supabase/migrations/20261203135239_scoped_index_input_timeout.sql": "1e8cca20f6a02ea261534a723216362eed12049988503ac98611d94b486f22de"
   },
-  "pricingInputReviewBaseline": "abf16dfcb4ecb057972f5dbb2728cbbb8cfb98aa"
+  "pricingInputReviewBaseline": "abf16dfcb4ecb057972f5dbb2728cbbb8cfb98aa",
+  "rangeAndCatalogueReview": {
+    "baselineMain": "3fb3e9036d9e3ae18bec8bb0dc85b4641e908ee2",
+    "date": "2026-12-03",
+    "scope": "Owner-authorized catalogue and six-column index; shared detailed card and bounded range enrichment only. Point-price algorithms, approved home, authentication and all 41 applied migration bodies unchanged. Config only adds collector-token-protected range worker."
+  }
 }

@@ -89,3 +89,8 @@ entrypoint = "./functions/compute-alfa-index/index.ts"
 [functions.collect-producer-prices]
 verify_jwt = false
 entrypoint = "./functions/collect-producer-prices/index.ts"
+
+# The existing collector-token verifier authenticates this scheduled worker.
+[functions.collect-index-ranges]
+verify_jwt = false
+entrypoint = "./functions/collect-index-ranges/index.ts"

@@ -224,34 +224,11 @@ test("regional histories, FX, news and mobile rendering", async ({ page }) => {
     .getByRole("button", { name: "Открыть карточку: Вольфрам", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByText("Китай", { exact: false }).first().waitFor();
-  assert.equal(await dialog.locator(".recharts-surface").count(), 4);
-  await dialog
-    .getByText("Рост производства вольфрама", { exact: true })
-    .waitFor();
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "США", exact: true }).click();
-  await page
-    .getByRole("combobox", { name: "Валюта и единица" })
-    .selectOption("USD/ton");
-  await page
-    .getByLabel("Регион ориентиров", { exact: true })
-    .selectOption("USA");
-  await page
-    .getByLabel("Единица ориентира", { exact: true })
-    .selectOption("ton");
+  await expect(dialog).toContainText("Нет данных");
+  await expect(dialog).toContainText("Налоговый базис");
   await expect(
-    page.getByLabel("Ценовой ориентир: tungsten", { exact: true }),
-  ).toContainText("12 000");
-  await page
-    .getByRole("button", { name: "Открыть карточку: Вольфрам", exact: true })
-    .click();
-  await page
-    .getByRole("dialog")
-    .getByRole("combobox", { name: "Валюта", exact: true })
-    .selectOption("EUR");
-  await expect(page.getByRole("dialog")).toContainText("10,80");
-  await expect(page.getByRole("dialog")).toContainText("Тестовый курс EUR");
+    page.getByLabel("Регион ориентиров", { exact: true }),
+  ).toHaveCount(0);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Новости", exact: true }).click();
   await page

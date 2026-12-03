@@ -47,6 +47,16 @@ export function handler(req: Request) {
         });
         if (saved.error) throw new JobError("dc_observation_write_failed");
         written = Number(saved.data);
+        if (
+          "ranges" in data &&
+          Array.isArray(data.ranges) &&
+          data.ranges.length
+        ) {
+          const ranges = await db.rpc("alfa_index_range_save", {
+            p_rows: data.ranges,
+          });
+          if (ranges.error) throw new JobError("index_range_write_failed");
+        }
       } catch (e) {
         error =
           e instanceof JobError

@@ -10,6 +10,7 @@ import {
   rareUrl,
   rareTermsText,
   parseRareFact,
+  parseRareRange,
   verifyRareCatalog,
   rareObservation,
 } from "../../../shared/rareMetalPrices.ts";
@@ -53,8 +54,9 @@ export async function collectRarePrices(
     throw new CenterSourceError("dc_rare_terms_review_required");
   const catalog = await read(RARE_CATALOG),
     records = [],
-    snapshots = [];
-  // Only five selected current points; at most two detail requests concurrently, no backfill/crawl/API query.
+    snapshots = [],
+    ranges = [];
+  // Same five requests and daily lease; persist current facts and bounded min/max summaries, never the full archive.
   for (let i = 0; i < RARE_METALS.length; i += 2) {
     const batch = await Promise.all(
       RARE_METALS.slice(i, i + 2).map(async (metal) => {
@@ -68,12 +70,35 @@ export async function collectRarePrices(
             termsHash,
             now,
           );
-        return { record, snapshot: { ...fact, documentSha256 } };
+        return {
+          record,
+          range: (() => {
+            try {
+              return parseRareRange(
+                html,
+                metal,
+                documentSha256,
+                termsHash,
+                now,
+              );
+            } catch (e) {
+              // A valid current point must still be collected when recent history has fewer than two dates.
+              if (
+                e instanceof Error &&
+                e.message === "index_range_not_reconciled"
+              )
+                return null;
+              throw e;
+            }
+          })(),
+          snapshot: { ...fact, documentSha256 },
+        };
       }),
     );
     for (const b of batch) {
       records.push(b.record);
       snapshots.push(b.snapshot);
+      if (b.range) ranges.push(b.range);
     }
   }
   return {
@@ -86,6 +111,7 @@ export async function collectRarePrices(
       scope: "owner_private_factual_research",
     }),
     records,
+    ranges,
     seen: records.length,
     cursor: {
       lastCheckedAt: new Date(now).toISOString(),

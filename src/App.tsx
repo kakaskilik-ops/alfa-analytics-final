@@ -112,7 +112,7 @@ export default function App() {
       />
 
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 md:px-10 md:py-10">
-        {!["alfa-index", "market"].includes(section) && (
+        {!["alfa-index", "market", "metals"].includes(section) && (
           <div
             className="mx-auto max-w-7xl mb-4 flex items-center gap-3 text-xs text-ink-400"
             role="status"
@@ -134,7 +134,7 @@ export default function App() {
             </button>
           </div>
         )}
-        {["metals", "analytics"].includes(section) && (
+        {section === "analytics" && (
           <MarketControls
             region={region}
             onRegion={setRegion}
@@ -167,11 +167,7 @@ export default function App() {
             />
           )}
           {section === "metals" && (
-            <MetalsPage
-              updatedAt={updatedAt}
-              favorites={favorites}
-              liveData={scopedData}
-            />
+            <MetalsPage favorites={favorites} />
           )}
           {section === "sources" && (
             <SourcesPage updatedAt={updatedAt} liveData={scopedData} />

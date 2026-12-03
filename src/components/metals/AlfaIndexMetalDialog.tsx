@@ -1,5 +1,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useId, useRef } from "react";
+import IndexPriceHistory from "./IndexPriceHistory";
+import IndexValuationDetails from "./IndexValuationDetails";
 import { X } from "lucide-react";
 import { formatDateTime } from "@/lib/format";
 import {
@@ -46,6 +48,10 @@ export default function AlfaIndexMetalDialog({
   const titleId = useId(),
     ref = useRef<HTMLDivElement>(null),
     row = report?.metals.find((m) => m.metalId === metal.id);
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null,
       root = document.getElementById("root"),
@@ -55,7 +61,7 @@ export default function AlfaIndexMetalDialog({
     document.body.style.overflow = "hidden";
     ref.current?.focus();
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeRef.current();
       if (e.key === "Tab") {
         const items = [
             ...(ref.current?.querySelectorAll<HTMLElement>(
@@ -88,7 +94,7 @@ export default function AlfaIndexMetalDialog({
       if (root) root.inert = inert;
       previous?.focus();
     };
-  }, [onClose]);
+  }, []);
   const sources = [
     ...(row?.analytical?.inputs.map((p) => ({
       name: p.publisher,
@@ -178,7 +184,7 @@ export default function AlfaIndexMetalDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-ink-700 bg-ink-900 shadow-2xl sm:rounded-2xl"
+        className="max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-2xl border border-ink-700 bg-ink-900 shadow-2xl sm:rounded-2xl"
       >
         <div className="flex items-start justify-between gap-3 border-b border-ink-800 p-5">
           <div>
@@ -221,6 +227,52 @@ export default function AlfaIndexMetalDialog({
               {formatIndexPrice(row.maximum)} USD/{unit(row.massBasis)}.{" "}
               {row.analytical?.uncertainty ?? row.confidence}
             </p>
+          )}
+          {row?.rangeEvidence && (
+            <section
+              data-testid="index-range-method"
+              className="rounded-xl border border-ink-800 p-4"
+            >
+              <h3 className="font-semibold">Основание расчётного диапазона</h3>
+              <p className="mt-2">
+                {row.rangeEvidence.kind === "historical_observed_envelope"
+                  ? "Исторический наблюдаемый коридор"
+                  : row.rangeEvidence.kind === "published_range"
+                    ? "Опубликованный диапазон источника"
+                    : "Модельный интервал"}
+              </p>
+              <p className="mt-2 text-ink-300">{row.rangeEvidence.method}</p>
+              <p className="mt-2 text-ink-400">
+                Период: {row.rangeEvidence.start ?? "не установлен"} —{" "}
+                {row.rangeEvidence.end ?? "не установлен"}. Наблюдений:{" "}
+                {row.rangeEvidence.observations ?? "не установлено"}.
+              </p>
+              {row.rangeEvidence.sources
+                .filter((s) => safeUrl(s.url))
+                .map((s) => (
+                  <a
+                    key={s.url}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block break-words text-brand-400"
+                  >
+                    {s.name}
+                  </a>
+                ))}
+              {row.rangeEvidence.limitations.map((s, i) => (
+                <p key={i} className="mt-2 text-xs text-ink-400">
+                  {s}
+                </p>
+              ))}
+            </section>
+          )}
+          {row && (
+            <IndexPriceHistory
+              row={row}
+              currency={currency}
+              generatedAt={report!.generatedAt}
+            />
           )}
           <dl className="space-y-3">
             {details.map(([label, value]) => (
@@ -270,6 +322,16 @@ export default function AlfaIndexMetalDialog({
               ))}
             </ul>
           </div>
+          {row && report && (
+            <details>
+              <summary className="cursor-pointer text-brand-400">
+                Расширенная методология и проверки
+              </summary>
+              <div className="mt-4">
+                <IndexValuationDetails metal={row} />
+              </div>
+            </details>
+          )}
           <a href="#alfa-index" className="inline-block text-brand-400">
             Подробная аналитика ALFA INDEX
           </a>

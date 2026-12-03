@@ -1,3 +1,4 @@
+import { summarizeRange } from "./indexRanges.ts";
 /** Small, attributed numerical references for the owner's private research.
  * Not a supplier offer, market transaction, redistribution licence or SMM API.
  * Keep the original tax/region/lot uncertainty; never infer a conversion premium.
@@ -87,11 +88,11 @@ export interface RareFact {
   url: string;
 }
 /** Parse JSON data already delivered in the public HTML. No eval, chart API, query strings or bulk archive requests. */
-export function parseRareFact(
+function rareChart(
   html: string,
   metal: RareMetal,
   now = Date.now(),
-): RareFact {
+): { metal: RareMetal; prices: Map<string, number> } {
   if (html.length > 524288) throw Error("dc_rare_page_size");
   const p = RARE_PROFILES[metal],
     h1 = plain(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? ""),
@@ -133,9 +134,40 @@ export function parseRareFact(
       throw Error("dc_rare_conflicting_date");
     prices.set(date, chart.data[i]);
   }
-  const date = [...prices.keys()].sort().slice(-1)[0];
-  // Retain only the latest factual point. The publisher's full historical database is not mirrored.
+  return { metal, prices };
+}
+export function parseRareFact(
+  html: string,
+  metal: RareMetal,
+  now = Date.now(),
+): RareFact {
+  const { prices } = rareChart(html, metal, now),
+    date = [...prices.keys()].sort().slice(-1)[0];
   return { metal, value: prices.get(date)!, date, url: rareUrl(metal) };
+}
+/** Retain only seven descriptive numbers/dates, not the publisher's historical database. */
+export function parseRareRange(
+  html: string,
+  metal: RareMetal,
+  documentSha256: string,
+  termsSha256: string,
+  now = Date.now(),
+) {
+  const { prices } = rareChart(html, metal, now),
+    date = [...prices.keys()].sort().slice(-1)[0];
+  return summarizeRange(
+    [...prices].map(([date, value]) => ({ date, value })),
+    { date, value: prices.get(date)! },
+    {
+      metalId: metal,
+      sourceId: RARE_SOURCE,
+      profile: rareProfile(metal),
+      sourceUrl: rareUrl(metal),
+      documentSha256,
+      termsSha256,
+    },
+    new Date(now).toISOString().slice(0, 10),
+  );
 }
 /** Independently reconcile the public list and the detail chart; neighbouring compounds are never a fallback. */
 export function verifyRareCatalog(html: string, fact: RareFact) {
