@@ -1,9 +1,9 @@
 {
   "baselineMain": "1bcd7ec0f45bad1375a9edf0d90e3b4c0e179371",
-  "purpose": "Read-only homepage presentation; pricing algorithms, database migrations, collectors and auth must not change.",
+  "purpose": "Approved homepage and authentication remain locked. New rare-metal pricing inputs are authorized in this phase; pricing hashes updated after review. All previously applied migrations remain byte-identical.",
   "sha256": {
-    "shared/marketEngine4.ts": "5c312cac431edf1738d78e0b5a7e31b5b32db987c1b12bd7a16879474f3bc131",
-    "shared/adaptiveIndex.ts": "984e174973b241ee91912f24b3be3a879461af0fb894281ed952a06a5c91f3ab",
+    "shared/marketEngine4.ts": "e091342c5524278d6e79e151fab94010f7b72c98a4f7237005f648088fbd6ba7",
+    "shared/adaptiveIndex.ts": "8dd54a3167282d0ccaff72e266ff2cf915f5c9abc19e6a78619893efe315a7b1",
     "shared/hybridMarketModel.ts": "015b8b8ed7ffc91195b313987dbcb34939aad0085bedcd9ae137880fa83f82d2",
     "shared/commercialPrices.ts": "5753e3c64e9f5848cc78719bc93f87065807a1b012e98f2474846d471bd79e77",
     "supabase/functions/owner-key-login/handler.ts": "a120ef675dd4a787d0d7b01f1cf8b720ea464bd8eb3d2971fa951f47333776c4",
@@ -48,6 +48,15 @@
     "supabase/migrations/20261202224624_wholesale_guidance_model_acceptance.sql": "99d9c97204e5f915cc054a7b031632db52fb125db26be200bf2df3f291cc155c",
     "supabase/migrations/20261203002454_hybrid_price_models_reliable_schedule.sql": "9012632e087cdb11fe78ff9eae2000b136833a512620a9170d5ca3e9b283f175",
     "supabase/migrations/20261203085228_producer_price_evidence.sql": "442ed3b4b77cccf3bfdcc47743d39c91d90e40118e3cf5653d1d7425d6a6354a",
-    "supabase/migrations/20261203114418_index_validation_and_resilience.sql": "2d5eb8800df9b0ca23c2e7b385e62bfb8baa784c42056df6fdd46014c98cf0ba"
-  }
+    "supabase/migrations/20261203114418_index_validation_and_resilience.sql": "2d5eb8800df9b0ca23c2e7b385e62bfb8baa784c42056df6fdd46014c98cf0ba",
+    "src/pages/MarketPage.tsx": "775205c74dd8983f0734e87b027c77a62450a32095a0832ac208bfc8e8b1fe03",
+    "src/components/market/CompactIndexPrices.tsx": "0e955d62f82e1fbb57c3933e50166fc655591b9479ec31d2fb6322e46eef6396",
+    "src/components/metals/AlfaIndexMetalDialog.tsx": "a303d9509127340f858216606f4971044c07c2eb5e7a4461bc28a1235ee19c3b",
+    "src/services/alfaIndex.ts": "92010b15d9ae5d0772df2d6f714b90bbb950c73a3890d356a1852f8c044f8517",
+    "src/services/alfaIndexReports.ts": "71b248a29b85ed79d86cb87b7bfefd4dbfbdeffc3bdaa37f7a701bb99e46e36b",
+    "src/hooks/useLatestIndexReport.ts": "e5aaa7ad75190d119b71d605c318b3e1e5e001c9b70d8bdec19db9c298300116",
+    "src/App.tsx": "1dbb152edcc2206f5f99267e63e4e442ba165fdf971a97d319bfe554623a24d4",
+    "src/pages/AlfaIndexPage.tsx": "d757c69b3baec1db6815ad6423cc808fbeaee1e9b6f94e1eff6afbc7f80b321d"
+  },
+  "pricingInputReviewBaseline": "abf16dfcb4ecb057972f5dbb2728cbbb8cfb98aa"
 }

@@ -56,7 +56,9 @@ Deno.test(
             return json(init?.method === "POST" ? { id: "test-run" } : null);
           if (url.endsWith("/data_center_claim")) {
             assert(
-              JSON.parse(String(init?.body)).p_source === "vedanta-producers",
+              ["vedanta-producers", "specmetal-references"].includes(
+                JSON.parse(String(init?.body)).p_source,
+              ),
             );
             return json(null);
           }

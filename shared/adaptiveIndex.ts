@@ -5,6 +5,15 @@ import { kalmanLogLevel } from "./kalmanPrice.ts";
 import { FOUNDRY_GUIDE_URL, guideFxRequest } from "./wholesaleGuidance.ts";
 import { hybridMonthlyModel } from "./hybridMarketModel.ts";
 import { IMF_REQUEST, IMF_SERIES } from "./imfMarkets.ts";
+import {
+  admittedRareEvidence,
+  rareProfile,
+  rareSpecification,
+  RARE_PUBLISHER,
+  RARE_SOURCE,
+  RARE_REGION,
+  type RareMetal,
+} from "./rareMetalPrices.ts";
 export type EstimateCategory =
   | "confirmed"
   | "analytical"
@@ -554,6 +563,44 @@ export function analyticalEstimate(
   productCostOnly = false,
 ): AnalyticalEstimate | null {
   const asOf = input.market.observedOn;
+  if (!productCostOnly) {
+    const rows = admittedRareEvidence(
+      input.rareReferences ?? [],
+      metalId,
+      asOf,
+    );
+    const anchors: PriceAnchor[] = rows.map((r) => ({
+      metalId,
+      profile: rareProfile(metalId as RareMetal),
+      specification: rareSpecification(metalId as RareMetal),
+      sourceId: RARE_SOURCE,
+      publisher: RARE_PUBLISHER,
+      sourceUrl: r.sourceUrl,
+      id: r.recordKey,
+      date: r.periodStart,
+      price: r.value,
+      minimum: null,
+      maximum: null,
+      taxStatus: "unknown",
+      massBasis: "product",
+      region: RARE_REGION,
+      kind: "dated_industrial_reference",
+    }));
+    const estimate = preliminaryAnchor(anchors, asOf);
+    if (estimate) {
+      estimate.method =
+        "dated_published_reference_anchor_no_unmeasured_adjustment";
+      estimate.target =
+        "preliminary_industrial_reference_not_verified_wholesale_market";
+      estimate.limitations.push(
+        "Датированный числовой ориентир СпецМеталлМастер. Это не подтверждённая сделка и не твёрдое коммерческое предложение; исходное агентство не раскрыто, независимость от других агентств не доказана.",
+        "НДС, партия, оптовый/розничный характер, регион ряда и условия поставки неизвестны. Для Nb/Zr форма не раскрыта; для Mo сохранён базис промышленного прутка. Пересчёт в слиток/губку или цену без НДС не выполнялся.",
+        "Сохраняются только выбранные числовые факты с указанием источника для личного исследования. Лицензия на публичную или коммерческую ретрансляцию данных не заявляется.",
+        "Опубликован только точечный ориентир: диапазон от–до и измеренная погрешность отсутствуют. Наблюдение старше семи дней автоматически исключается из расчёта.",
+      );
+      return estimate;
+    }
+  }
   // The new reference profile does not replace existing physical/supplier/region profiles.
   // Pure Mo is deliberately NOT inferred from the IMF oxide/concentrate series.
   if (

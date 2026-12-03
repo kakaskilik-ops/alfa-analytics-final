@@ -7,6 +7,7 @@ import {
 } from "./marketEngine3.ts";
 import { commercialKey } from "./commercialPrices.ts";
 import { analyticalEstimate, ESTIMATE_LABELS } from "./adaptiveIndex.ts";
+import type { RareEvidence } from "./rareMetalPrices.ts";
 import { evaluateMarketFactors } from "./marketFactors.ts";
 import type { WholesaleGuidance } from "./wholesaleGuidance.ts";
 import type { RelatedMarketPoint } from "./imfMarkets.ts";
@@ -15,7 +16,7 @@ import {
   type ProducerEvidence,
 } from "./producerPrices.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-03.3" as const;
+export const ENGINE4_REVISION = "2026-12-03.4" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -66,6 +67,7 @@ export interface Engine4Input {
   wholesaleGuidance?: WholesaleGuidance[];
   relatedMarkets?: RelatedMarketPoint[];
   producerEvidence?: ProducerEvidence[];
+  rareReferences?: RareEvidence[];
   contracts?: ContractEvidence[];
   surveys?: {
     record_key: string;
