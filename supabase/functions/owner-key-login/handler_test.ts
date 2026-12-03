@@ -60,7 +60,16 @@ async function setup(
       else if (url.pathname.endsWith("/has_smm_owner_access"))
         data = mode !== "rls-denied";
       else if (url.pathname.endsWith("/site_access_role")) data = "owner";
-      else if (url.pathname.endsWith("/owner-operations")) data = { jobs: [] };
+      else if (url.pathname.endsWith("/owner-operations"))
+        data =
+          JSON.parse(String(init?.body)).action === "indexValidation"
+            ? {
+                pricingInputsChanged: false,
+                windows: [{ days: 30 }, { days: 60 }, { days: 90 }],
+                pairs: [],
+              }
+            : { jobs: [] };
+      else if (url.pathname.endsWith("/alfa_index_benchmarks")) data = [];
       else if (url.pathname.includes("/data_center_")) {
         assert(
           new Headers(init?.headers).get("authorization") === "Bearer " + token,
@@ -175,6 +184,39 @@ const req = (body: unknown, origin = "https://alfammetal.ru") =>
     headers: { "content-type": "application/json", origin },
     body: JSON.stringify(body),
   });
+Deno.test(
+  "optional benchmark smoke verifies the real owner path without importing labels, exposing results or requesting AI",
+  () =>
+    setup(async (calls) => {
+      const r = await smoke(
+        new Request(
+          "https://test.supabase.co/functions/v1/verify-owner-login",
+          {
+            method: "POST",
+            headers: {
+              "x-collector-token": "TEST_COLLECTOR",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ testIndexValidation: true }),
+          },
+        ),
+      );
+      const raw = await r.text(),
+        data = JSON.parse(raw);
+      assert(
+        r.status === 200 &&
+          data.indexValidationAccessible &&
+          data.testSessionRevoked,
+      );
+      for (const forbidden of [key, token, "TEST_REFRESH", owner, user.email])
+        assert(!raw.includes(forbidden));
+      assert(
+        !calls.some((c) =>
+          /import_alfa|alfa_index_save|ai-analyze/.test(c.path),
+        ),
+      );
+    }),
+);
 Deno.test(
   "owner login rejects bad origins, body, honeypot and unset secret before network",
   () =>

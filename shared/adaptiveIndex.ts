@@ -109,7 +109,21 @@ export function aggregateAnchors(
     .map((r) => r.date)
     .sort()
     .slice(-1)[0];
-  const current = selected.filter((r) => r.date === date);
+  const sameDate = selected.filter((r) => r.date === date);
+  const values = sameDate.map((r) => r.price),
+    q1 = quantile(values, 0.25)!,
+    q3 = quantile(values, 0.75)!,
+    iqr = q3 - q1;
+  // Tukey's outer observations are excluded before weights, median and range.
+  // With fewer than four independent publishers, there is no robust outlier decision.
+  const anomalous =
+    sameDate.length >= 4
+      ? sameDate
+          .filter((r) => r.price < q1 - 1.5 * iqr || r.price > q3 + 1.5 * iqr)
+          .map((r) => r.id)
+      : [];
+  const current = sameDate.filter((r) => !anomalous.includes(r.id));
+  if (!current.length) return null;
   const calibrated = current.every(
     (r) =>
       (pairedErrors[r.publisher]?.length ?? 0) >= 15 &&
@@ -139,10 +153,6 @@ export function aggregateAnchors(
       break;
     }
   }
-  const values = current.map((r) => r.price),
-    q1 = quantile(values, 0.25)!,
-    q3 = quantile(values, 0.75)!,
-    iqr = q3 - q1;
   return {
     price,
     inputs: current,
@@ -155,12 +165,18 @@ export function aggregateAnchors(
       : "equal_exchangeable_prior_no_quality_claim",
     method: "publisher_balanced_weighted_median",
     independentSources: current.length,
-    anomalous:
-      current.length >= 4
-        ? current
-            .filter((r) => r.price < q1 - 1.5 * iqr || r.price > q3 + 1.5 * iqr)
-            .map((r) => r.id)
-        : [],
+    anomalous,
+    excluded: selected
+      .filter((r) => !current.includes(r))
+      .map((r) => ({
+        id: r.id,
+        publisher: r.publisher,
+        date: r.date,
+        weight: 0,
+        reason: anomalous.includes(r.id)
+          ? "tukey_iqr_outlier"
+          : "older_than_latest_comparable_date",
+      })),
     minimum:
       current.length > 1
         ? Math.min(...current.map((r) => r.minimum ?? r.price))
@@ -450,6 +466,13 @@ export interface AnalyticalEstimate {
   limitations: string[];
   inputs: PriceAnchor[];
   sourceWeights: { publisher: string; weight: number }[];
+  weightingAudit?: {
+    id: string;
+    publisher: string;
+    date: string;
+    weight: number;
+    reason: string;
+  }[];
   timeModel: ReturnType<typeof selectTimeModel>;
   hybridModel?: NonNullable<ReturnType<typeof hybridMonthlyModel>>;
   asOf: string;
@@ -512,12 +535,13 @@ export function preliminaryAnchor(
       "Для одиночной цены без опубликованного диапазона численные границы неопределённости не определены; это не нулевая ошибка.",
       ...(a.anomalous.length
         ? [
-            "В исходных ценах есть статистические выбросы; требуется ручная проверка.",
+            "Статистические выбросы исключены из медианы, весов и диапазона; причины сохранены для проверки.",
           ]
         : []),
     ],
     inputs: a.inputs,
     sourceWeights: a.weights,
+    weightingAudit: a.excluded,
     timeModel: null,
     asOf,
     target: "specified_product_cost_conditional_on_last_observation",

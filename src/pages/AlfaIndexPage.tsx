@@ -6,6 +6,10 @@ import { useSiteRole } from "@/lib/siteRole";
 import { supabase } from "@/lib/supabase";
 import { METALS } from "@/data/metals";
 import { ESTIMATE_LABELS } from "../../shared/adaptiveIndex";
+import IndexBenchmarkValidation from "@/components/market/IndexBenchmarkValidation";
+import { downloadPrivateFile } from "@/lib/privateDownload";
+import { indexWorkbookSheets, writeWorkbook } from "../../shared/indexWorkbook";
+import type { IndexValidation } from "../../shared/indexValidation";
 import type {
   IndexHistory,
   runMarketEngine4,
@@ -82,6 +86,7 @@ const localTime = (s?: string | null) =>
     : "Нет данных";
 function OwnerIndex() {
   const requestId = useRef(0);
+  const [validation, setValidation] = useState<IndexValidation | null>(null);
   const [report, setReport] = useState<Report | null>(null),
     [automation, setAutomation] = useState<IndexAutomation | null>(null),
     [history, setHistory] = useState<IndexHistory[]>([]),
@@ -176,6 +181,26 @@ function OwnerIndex() {
           <h2 className="font-semibold">
             Лаборатория владельца · предварительные расчёты
           </h2>
+          {report && (
+            <button
+              className="text-brand-400"
+              onClick={() =>
+                downloadPrivateFile(
+                  writeWorkbook(
+                    indexWorkbookSheets(
+                      report,
+                      Object.fromEntries(names),
+                      validation,
+                    ),
+                  ).buffer as ArrayBuffer,
+                  `ALFA_INDEX_${report.observedOn}.xlsx`,
+                  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
+              }
+            >
+              Скачать Excel · 13 металлов
+            </button>
+          )}
           <button
             className="text-brand-400 disabled:opacity-40"
             disabled={state === "loading"}
@@ -206,6 +231,7 @@ function OwnerIndex() {
         {state === "unconfigured" && (
           <p className="mt-3">Подключение данных не настроено.</p>
         )}
+        <IndexBenchmarkValidation onValidation={setValidation} />
         {report && (
           <>
             <p className="my-3">
@@ -279,7 +305,16 @@ function OwnerIndex() {
                             : "НДС не подтверждён"}{" "}
                         · {basis(m.massBasis)}
                       </td>
-                      <td>{m.sourceAsOf ?? "Нет данных"}</td>
+                      <td>
+                        {m.sourceAsOf ?? "Нет данных"}
+                        {m.sourceFreshness?.ageDays !== null &&
+                          m.sourceFreshness?.ageDays !== undefined && (
+                            <span className="block text-ink-400">
+                              Возраст: {m.sourceFreshness.ageDays} дн. на дату
+                              расчёта
+                            </span>
+                          )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

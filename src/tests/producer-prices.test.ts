@@ -6,6 +6,8 @@ import {
   producerObservations,
   producerEvidenceProfiles,
   producerRightsAllowed,
+  backupProducerDocuments,
+  priorProducerDocuments,
   type PdfItem,
   type ProducerEvidence,
 } from "../../shared/producerPrices";
@@ -31,6 +33,38 @@ const evidence = original.map((r: Record<string, unknown>) => ({
   record: r,
 })) as ProducerEvidence[];
 describe("real dated producer evidence", () => {
+  it("uses only actually linked BALCO circulars as a reserve; preserves original dates and rejects unreviewed host/credentials/future prices", () => {
+    const url =
+      "https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/12/PrimaryAL-PriceList-02.12.2026.pdf";
+    const docs = backupProducerDocuments(
+      `<a href="${url}">Circular</a><a href="${url}">Duplicate</a><a href="https://d2cwogunyrfjf.cloudfront.net/brochure.pdf">Brochure</a>`,
+      now,
+    );
+    expect(docs).toEqual([{ metal: "aluminum", date: "2026-12-02", url }]);
+    expect(() =>
+      backupProducerDocuments(
+        `<a href="${url.replace("cloudfront.net", "attacker.example")}">bad</a>`,
+        now,
+      ),
+    ).toThrow("dc_producer_document_host");
+    expect(() =>
+      backupProducerDocuments(`<a href="${url}?token=private">bad</a>`, now),
+    ).toThrow("dc_producer_document_host");
+    expect(() =>
+      backupProducerDocuments(
+        `<a href="${url.replace("02.12", "04.12")}">future</a>`,
+        now,
+      ),
+    ).toThrow("dc_producer_no_documents");
+    const zinc = documents.filter((d) => d.metal === "zinc");
+    expect(priorProducerDocuments(zinc, now)).toEqual(zinc);
+    expect(
+      priorProducerDocuments(
+        zinc.map((d) => ({ ...d, url: "https://attacker.example/price" })),
+        now,
+      ),
+    ).toEqual([]);
+  });
   it("uses only dated documents already linked by the public catalogue; never enumerates a bucket or calls an internal API", () => {
     expect(documents.map((d) => [d.metal, d.date])).toEqual([
       ["zinc", "2026-12-03"],

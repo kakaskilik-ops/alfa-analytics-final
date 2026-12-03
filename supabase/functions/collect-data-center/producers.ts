@@ -6,13 +6,28 @@ import { guideRobotsAllowed } from "./foundry.ts";
 import {
   PRODUCER_CATALOG,
   PRODUCER_DOCUMENT_HOST,
+  PRODUCER_BACKUP_HOST,
+  PRODUCER_BACKUP_PAGE,
   PRODUCER_RIGHTS,
   producerDocuments,
   producerFacts,
   producerFxRequest,
   producerObservations,
   producerRightsAllowed,
+  backupProducerDocuments,
+  priorProducerDocuments,
+  type ProducerDocument,
 } from "../../../shared/producerPrices.ts";
+/** Only availability failures trigger the reserve channel. Access/quotas/schema/rights failures stay closed. */
+export function producerBackupEligible(e: unknown) {
+  return (
+    e instanceof TypeError ||
+    (e instanceof DOMException &&
+      ["TimeoutError", "AbortError"].includes(e.name)) ||
+    (e instanceof CenterSourceError &&
+      /^dc_producer_http_5\d{2}$/.test(e.message))
+  );
+}
 const AGENT = "ALFAAnalytics/1.0 (+https://alfammetal.ru)";
 async function response(url: string, accept: string) {
   const u = new URL(url);
@@ -21,6 +36,7 @@ async function response(url: string, accept: string) {
     "www.balcoindia.com",
     "browse.vedantametalbazaar.com",
     PRODUCER_DOCUMENT_HOST,
+    PRODUCER_BACKUP_HOST,
     "api.frankfurter.dev",
   ];
   if (!allowed.includes(u.hostname)) throw Error("dc_producer_document_host");
@@ -116,21 +132,40 @@ export async function collectProducers(
       };
     }),
   );
-  const robots = await read(
-    "https://browse.vedantametalbazaar.com/robots.txt",
-    65536,
-  );
-  if (!guideRobotsAllowed(robots, new URL(PRODUCER_CATALOG).pathname)) {
-    throw Error("dc_producer_robots_disallowed");
+  let html: string,
+    documents: ProducerDocument[],
+    channel = "public_catalog",
+    catalogueUrl = PRODUCER_CATALOG;
+  try {
+    const robots = await read(
+      "https://browse.vedantametalbazaar.com/robots.txt",
+      65536,
+    );
+    if (!guideRobotsAllowed(robots, new URL(PRODUCER_CATALOG).pathname))
+      throw Error("dc_producer_robots_disallowed");
+    html = await read(PRODUCER_CATALOG);
+    documents = producerDocuments(html, now);
+  } catch (e) {
+    if (!producerBackupEligible(e)) throw e;
+    const robots = await read("https://www.balcoindia.com/robots.txt", 65536);
+    if (!guideRobotsAllowed(robots, new URL(PRODUCER_BACKUP_PAGE).pathname))
+      throw Error("dc_producer_robots_disallowed");
+    html = await read(PRODUCER_BACKUP_PAGE);
+    documents = [
+      ...backupProducerDocuments(html, now),
+      ...priorProducerDocuments(cursor.documents, now).filter(
+        (d) => d.metal === "zinc",
+      ),
+    ];
+    catalogueUrl = PRODUCER_BACKUP_PAGE;
+    channel = "official_backup_and_last_reviewed_zinc_documents";
   }
-  const html = await read(PRODUCER_CATALOG),
-    documents = producerDocuments(html, now),
-    selected =
-      cursor.backfilled === true
-        ? documents.filter(
-            (d, i, all) => all.findIndex((r) => r.metal === d.metal) === i,
-          )
-        : documents;
+  const selected =
+    cursor.backfilled === true
+      ? documents.filter(
+          (d, i, all) => all.findIndex((r) => r.metal === d.metal) === i,
+        )
+      : documents;
   const records = [],
     snapshots = [],
     rates = new Map<string, unknown>();
@@ -152,15 +187,28 @@ export async function collectProducers(
     if (!rates.has(d.date)) {
       rates.set(d.date, JSON.parse(await read(producerFxRequest(d.date))));
     }
-    records.push(
-      ...producerObservations(facts, d, rates.get(d.date), hash, now),
+    const observations = producerObservations(
+      facts,
+      d,
+      rates.get(d.date),
+      hash,
+      now,
     );
+    for (const record of observations) {
+      record.provenance = {
+        ...record.provenance,
+        catalog: catalogueUrl,
+        collectionChannel: channel,
+      };
+    }
+    records.push(...observations);
     snapshots.push({ ...d, sha256: hash, pdfBase64: base64(bytes) });
   }
   if (!records.length) throw Error("dc_producer_no_observations");
   return {
-    url: PRODUCER_CATALOG,
+    url: catalogueUrl,
     raw: JSON.stringify({
+      channel,
       catalogSha256: await digest(new TextEncoder().encode(html)),
       review,
       documents: snapshots,
@@ -170,6 +218,8 @@ export async function collectProducers(
     seen: records.length,
     cursor: {
       backfilled: true,
+      channel,
+      documents,
       latest: documents
         .filter((d, i, all) => all.findIndex((r) => r.metal === d.metal) === i)
         .map((d) => ({ metal: d.metal, date: d.date })),

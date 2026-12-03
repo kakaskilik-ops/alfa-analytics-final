@@ -15,7 +15,7 @@ import {
   type ProducerEvidence,
 } from "./producerPrices.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-03.2" as const;
+export const ENGINE4_REVISION = "2026-12-03.3" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -619,6 +619,9 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
         analytical?.specification ??
         research?.specification ??
         m.material,
+      // Only a fully documented commercial profile can be compared with an owner benchmark.
+      // A reference index, survey or string description does not prove physical delivery terms.
+      comparisonSpec: commercial?.spec ?? null,
       independentSources:
         commercial?.independentObservations ??
         analytical?.independentSources ??
@@ -630,6 +633,33 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
         analytical?.sourceAsOf ??
         research?.observedOn ??
         null,
+      sourceFreshness: {
+        ageDays:
+          (commercial?.observedOn ??
+          analytical?.sourceAsOf ??
+          research?.observedOn)
+            ? Math.floor(
+                (Date.parse(asOf) -
+                  Date.parse(
+                    commercial?.observedOn ??
+                      analytical?.sourceAsOf ??
+                      research!.observedOn,
+                  )) /
+                  86400000,
+              )
+            : null,
+        calculatedDateIsNotQuoteDate: true,
+        status:
+          (commercial?.observedOn ??
+          analytical?.sourceAsOf ??
+          research?.observedOn)
+            ? (commercial?.observedOn ??
+                analytical?.sourceAsOf ??
+                research?.observedOn) === asOf
+              ? "observation_on_calculation_date"
+              : "dated_input_not_a_new_quote"
+            : "no_price_input",
+      },
       category:
         analytical?.category ??
         (commercial || research ? "preliminary" : "insufficient"),

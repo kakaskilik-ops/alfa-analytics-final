@@ -1,4 +1,6 @@
 import { handler } from "./handler.ts";
+import { producerBackupEligible } from "../collect-data-center/producers.ts";
+import { CenterSourceError } from "../collect-data-center/errors.ts";
 const assert = (v: unknown) => {
   if (!v) throw Error("assertion_failed");
 };
@@ -6,6 +8,26 @@ const json = (v: unknown) =>
   new Response(JSON.stringify(v), {
     headers: { "Content-Type": "application/json" },
   });
+Deno.test(
+  "producer reserve handles temporary availability only; never evades denial, quota, schema or licensing restrictions",
+  () => {
+    for (const e of [
+      new TypeError("network"),
+      new DOMException("timeout", "TimeoutError"),
+      new CenterSourceError("dc_producer_http_503"),
+    ])
+      assert(producerBackupEligible(e));
+    for (const e of [
+      new CenterSourceError("dc_producer_http_403"),
+      new CenterSourceError("dc_producer_http_429", 3600),
+      new CenterSourceError("dc_producer_http_401"),
+      new Error("dc_producer_rights_changed"),
+      new Error("dc_producer_catalog_schema"),
+      new Error("dc_producer_robots_disallowed"),
+    ])
+      assert(!producerBackupEligible(e));
+  },
+);
 Deno.test(
   "dedicated producer job rejects unauthenticated calls and preserves both job and daily source limits without an upstream fetch",
   async () => {
