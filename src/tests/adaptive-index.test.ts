@@ -81,11 +81,19 @@ describe("adaptive private valuations without a three-trade admission gate", () 
         anchor("d", 1000),
       ],
       r = aggregateAnchors(rows)!;
-    expect(r.price).toBe(101.5);
+    expect(r.price).toBe(101);
     expect(r.anomalous).toEqual(["d"]);
     expect(
       aggregateAnchors([...rows, anchor("a", 100)])!.independentSources,
-    ).toBe(4);
+    ).toBe(3);
+    expect(r.maximum).toBe(102);
+    expect(r.excluded).toContainEqual({
+      id: "d",
+      publisher: "d",
+      date: "2026-12-01",
+      weight: 0,
+      reason: "tukey_iqr_outlier",
+    });
     expect(() =>
       aggregateAnchors([...rows, { ...anchor("a", 999), id: "conflict" }]),
     ).toThrow("adaptive_conflicting_publisher");

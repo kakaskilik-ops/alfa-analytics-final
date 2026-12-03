@@ -34,7 +34,16 @@ async function fixture(
       };
     else if (url.pathname.endsWith("/site_owner_id")) data = owner;
     else if (url.pathname.endsWith("/benchmark_comparison_inputs")) data = [];
-    else if (url.pathname.endsWith("/source_control_snapshot"))
+    else if (url.pathname.endsWith("/alfa_index_validation_inputs"))
+      data = { benchmarks: [], reports: [] };
+    else if (url.pathname.endsWith("/import_alfa_index_benchmarks")) {
+      const rows = JSON.parse(String(init?.body)).p_rows;
+      assert(
+        rows[0].verification === "owner_attested_not_independently_verified" &&
+          !rows[0].publishedAt,
+      );
+      data = rows.length;
+    } else if (url.pathname.endsWith("/source_control_snapshot"))
       data = {
         jobs: [],
         news: [],
@@ -77,6 +86,83 @@ function request(
     body: JSON.stringify(body),
   });
 }
+Deno.test(
+  "ALFA INDEX validation is owner-only and import cannot bypass server-side format/rights checks or write pricing inputs",
+  async () => {
+    await fixture(async (set, calls) => {
+      set("analyst");
+      assert(
+        (await handler(request({ action: "indexValidation" }))).status === 403,
+      );
+      assert(
+        (
+          await handler(
+            request({ action: "importIndexBenchmarks", records: [] }),
+          )
+        ).status === 403,
+      );
+      assert(
+        !calls.some(
+          (p) =>
+            p.includes("alfa_index_validation_inputs") ||
+            p.includes("import_alfa_index_benchmarks"),
+        ),
+      );
+      set("owner");
+      const r = await handler(request({ action: "indexValidation" }));
+      assert(r.status === 200);
+      const v = await r.json();
+      assert(
+        v.windows.length === 3 &&
+          v.windows.every((w: { mape: number | null }) => w.mape === null),
+      );
+      const row = {
+        metal_id: "copper",
+        observed_on: "2026-11-01",
+        series_name: "TEST_ONLY",
+        price: 10,
+        currency: "USD",
+        unit: "kg",
+        grade: "TEST_ONLY",
+        form: "cathode",
+        region: "TEST_ONLY",
+        country: "TEST_ONLY",
+        delivery: "TEST_ONLY",
+        mass_basis: "product",
+        tax_status: "unknown",
+        source_url: "https://example.test/TEST_ONLY",
+        license_reference: "TEST_ONLY",
+      };
+      assert(
+        (
+          await handler(
+            request({
+              action: "importIndexBenchmarks",
+              records: [row],
+              rightsAttested: false,
+            }),
+          )
+        ).status === 400,
+      );
+      assert(
+        (
+          await handler(
+            request({
+              action: "importIndexBenchmarks",
+              records: [row],
+              rightsAttested: true,
+            }),
+          )
+        ).status === 200,
+      );
+      assert(
+        !calls.some((p) =>
+          /alfa_index_save|alfa_index_calibration|market3_benchmarks/.test(p),
+        ),
+      );
+    });
+  },
+);
 Deno.test(
   "owner operations require a verified owner; analyst cannot read status or dispatch collectors",
   async () => {

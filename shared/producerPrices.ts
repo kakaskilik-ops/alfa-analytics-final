@@ -8,6 +8,9 @@ export const PRODUCER_CATALOG =
   "https://browse.vedantametalbazaar.com/catalog/zinc-lead";
 export const PRODUCER_DOCUMENT_HOST =
   "purchase-order-moglix.s3.ap-south-1.amazonaws.com";
+export const PRODUCER_BACKUP_PAGE =
+  "https://www.balcoindia.com/what-we-do/our-products/price-circular/";
+export const PRODUCER_BACKUP_HOST = "d2cwogunyrfjf.cloudfront.net";
 export const PRODUCER_RIGHTS = {
   zinc: "https://www.hzlindia.com/disclaimer",
   aluminum: "https://www.balcoindia.com/disclaimer/",
@@ -22,6 +25,82 @@ export interface ProducerDocument {
   metal: ProducerMetal;
   date: string;
   url: string;
+}
+/** Only explicitly published immutable circular links. No URL guessing, bucket listing or access-token URLs. */
+export function backupProducerDocuments(
+  html: string,
+  now = Date.now(),
+): ProducerDocument[] {
+  if (html.length > 2097152) throw Error("dc_producer_catalog_size");
+  const found: ProducerDocument[] = [];
+  for (const match of html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) {
+    let u: URL;
+    try {
+      u = new URL(match[1], PRODUCER_BACKUP_PAGE);
+    } catch {
+      continue;
+    }
+    const m =
+      /^\/wp-content\/uploads\/(20\d{2})\/(\d{2})\/PrimaryAL-PriceList-(\d{2})\.(\d{2})\.(20\d{2})\.pdf$/i.exec(
+        u.pathname,
+      );
+    if (!m) continue;
+    if (
+      u.protocol !== "https:" ||
+      u.hostname !== PRODUCER_BACKUP_HOST ||
+      u.port ||
+      u.username ||
+      u.password ||
+      u.search ||
+      u.hash
+    )
+      throw Error("dc_producer_document_host");
+    const date = dmy(m[3], m[4], m[5]);
+    if (m[1] !== m[5] || m[2] !== m[4]) throw Error("dc_producer_date");
+    if (date > new Date(now).toISOString().slice(0, 10)) continue;
+    if (!found.some((d) => d.date === date))
+      found.push({ metal: "aluminum", date, url: u.href });
+  }
+  if (!found.length) throw Error("dc_producer_no_documents");
+  return found.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2);
+}
+/** Reuse only source-reviewed dated document URLs from our prior successful catalogue snapshot. */
+export function priorProducerDocuments(
+  input: unknown,
+  now = Date.now(),
+): ProducerDocument[] {
+  if (!Array.isArray(input) || input.length > 4) return [];
+  return input.filter((d): d is ProducerDocument => {
+    if (
+      !d ||
+      typeof d !== "object" ||
+      !["zinc", "aluminum"].includes(d.metal) ||
+      !validDay(d.date) ||
+      d.date > new Date(now).toISOString().slice(0, 10) ||
+      typeof d.url !== "string"
+    )
+      return false;
+    try {
+      const u = new URL(d.url),
+        expected = `${d.date.slice(8)}.${d.date.slice(5, 7)}.${d.date.slice(0, 4)}`;
+      return (
+        u.protocol === "https:" &&
+        u.hostname === PRODUCER_DOCUMENT_HOST &&
+        !u.port &&
+        !u.username &&
+        !u.password &&
+        !u.search &&
+        !u.hash &&
+        (d.metal === "zinc"
+          ? decodeURIComponent(u.pathname) ===
+            `/ListPriceCircular ${expected}.PDF`
+          : decodeURIComponent(u.pathname) ===
+            `/PrimaryAL-PriceList_${expected}.pdf`)
+      );
+    } catch {
+      return false;
+    }
+  });
 }
 const validDay = (d: string) =>
   /^20\d{2}-\d{2}-\d{2}$/.test(d) &&

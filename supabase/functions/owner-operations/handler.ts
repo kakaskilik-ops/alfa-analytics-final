@@ -3,6 +3,10 @@ import { serverClient } from "../_shared/jobs.ts";
 import { limitedText } from "../_shared/network.ts";
 import { parseBenchmarkImport } from "../../../shared/benchmarkImport.ts";
 import { compareImportedBenchmarks } from "../../../shared/benchmarks.ts";
+import {
+  parseIndexBenchmarks,
+  validateIndexHistory,
+} from "../../../shared/indexValidation.ts";
 export async function handler(req: Request) {
   const denied = guard(req, 65536);
   if (denied) return denied;
@@ -28,6 +32,49 @@ export async function handler(req: Request) {
   }
   try {
     const body = JSON.parse(await limitedText(new Response(req.body), 65536));
+    const asOf = new Date().toLocaleDateString("en-CA", {
+      timeZone: "Europe/Moscow",
+    });
+    if (body.action === "indexValidation") {
+      const r = await db.rpc("alfa_index_validation_inputs");
+      if (
+        r.error ||
+        !r.data ||
+        !Array.isArray(r.data.benchmarks) ||
+        !Array.isArray(r.data.reports)
+      )
+        throw Error("index_validation_unavailable");
+      return json(
+        req,
+        validateIndexHistory(r.data.benchmarks, r.data.reports, asOf),
+      );
+    }
+    if (body.action === "importIndexBenchmarks") {
+      let rows;
+      try {
+        rows = parseIndexBenchmarks(
+          body.records,
+          body.rightsAttested === true,
+          asOf,
+        );
+      } catch {
+        return json(
+          req,
+          {
+            error:
+              "Проверьте даты, диапазоны, единицы, спецификации, права и исторический курс. За один импорт — до 25 строк.",
+          },
+          400,
+        );
+      }
+      const r = await db.rpc("import_alfa_index_benchmarks", { p_rows: rows });
+      if (r.error) throw Error("index_benchmark_import_failed");
+      return json(req, {
+        imported: r.data,
+        message:
+          "Эталоны сохранены приватно. Расчётные цены и параметры моделей не изменены.",
+      });
+    }
     if (body.action === "indexStatus") {
       const r = await db.rpc("alfa_index_automation_status");
       if (r.error) throw Error("index_status_unavailable");
