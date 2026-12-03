@@ -42,6 +42,14 @@ async function scenario(mode: string) {
         }
         data = init?.method === "POST" ? { id: "TEST_ONLY_RUN" } : {};
       } else if (path.endsWith("/alfa_index_inputs")) {
+        if (mode === "input_timeout")
+          return new Response(
+            JSON.stringify({
+              code: "57014",
+              message: "TEST_ONLY_PRIVATE_DB_TIMEOUT_DETAIL",
+            }),
+            { status: 500, headers: { "Content-Type": "application/json" } },
+          );
         data = {
           market: {
             observedOn: new Date().toISOString().slice(0, 10),
@@ -156,5 +164,31 @@ Deno.test(
         !JSON.stringify(a.body).includes("PRIVATE_DB_DIAGNOSTIC") &&
         a.calls.some((p) => p.endsWith("/finish_automation_job")),
     );
+  },
+);
+Deno.test(
+  "only the large index snapshot receives a bounded 45s transport deadline; database timeout stays explicit and releases the normal lease",
+  async () => {
+    const original = AbortSignal.timeout,
+      deadLines: number[] = [];
+    try {
+      AbortSignal.timeout = (ms: number) => {
+        deadLines.push(ms);
+        return original(ms);
+      };
+      const ok = await scenario("ok");
+      assert(ok.status === 200);
+      assert(deadLines.includes(45000) && deadLines.includes(15000));
+      const fail = await scenario("input_timeout");
+      assert(
+        fail.status === 503 &&
+          fail.body.error === "index4_inputs_timeout" &&
+          !fail.saved &&
+          !JSON.stringify(fail.body).includes("PRIVATE_DB") &&
+          fail.calls.some((p) => p.endsWith("/finish_automation_job")),
+      );
+    } finally {
+      AbortSignal.timeout = original;
+    }
   },
 );

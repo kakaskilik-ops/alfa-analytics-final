@@ -7,8 +7,17 @@ import {
 } from "../../../shared/marketEngine4.ts";
 export async function handler(req: Request) {
   return scheduledJob(req, "compute-alfa-index", async (db) => {
-    const r = await db.rpc("alfa_index_inputs");
-    if (r.error || !r.data) throw new JobError("index4_inputs_unavailable");
+    // This service-only snapshot is several MB. Leave room for its scoped 30s
+    // database deadline; do not extend every job/browser request or any quota.
+    const r = await db
+      .rpc("alfa_index_inputs")
+      .abortSignal(AbortSignal.timeout(45000));
+    if (r.error || !r.data)
+      throw new JobError(
+        r.error?.code === "57014"
+          ? "index4_inputs_timeout"
+          : "index4_inputs_unavailable",
+      );
     const input = r.data as Engine4Input,
       bytes = new TextEncoder().encode(
         [

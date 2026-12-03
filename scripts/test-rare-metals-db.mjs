@@ -14,6 +14,18 @@ const db = await createMonitorTestDb(),
   q = (s) => "'" + s.replaceAll("'", "''") + "'",
   now = Date.parse("2026-12-03T13:00:00Z");
 try {
+  const deadline = (
+    await db.query(
+      "select proconfig from pg_proc where oid='public.alfa_index_inputs()'::regprocedure",
+    )
+  ).rows[0].proconfig;
+  assert.ok(deadline.includes("statement_timeout=30s"));
+  for (const name of ["anon", "authenticated", "service_role"])
+    assert.equal(
+      (await db.query(`select rolconfig from pg_roles where rolname='${name}'`))
+        .rows[0].rolconfig,
+      null,
+    );
   const records = await Promise.all(
     RARE_METALS.map(async (metal) => {
       const f = parseRareFact(
@@ -168,7 +180,7 @@ try {
     5,
   );
   console.log(
-    "PASS 40 migrations; guarded activation, exact real facts, dedup/corrections, 24-hour lease, private RLS/service-only RPC, immutable report history, disabled-source exclusion; public prices untouched",
+    "PASS 41 migrations; only the service RPC has a 30s deadline, role limits unchanged; guarded activation, exact real facts, dedup/corrections, 24-hour lease, private RLS/service-only RPC, immutable report history, disabled-source exclusion; public prices untouched",
   );
 } finally {
   await db.close();
