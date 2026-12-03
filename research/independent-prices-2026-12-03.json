@@ -1,0 +1,229 @@
+{
+  "checkedAt": "2026-12-03",
+  "budgetUsd": 0,
+  "focus": "new_price_evidence_not_retesting_existing_algorithms",
+  "sources": [
+    {
+      "id": "vedanta-producers",
+      "urls": [
+        "https://browse.vedantametalbazaar.com/catalog/zinc-lead",
+        "https://www.balcoindia.com/disclaimer/",
+        "https://www.hzlindia.com/disclaimer"
+      ],
+      "status": "actual_public_documents_and_live_Deno_adapter_verified",
+      "metals": ["zinc", "aluminum"],
+      "facts": [
+        {
+          "metal": "zinc",
+          "date": "2026-12-03",
+          "value": 386300,
+          "currency": "INR",
+          "unit": "metric_tonne",
+          "specification": "SHG Zn >=99.995%, Hydro-1 smelter",
+          "tax": "GST and other statutory levies excluded",
+          "usdKg": 4.1685633
+        },
+        {
+          "metal": "aluminum",
+          "date": "2026-12-03",
+          "value": 328500,
+          "currency": "INR",
+          "unit": "metric_tonne",
+          "specification": "P1020/EC above99.7%, ingot, ex works",
+          "tax": "not explicitly stated",
+          "usdKg": 3.5448435
+        }
+      ],
+      "independence": "Vedanta corporate group; region/grade-specific offers, not independent validation of a London/China reference",
+      "rights": "Explicit attributed noncommercial use; owner-only. No commercial/public redistribution licence claimed. Original values retained; conversion labelled separately.",
+      "schedule": "Dedicated protected worker, hourly readiness check at minute45; per-source lease permits one upstream fetch/day. No existing source cooldown reset; initial two dated documents per family, latest thereafter."
+    },
+    {
+      "id": "eepc-mmr-archives",
+      "urls": [
+        "https://metal.eepcindia.org/view-export/36",
+        "https://metal.eepcindia.org/view-export/37",
+        "https://www.eepcindia.org/backend/files/1774418044.pdf",
+        "https://www.eepcindia.org/backend/files/1779460047.pdf"
+      ],
+      "status": "public_historical_pairs_verified_not_current_anchors",
+      "upstream": "MMR Weekly through EEPC; not two independent publishers",
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "chromium",
+        "cobalt"
+      ],
+      "limits": "Most recent found unprotected bulletin date 2026-05-08. Current portal is guest/member gated; no bypass. Pure Mo form/purity, batch size, GST and Incoterms not stated. Do not copy entire publication or infer a current quote."
+    },
+    {
+      "id": "hindalco",
+      "urls": [
+        "https://www.hindalco.com/Upload/PDF/primary-ready-reckoner-03-december-2026.pdf",
+        "https://www.hindalco.com/legal-disclaimer"
+      ],
+      "status": "fresh_primary_document_verified_by_official_web_view_automation_not_enabled",
+      "metals": ["aluminum"],
+      "facts": [
+        {
+          "date": "2026-12-03",
+          "grade": "EC ingot/sow >=99.7%",
+          "value": 313500,
+          "currency": "INR",
+          "unit": "metric_tonne",
+          "tax": "taxes/duties/levies extra"
+        }
+      ],
+      "limits": "Normal direct network access returned 406, not bypassed. Legal terms restrict incorporation/reuse without permission; not treated as an open feed."
+    },
+    {
+      "id": "nalco",
+      "urls": [
+        "https://nalcoindia.com/domestic/current-price/",
+        "https://nalcoindia.com/wp-content/uploads/2026/11/T-Ingot-14-11-2026.pdf"
+      ],
+      "status": "normal_network_connection_failed_not_verified_price",
+      "metals": ["aluminum"],
+      "limits": "503 on direct official route. Indexed price snippet is not a verified observation."
+    },
+    {
+      "id": "ccmn",
+      "urls": [
+        "https://www.ccmn.cn/helpCenter/long_river_price.html",
+        "https://www.ccmn.cn/tiehejin/",
+        "https://www.ccmn.cn/xiaojinshu/"
+      ],
+      "status": "access_public_but_automated_reuse_permission_required",
+      "metals": ["molybdenum", "ferrotungsten", "chromium", "cobalt"],
+      "limits": "Methodology explicitly requires written permission for scraping/copying/quoting. Robots allow is not a licence. FeW70 physical alloy basis differs from contained W; oxide row has ambiguous units. No adapter enabled."
+    },
+    {
+      "id": "shree",
+      "urls": [
+        "https://shreemetalprices.com/minor-metals/",
+        "https://shreemetalprices.com/terms-and-conditions/"
+      ],
+      "status": "no_price_feed_copy",
+      "limits": "Public frontend uses Google Sheets but its terms require prior written consent for copying/deep-linking; no attempt to use the sheet as a loophole. HZL current circular found instead on its official producer marketplace."
+    },
+    {
+      "id": "ibm",
+      "urls": [
+        "https://ibm.gov.in/writereaddata/files/177504670769cd1033c6249MSMP_JAN_2026_FINALR.pdf"
+      ],
+      "status": "compound_and_annual_or_lme_republication_not_new_independent_metal_quote",
+      "metals": ["molybdenum", "tungsten", "niobium", "tantalum", "zirconium"],
+      "limits": "January 2026 Mo reference is LME/Platts compound-derived. Annual Nb/Ta/Zr entries cite USGS and compound/content notes. Not current physical-metal evidence."
+    },
+    {
+      "id": "scrreen3",
+      "urls": [
+        "https://scrreen3.flexx.camp/factsheet-94",
+        "https://scrreen3.flexx.camp/factsheet-81"
+      ],
+      "status": "grade_context_only",
+      "metals": ["zirconium", "tantalum"],
+      "limits": "Draft Zr factsheet historical industrial sponge chart cites SMM; not independent of SMM. Ta value refers to Ta2O5 content, not pure metal. No unlicensed chart extraction."
+    },
+    {
+      "id": "nanpei",
+      "urls": [
+        "https://nanpeikaihatsu.co.jp/products/",
+        "https://www.nanpeikaihatsu.jp/金属素材-蒸着材/最近の見積例/"
+      ],
+      "status": "specialized_undated_examples_not_current_bulk_prices",
+      "metals": ["zirconium", "tantalum", "molybdenum", "niobium", "tungsten"],
+      "limits": "Zr foil and Ta plate/tube example prices lack quotation date/industrial lot and include fabrication. No commodity substitution."
+    },
+    {
+      "id": "msc",
+      "urls": [
+        "https://www.msmelt.com/api-tin-price.php",
+        "https://www.msmelt.com/"
+      ],
+      "status": "LME_republication_not_new_independent_publisher",
+      "metals": ["tin"],
+      "limits": "Cash and three-month settlement rows remain distinct; no second independent price count."
+    },
+    {
+      "id": "us-dla-producers",
+      "urls": [
+        "https://investors.theelmetgroup.com/sec-filings/content/0001213900-26-125551/ea0313848-424b3_elmet.htm"
+      ],
+      "status": "contracts_without_comparable_unit_price",
+      "metals": ["tungsten", "niobium", "tantalum"],
+      "limits": "Elmet minimum off-take dollars concern ore/concentrate/sodium tungstate. DLA/GAM IDIQ ceilings and delivery-order totals do not give corresponding purchased mass. Do not divide a ceiling by hypothetical quantities."
+    },
+    {
+      "id": "ise",
+      "urls": [
+        "https://ise-metal-quotes.com/forschung-und-medien?l=en",
+        "https://ise-metal-quotes.com/critical-raw-materials-monitor?l=en"
+      ],
+      "status": "delayed_reference_not_live_feed",
+      "metals": ["tungsten", "niobium", "tantalum"],
+      "limits": "Public delayed averages, protected current datasets. Reuse of full tables/series requires permission; tungsten88.5% is compound not pure W."
+    },
+    {
+      "id": "komir",
+      "urls": [
+        "https://data.kigam.re.kr/data/RP-64107?lang=ko",
+        "https://www.data.go.kr/data/15080883/fileData.do"
+      ],
+      "status": "trade_and_risk_context_not_absolute_metal_quote",
+      "metals": ["tungsten", "molybdenum", "zirconium", "niobium", "tantalum"],
+      "limits": "Trade categories contain concentrates/compounds/finished parts; ferroniobium66% is not Nb metal. Paid Korean price association rows not accessed."
+    }
+  ],
+  "historicalPairs": [
+    {
+      "date": "2026-01-23",
+      "url": "https://metal.eepcindia.org/view-export/36",
+      "currency": "INR",
+      "unit": "kg_product",
+      "pureMo": 6500,
+      "moOxide62to63": 2800,
+      "pureW99": 13500,
+      "feW70": 10000
+    },
+    {
+      "date": "2026-02-13",
+      "url": "https://metal.eepcindia.org/view-export/37",
+      "currency": "INR",
+      "unit": "kg_product",
+      "pureMo": 6500,
+      "moOxide62to63": 3000,
+      "pureW99": 16000,
+      "feW70": 14000
+    },
+    {
+      "date": "2026-03-13",
+      "url": "https://www.eepcindia.org/backend/files/1774418044.pdf",
+      "currency": "INR",
+      "unit": "kg_product",
+      "pureMo": 7300,
+      "moOxide62to63": 3300,
+      "pureW99": 24000,
+      "feW70": 21000
+    },
+    {
+      "date": "2026-05-08",
+      "url": "https://www.eepcindia.org/backend/files/1779460047.pdf",
+      "currency": "INR",
+      "unit": "kg_product",
+      "pureMo": 7200,
+      "moOxide62to63": 3700,
+      "pureW99": 24000,
+      "feW70": 20000
+    }
+  ],
+  "rawToMetalDecision": {
+    "status": "not_validated",
+    "independentDatedPairs": 4,
+    "upstreamPublishers": 1,
+    "reason": "A stoichiometric content conversion is not a metal selling price. Missing recoveries, energy/reductant/labour costs, fabrication premium, batch size and matched current target observations; no sufficient independent holdout. No regression fitted to four stale points; no Argus inputs used."
+  },
+  "benchmarkDecision": "No exact-date/specification/region/tax Argus observation acquired. All Argus deviations and accuracy claims remain unavailable."
+}

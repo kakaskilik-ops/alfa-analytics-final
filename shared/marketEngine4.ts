@@ -10,8 +10,12 @@ import { analyticalEstimate, ESTIMATE_LABELS } from "./adaptiveIndex.ts";
 import { evaluateMarketFactors } from "./marketFactors.ts";
 import type { WholesaleGuidance } from "./wholesaleGuidance.ts";
 import type { RelatedMarketPoint } from "./imfMarkets.ts";
+import {
+  producerEvidenceProfiles,
+  type ProducerEvidence,
+} from "./producerPrices.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-03.1" as const;
+export const ENGINE4_REVISION = "2026-12-03.2" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -61,6 +65,7 @@ export interface Engine4Input {
   inputRevision: string;
   wholesaleGuidance?: WholesaleGuidance[];
   relatedMarkets?: RelatedMarketPoint[];
+  producerEvidence?: ProducerEvidence[];
   contracts?: ContractEvidence[];
   surveys?: {
     record_key: string;
@@ -677,6 +682,11 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
       commercialInputs: commercial?.inputs ?? [],
       contractEvidence: (input.contracts ?? []).filter((c) =>
         c.metal_ids.includes(m.metalId),
+      ),
+      producerEvidence: producerEvidenceProfiles(
+        input.producerEvidence ?? [],
+        m.metalId,
+        asOf,
       ),
       excluded: m.excluded,
     };

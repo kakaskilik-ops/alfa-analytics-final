@@ -1,0 +1,262 @@
+[
+  {
+    "recordKey": "producer:hzl-shg-hydro1-list:2026-12-03",
+    "metalIds": [
+      "zinc"
+    ],
+    "kind": "commercial_offer",
+    "metric": "producer_list_price",
+    "value": 386300,
+    "currency": "INR",
+    "unit": "INR/ton",
+    "periodStart": "2026-12-03",
+    "periodEnd": "2026-12-03",
+    "datePrecision": "day",
+    "sourceUpdatedAt": null,
+    "sourceUrl": "https://purchase-order-moglix.s3.ap-south-1.amazonaws.com/ListPriceCircular%2003.12.2026.PDF",
+    "region": "India · HZL Hydro-1 smelter",
+    "specification": {
+      "grade": "SHG; Zn ≥99.995%; ASTM B6 SHG",
+      "form": "ingot",
+      "massBasis": "product",
+      "taxStatus": "excluded",
+      "region": "India · HZL Hydro-1 smelter"
+    },
+    "publisher": "hindustan-zinc-vedanta",
+    "independenceGroup": "vedanta-group",
+    "profile": "hzl-shg-hydro1-list",
+    "terms": [
+      "INR/metric tonne; producer list price, not an executed trade",
+      "Advance RTGS/NEFT; price ruling on delivery applies",
+      "Quantity-linked discounts are not subtracted without a defined monthly purchase volume"
+    ],
+    "quantityKg": null,
+    "deliveryConfirmed": false,
+    "minimum": null,
+    "maximum": null,
+    "normalization": {
+      "usdPerKg": 4.168563300000001,
+      "factorKgPerTonne": 1000,
+      "method": "published_producer_list_exact_mass_and_dated_reference_fx",
+      "date": "2026-12-03",
+      "rate": 0.010791,
+      "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=INR&quotes=USD&date=2026-12-03&expand=providers",
+      "origin": "Frankfurter · reference FX"
+    },
+    "quality": {
+      "status": "accepted",
+      "reasons": [
+        "producer_offer_not_trade",
+        "regional_profile_not_global_price"
+      ]
+    },
+    "provenance": {
+      "publisher": "hindustan-zinc-vedanta",
+      "upstream": "vedanta-group",
+      "documentSha256": "74018c9d46954135756ac5ae818f5aaf149f06ef14f7d1476b83f861a29a06eb",
+      "catalog": "https://browse.vedantametalbazaar.com/catalog/zinc-lead",
+      "specificationUrl": "https://www.hzlindia.com/wp-content/uploads/Special-High-Grade-Zinc.pdf",
+      "licenseUrl": "https://www.hzlindia.com/disclaimer",
+      "use": "owner_private_noncommercial_with_attribution",
+      "publicRedistribution": false,
+      "isIndependentValidation": false
+    },
+    "isPriceInput": false
+  },
+  {
+    "recordKey": "producer:hzl-shg-hydro1-list:2026-11-30",
+    "metalIds": [
+      "zinc"
+    ],
+    "kind": "commercial_offer",
+    "metric": "producer_list_price",
+    "value": 382100,
+    "currency": "INR",
+    "unit": "INR/ton",
+    "periodStart": "2026-11-30",
+    "periodEnd": "2026-11-30",
+    "datePrecision": "day",
+    "sourceUpdatedAt": null,
+    "sourceUrl": "https://purchase-order-moglix.s3.ap-south-1.amazonaws.com/ListPriceCircular%2030.11.2026.PDF",
+    "region": "India · HZL Hydro-1 smelter",
+    "specification": {
+      "grade": "SHG; Zn ≥99.995%; ASTM B6 SHG",
+      "form": "ingot",
+      "massBasis": "product",
+      "taxStatus": "excluded",
+      "region": "India · HZL Hydro-1 smelter"
+    },
+    "publisher": "hindustan-zinc-vedanta",
+    "independenceGroup": "vedanta-group",
+    "profile": "hzl-shg-hydro1-list",
+    "terms": [
+      "INR/metric tonne; producer list price, not an executed trade",
+      "Advance RTGS/NEFT; price ruling on delivery applies",
+      "Quantity-linked discounts are not subtracted without a defined monthly purchase volume"
+    ],
+    "quantityKg": null,
+    "deliveryConfirmed": false,
+    "minimum": null,
+    "maximum": null,
+    "normalization": {
+      "usdPerKg": 4.1255337,
+      "factorKgPerTonne": 1000,
+      "method": "published_producer_list_exact_mass_and_dated_reference_fx",
+      "date": "2026-11-30",
+      "rate": 0.010797,
+      "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=INR&quotes=USD&date=2026-11-30&expand=providers",
+      "origin": "Frankfurter · reference FX"
+    },
+    "quality": {
+      "status": "accepted",
+      "reasons": [
+        "producer_offer_not_trade",
+        "regional_profile_not_global_price"
+      ]
+    },
+    "provenance": {
+      "publisher": "hindustan-zinc-vedanta",
+      "upstream": "vedanta-group",
+      "documentSha256": "96bbb477f471b6f7d4e8d4fc64b743b59eb59ea91d214e5e09fb50a8bf4adb0e",
+      "catalog": "https://browse.vedantametalbazaar.com/catalog/zinc-lead",
+      "specificationUrl": "https://www.hzlindia.com/wp-content/uploads/Special-High-Grade-Zinc.pdf",
+      "licenseUrl": "https://www.hzlindia.com/disclaimer",
+      "use": "owner_private_noncommercial_with_attribution",
+      "publicRedistribution": false,
+      "isIndependentValidation": false
+    },
+    "isPriceInput": false
+  },
+  {
+    "recordKey": "producer:balco-p1020-ec-ingot-list:2026-12-03",
+    "metalIds": [
+      "aluminum"
+    ],
+    "kind": "commercial_offer",
+    "metric": "producer_list_price",
+    "value": 328500,
+    "currency": "INR",
+    "unit": "INR/ton",
+    "periodStart": "2026-12-03",
+    "periodEnd": "2026-12-03",
+    "datePrecision": "day",
+    "sourceUpdatedAt": null,
+    "sourceUrl": "https://purchase-order-moglix.s3.ap-south-1.amazonaws.com/PrimaryAL-PriceList_03.12.2026.pdf",
+    "region": "India · BALCO/Vedanta ex works",
+    "specification": {
+      "grade": "P1020 / EC High purity above 99.7%",
+      "form": "ingot",
+      "massBasis": "product",
+      "taxStatus": "unknown",
+      "region": "India · BALCO/Vedanta ex works"
+    },
+    "publisher": "balco-vedanta",
+    "independenceGroup": "vedanta-group",
+    "profile": "balco-p1020-ec-ingot-list",
+    "terms": [
+      "INR/metric tonne; producer list price, not an executed trade",
+      "Ex works; price ruling on dispatch applies",
+      "GST is not explicitly stated in this circular; BASIC is not evidence that tax is excluded",
+      "Depot premiums and volume discounts remain separate; no unmeasured regional premium is applied"
+    ],
+    "quantityKg": null,
+    "deliveryConfirmed": false,
+    "minimum": null,
+    "maximum": null,
+    "normalization": {
+      "usdPerKg": 3.5448435000000003,
+      "factorKgPerTonne": 1000,
+      "method": "published_producer_list_exact_mass_and_dated_reference_fx",
+      "date": "2026-12-03",
+      "rate": 0.010791,
+      "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=INR&quotes=USD&date=2026-12-03&expand=providers",
+      "origin": "Frankfurter · reference FX"
+    },
+    "quality": {
+      "status": "accepted",
+      "reasons": [
+        "producer_offer_not_trade",
+        "regional_profile_not_global_price",
+        "tax_not_stated"
+      ]
+    },
+    "provenance": {
+      "publisher": "balco-vedanta",
+      "upstream": "vedanta-group",
+      "documentSha256": "63f23012838956567a905ef5de6184bf9bc11e39b016656c82c3471f4664b2c8",
+      "catalog": "https://browse.vedantametalbazaar.com/catalog/zinc-lead",
+      "specificationUrl": "https://purchase-order-moglix.s3.ap-south-1.amazonaws.com/PrimaryAL-PriceList_03.12.2026.pdf",
+      "licenseUrl": "https://www.balcoindia.com/disclaimer/",
+      "use": "owner_private_noncommercial_with_attribution",
+      "publicRedistribution": false,
+      "isIndependentValidation": false
+    },
+    "isPriceInput": false
+  },
+  {
+    "recordKey": "producer:balco-p1020-ec-ingot-list:2026-12-02",
+    "metalIds": [
+      "aluminum"
+    ],
+    "kind": "commercial_offer",
+    "metric": "producer_list_price",
+    "value": 320000,
+    "currency": "INR",
+    "unit": "INR/ton",
+    "periodStart": "2026-12-02",
+    "periodEnd": "2026-12-02",
+    "datePrecision": "day",
+    "sourceUpdatedAt": null,
+    "sourceUrl": "https://purchase-order-moglix.s3.ap-south-1.amazonaws.com/PrimaryAL-PriceList_02.12.2026.pdf",
+    "region": "India · BALCO/Vedanta ex works",
+    "specification": {
+      "grade": "P1020 / EC High purity above 99.7%",
+      "form": "ingot",
+      "massBasis": "product",
+      "taxStatus": "unknown",
+      "region": "India · BALCO/Vedanta ex works"
+    },
+    "publisher": "balco-vedanta",
+    "independenceGroup": "vedanta-group",
+    "profile": "balco-p1020-ec-ingot-list",
+    "terms": [
+      "INR/metric tonne; producer list price, not an executed trade",
+      "Ex works; price ruling on dispatch applies",
+      "GST is not explicitly stated in this circular; BASIC is not evidence that tax is excluded",
+      "Depot premiums and volume discounts remain separate; no unmeasured regional premium is applied"
+    ],
+    "quantityKg": null,
+    "deliveryConfirmed": false,
+    "minimum": null,
+    "maximum": null,
+    "normalization": {
+      "usdPerKg": 3.45568,
+      "factorKgPerTonne": 1000,
+      "method": "published_producer_list_exact_mass_and_dated_reference_fx",
+      "date": "2026-12-02",
+      "rate": 0.010799,
+      "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=INR&quotes=USD&date=2026-12-02&expand=providers",
+      "origin": "Frankfurter · reference FX"
+    },
+    "quality": {
+      "status": "accepted",
+      "reasons": [
+        "producer_offer_not_trade",
+        "regional_profile_not_global_price",
+        "tax_not_stated"
+      ]
+    },
+    "provenance": {
+      "publisher": "balco-vedanta",
+      "upstream": "vedanta-group",
+      "documentSha256": "9b4e9e25a47a04efe06575da19d6a27996ea7c027d718ec0e65e4b47b9f26fd7",
+      "catalog": "https://browse.vedantametalbazaar.com/catalog/zinc-lead",
+      "specificationUrl": "https://purchase-order-moglix.s3.ap-south-1.amazonaws.com/PrimaryAL-PriceList_02.12.2026.pdf",
+      "licenseUrl": "https://www.balcoindia.com/disclaimer/",
+      "use": "owner_private_noncommercial_with_attribution",
+      "publicRedistribution": false,
+      "isIndependentValidation": false
+    },
+    "isPriceInput": false
+  }
+]

@@ -4,6 +4,7 @@ import { installOwnerSession, ownerPermissionFixture } from "./auth-fixture";
 import { runMarketEngine4 } from "../../shared/marketEngine4";
 import { actualHybridPoints, hybridNow } from "../helpers/hybrid-input";
 import { actualAdaptiveInput } from "../helpers/adaptive-input";
+import type { ProducerEvidence } from "../../shared/producerPrices";
 const now = Date.parse("2026-12-02T15:00:00Z"),
   report = runMarketEngine4(
     {
@@ -33,6 +34,58 @@ const now = Date.parse("2026-12-02T15:00:00Z"),
     },
     now,
   );
+test("new regional producer evidence retains original amounts, dates and tax basis on desktop and phone without changing market estimates", async ({
+  page,
+}) => {
+  const rows = JSON.parse(
+    readFileSync("tests/fixtures/producers/observations.json", "utf8"),
+  );
+  const producerEvidence = rows.map((r: Record<string, unknown>) => ({
+    record_key: r.recordKey,
+    metal_ids: r.metalIds,
+    value: r.value,
+    period_start: r.periodStart,
+    source_url: r.sourceUrl,
+    record: r,
+  })) as ProducerEvidence[];
+  const input = actualAdaptiveInput();
+  input.market.observedOn = "2026-12-03";
+  const current = runMarketEngine4(
+    { ...input, producerEvidence },
+    Date.parse("2026-12-03T08:30:00Z"),
+  );
+  await installOwnerSession(page);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("http://127.0.0.1:54321/**", async (route) => {
+    if (await ownerPermissionFixture(route)) return;
+    await route.fulfill({
+      json: route.request().url().includes("alfa_index_reports")
+        ? [{ report: current }]
+        : [],
+      headers: { "Access-Control-Allow-Origin": "*" },
+    });
+  });
+  await page.goto("http://127.0.0.1:5183/#alfa-index");
+  await page.getByLabel("Материал ALFA INDEX").selectOption("zinc");
+  const panel = page.getByTestId("index-producer-evidence");
+  await expect(panel).toContainText("386");
+  await expect(panel).toContainText("4,1686");
+  await expect(panel).toContainText("Без GST");
+  await expect(
+    panel.getByRole("link", { name: "Прайс-лист производителя (PDF)" }),
+  ).toHaveAttribute("href", /ListPriceCircular%2003\.12\.2026\.PDF/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByLabel("Материал ALFA INDEX").selectOption("aluminum");
+  await expect(panel).toContainText("3,5448");
+  await expect(panel).toContainText("Налоговый режим не указан");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  expect(errors).toEqual([]);
+});
 test("ALFA INDEX navigation, own forecasts/uncertainty/holdout, honest missing prices and mobile layout", async ({
   page,
 }) => {

@@ -1,5 +1,6 @@
 {
   "imports": {
+    "unpdf": "npm:unpdf@2.2.3",
     "fast-xml-parser": "npm:fast-xml-parser@5.12.0",
     "fflate": "npm:fflate@0.8.3"
   },

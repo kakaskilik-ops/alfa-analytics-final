@@ -3,13 +3,29 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createMonitorTestDb } from "./monitor-test-db.mjs";
 import { parseImfMarkets, IMF_REQUEST } from "../shared/imfMarkets.ts";
-import { runMarketEngine4 } from "../shared/marketEngine4.ts";
+import { runMarketEngine4, ENGINE4_REVISION } from "../shared/marketEngine4.ts";
 const originalNow = Date.now;
 Date.now = () => Date.parse("2026-12-03T00:00:00Z");
 const db = await createMonitorTestDb(),
   q = (s) => "'" + s.replaceAll("'", "''") + "'";
 try {
   await db.exec("set role service_role");
+  const producerRows = JSON.parse(
+    await readFile("tests/fixtures/producers/observations.json", "utf8"),
+  );
+  const ingestProducers = async (rows) =>
+    (
+      await db.query(
+        `select public.data_center_ingest('vedanta-producers',${q(JSON.stringify(rows))}::jsonb) n`,
+      )
+    ).rows[0].n;
+  assert.equal(await ingestProducers(producerRows), 4);
+  assert.equal(await ingestProducers(producerRows), 0);
+  await assert.rejects(
+    ingestProducers([
+      { ...producerRows[0], sourceUrl: "https://unreviewed.example/quote.pdf" },
+    ]),
+  );
   const raw = await readFile("tests/fixtures/hybrid/imf-pcps.csv", "utf8"),
     rows = parseImfMarkets(raw, IMF_REQUEST, Date.now());
   let saved = 0;
@@ -27,6 +43,7 @@ try {
   const input = (await db.query("select public.alfa_index_inputs() v")).rows[0]
     .v;
   assert.equal(input.relatedMarkets.length, 2625);
+  assert.equal(input.producerEvidence.length, 4);
   assert.equal(
     input.relatedMarkets.find((r) => r.code === "PLMMODY").role,
     "related_material_only",
@@ -39,6 +56,21 @@ try {
   assert.equal(
     report.metals.find((r) => r.metalId === "molybdenum").usdKg,
     null,
+  );
+  assert.equal(
+    report.metals.find((r) => r.metalId === "zinc").producerEvidence[0]
+      .originalValue,
+    386300,
+  );
+  assert.equal(
+    report.metals.find((r) => r.metalId === "zinc").producerEvidence[0]
+      .independentValidation,
+    false,
+  );
+  assert.equal(
+    report.metals.find((r) => r.metalId === "aluminum").producerEvidence[0]
+      .specification.taxStatus,
+    "unknown",
   );
   await db.query(
     `select public.alfa_index_save('${"a".repeat(64)}',${q(JSON.stringify(report))}::jsonb)`,
@@ -99,12 +131,12 @@ try {
   assert.equal((await dispatch()).queued, true);
   await clearDispatch();
   await db.exec(
-    "insert into public.automation_runs(job,status,rows_written,started_at,finished_at,details) values('compute-alfa-index','success',1,now()-interval '2 seconds',now(),'{\"revision\":\"2026-12-03.1\",\"cached\":false}')",
+    `insert into public.automation_runs(job,status,rows_written,started_at,finished_at,details) values('compute-alfa-index','success',1,now()-interval '2 seconds',now(),'{"revision":"${ENGINE4_REVISION}","cached":false}')`,
   );
   assert.equal((await dispatch()).reason, "current");
   // A newer release satisfies an older required revision, preventing an endless five-minute revision mismatch loop.
   await db.exec(
-    "update public.alfa_index_reports set report=jsonb_set(report,'{revision}','\"2026-12-03.2\"');update public.automation_runs set details=jsonb_set(details,'{revision}','\"2026-12-03.2\"') where job='compute-alfa-index'",
+    "update public.alfa_index_reports set report=jsonb_set(report,'{revision}','\"2026-12-03.3\"');update public.automation_runs set details=jsonb_set(details,'{revision}','\"2026-12-03.3\"') where job='compute-alfa-index'",
   );
   assert.equal((await dispatch()).reason, "current");
   // An old success does not cover the current daily due time: retry remains possible, without resetting a claim.
@@ -134,6 +166,18 @@ try {
       "select public.alfa_index_automation_status()",
     ])
       await assert.rejects(db.exec(sql));
+    await assert.rejects(ingestProducers(producerRows));
+    if (role === "authenticated")
+      assert.equal(
+        (
+          await db.query(
+            "select count(*) n from public.data_center_latest where source_id='vedanta-producers'",
+          )
+        ).rows[0].n,
+        0,
+      );
+    else
+      await assert.rejects(db.exec("select * from public.data_center_latest"));
     await db.exec("reset role");
   }
   // Activation is idempotent, target-guarded, and retains the daily 21:50 Moscow execution plus retries.
