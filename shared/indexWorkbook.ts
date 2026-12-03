@@ -241,6 +241,11 @@ export function indexWorkbookSheets(
           "НДС",
           "Спецификация",
           "Независимая проверка",
+          "Издатель и правообладатель",
+          "Условия использования",
+          "Правовой источник",
+          "Дата курса INR → USD",
+          "Курс INR → USD",
         ],
         ...report.metals.flatMap((m) =>
           m.producerEvidence.map((p) => [
@@ -253,6 +258,13 @@ export function indexWorkbookSheets(
             p.specification.taxStatus,
             JSON.stringify(p.specification),
             "Нет; отдельный региональный профиль",
+            p.publisher === "hindustan-zinc-vedanta"
+              ? "Hindustan Zinc Limited (Vedanta group)"
+              : "Bharat Aluminium Company / Vedanta Ltd.",
+            "Только личное некоммерческое исследование владельца с указанием правообладателя; публичная/коммерческая перепубликация не разрешена",
+            p.licenseUrl,
+            p.normalization.date,
+            p.normalization.rate,
           ]),
         ),
       ],
