@@ -60,11 +60,13 @@ export async function scheduledJob(
     if (claimError) throw new JobError("job_claim_failed");
     if (!claimed) {
       if (job === "compute-alfa-index") {
+        const stamp = new Date().toISOString();
         const skipped = await db.from("automation_runs").insert({
           job,
           status: "skipped",
           rows_written: 0,
-          finished_at: new Date().toISOString(),
+          started_at: stamp,
+          finished_at: stamp,
           error_code: "cooldown_disabled_or_running",
         });
         if (skipped.error) throw new JobError("index4_skip_log_failed");
@@ -91,6 +93,16 @@ export async function scheduledJob(
         finished_at: new Date().toISOString(),
         rows_written: result.rows,
         error_code: result.code ?? null,
+        ...(job === "compute-alfa-index"
+          ? {
+              details: {
+                revision: result.details?.revision,
+                method: result.details?.method,
+                cached: result.details?.cached === true,
+                publicPricesWritten: 0,
+              },
+            }
+          : {}),
       })
       .eq("id", runId);
     if (finishError) throw new JobError("job_log_failed");

@@ -11,6 +11,7 @@ async function scenario(mode: string) {
     calls: string[] = [];
   let saved = false;
   let skippedLogged = false;
+  let loggedRevision: string | null = null;
   try {
     Deno.env.set("SUPABASE_URL", "https://test.supabase.co");
     Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "TEST_ONLY");
@@ -33,6 +34,11 @@ async function scenario(mode: string) {
               b.rows_written === 0 &&
               b.error_code === "cooldown_disabled_or_running";
           }
+        }
+        if (init?.method === "PATCH") {
+          const b = JSON.parse(String(init.body));
+          if (b.status === "success")
+            loggedRevision = b.details?.revision ?? null;
         }
         data = init?.method === "POST" ? { id: "TEST_ONLY_RUN" } : {};
       } else if (path.endsWith("/alfa_index_inputs")) {
@@ -90,6 +96,7 @@ async function scenario(mode: string) {
       calls,
       saved,
       skippedLogged,
+      loggedRevision,
     };
   } finally {
     globalThis.fetch = original;
@@ -119,6 +126,7 @@ Deno.test(
     assert(
       a.status === 200 &&
         a.saved &&
+        a.loggedRevision === a.body.revision &&
         a.body.validatedMetals === 0 &&
         a.body.publicPricesWritten === 0 &&
         a.calls.some((p) => p.endsWith("/finish_automation_job")),
@@ -127,6 +135,7 @@ Deno.test(
     assert(
       b.status === 200 &&
         b.body.cached === true &&
+        b.loggedRevision === b.body.revision &&
         !b.saved &&
         !b.calls.some((p) => p.endsWith("/alfa_index_save")),
     );

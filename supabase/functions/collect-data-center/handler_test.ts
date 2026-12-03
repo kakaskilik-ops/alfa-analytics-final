@@ -349,3 +349,50 @@ Deno.test(
     }
   },
 );
+Deno.test(
+  "IMF uses a bounded official public CSV route, keeps compound/factor roles, and honours upstream failures",
+  async () => {
+    const original = globalThis.fetch,
+      raw = await Deno.readTextFile("tests/fixtures/hybrid/imf-pcps.csv");
+    try {
+      const calls: string[] = [];
+      globalThis.fetch = async (input) => {
+        calls.push(String(input));
+        return new Response(raw);
+      };
+      const result = await collectCenterSource(
+        "imf-pcps",
+        {},
+        Date.parse("2026-12-03T00:00:00Z"),
+      );
+      assert(
+        result.records.length === 2625 &&
+          calls.length === 1 &&
+          calls[0].startsWith(
+            "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.RES/PCPS/+/G001.",
+          ),
+      );
+      assert(result.records.every((r) => r.isPriceInput === false));
+      assert(
+        result.records.some(
+          (r) =>
+            r.specification.code === "PLMMODY" &&
+            r.specification.role === "related_material_only",
+        ),
+      );
+      globalThis.fetch = async () =>
+        new Response("UPSTREAM_PRIVATE", {
+          status: 429,
+          headers: { "Retry-After": "86400" },
+        });
+      try {
+        await collectCenterSource("imf-pcps", {});
+        throw Error("expected_429");
+      } catch (e) {
+        assert(e instanceof Error && e.message === "dc_source_rate_limited");
+      }
+    } finally {
+      globalThis.fetch = original;
+    }
+  },
+);

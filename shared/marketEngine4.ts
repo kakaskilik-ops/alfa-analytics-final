@@ -9,8 +9,9 @@ import { commercialKey } from "./commercialPrices.ts";
 import { analyticalEstimate, ESTIMATE_LABELS } from "./adaptiveIndex.ts";
 import { evaluateMarketFactors } from "./marketFactors.ts";
 import type { WholesaleGuidance } from "./wholesaleGuidance.ts";
+import type { RelatedMarketPoint } from "./imfMarkets.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-02.3" as const;
+export const ENGINE4_REVISION = "2026-12-03.1" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -59,6 +60,7 @@ export interface Engine4Input {
   calibration: SourceCalibration[];
   inputRevision: string;
   wholesaleGuidance?: WholesaleGuidance[];
+  relatedMarkets?: RelatedMarketPoint[];
   contracts?: ContractEvidence[];
   surveys?: {
     record_key: string;

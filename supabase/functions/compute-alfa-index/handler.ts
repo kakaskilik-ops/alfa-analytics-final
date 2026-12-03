@@ -32,6 +32,7 @@ export async function handler(req: Request) {
         rows: 0,
         details: {
           method: ENGINE4_VERSION,
+          revision: ENGINE4_REVISION,
           cached: true,
           publicPricesWritten: 0,
         },
@@ -46,6 +47,7 @@ export async function handler(req: Request) {
       rows: Number(saved.data),
       details: {
         method: ENGINE4_VERSION,
+        revision: ENGINE4_REVISION,
         cached: false,
         experimentalMetals: report.experimentalMetals,
         commercialExperimentalMetals: report.commercialExperimentalMetals,
