@@ -55,15 +55,21 @@
     "src/services/alfaIndex.ts": "92010b15d9ae5d0772df2d6f714b90bbb950c73a3890d356a1852f8c044f8517",
     "src/services/alfaIndexReports.ts": "71b248a29b85ed79d86cb87b7bfefd4dbfbdeffc3bdaa37f7a701bb99e46e36b",
     "src/hooks/useLatestIndexReport.ts": "e5aaa7ad75190d119b71d605c318b3e1e5e001c9b70d8bdec19db9c298300116",
-    "src/App.tsx": "3995824154b8cbd24307082a187279fb737cfccec04024be2c7dbbe9bc0b2c46",
+    "src/App.tsx": "3e25e35353454e28d1cf751d9252383230673b8a0af33b5e8f8236cc016e87ac",
     "src/pages/AlfaIndexPage.tsx": "80c7dad3cb1b69734cc5b5541b010efe0a02d63f97b7411f3ac1a29b07abd389",
     "supabase/migrations/20261203133649_rare_metals_private_references.sql": "c40d806bcb51ba4ec82fe52ccef1ebd3c88d0de26ebc657a57f62acd9452da2d",
-    "supabase/migrations/20261203135239_scoped_index_input_timeout.sql": "1e8cca20f6a02ea261534a723216362eed12049988503ac98611d94b486f22de"
+    "supabase/migrations/20261203135239_scoped_index_input_timeout.sql": "1e8cca20f6a02ea261534a723216362eed12049988503ac98611d94b486f22de",
+    "supabase/migrations/20261203151054_private_index_range_statistics.sql": "825a5e67cf78382fe915365e0e67b2b83431dbeef3dcab6b9446db8b6963afa7"
   },
   "pricingInputReviewBaseline": "abf16dfcb4ecb057972f5dbb2728cbbb8cfb98aa",
   "rangeAndCatalogueReview": {
     "baselineMain": "3fb3e9036d9e3ae18bec8bb0dc85b4641e908ee2",
     "date": "2026-12-03",
     "scope": "Owner-authorized catalogue and six-column index; shared detailed card and bounded range enrichment only. Point-price algorithms, approved home, authentication and all 41 applied migration bodies unchanged. Config only adds collector-token-protected range worker."
+  },
+  "downloadReportsReview": {
+    "baselineMain": "5278f187789afc3a65c0f2a1d6bf72f383829c62",
+    "date": "2026-12-03",
+    "scope": "Owner-requested final navigation section and private client-side XLSX/PDF downloads. Only App routing/irrelevant status-banner exclusion changes; approved home, pricing algorithms, auth and 42 applied migrations untouched."
   }
 }

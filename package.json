@@ -21,10 +21,12 @@
     "test:prices": "node --experimental-strip-types scripts/test-price-evidence.mjs && node scripts/test-tax-prices.mjs && node scripts/test-private-smm.mjs && node scripts/test-owner-login.mjs && node scripts/test-private-references.mjs"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
     "@supabase/supabase-js": "^2.57.4",
     "fast-xml-parser": "^5.12.0",
     "fflate": "0.8.3",
     "lucide-react": "^0.446.0",
+    "pdf-lib": "1.17.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.15.4",
