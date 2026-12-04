@@ -1,0 +1,2293 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-03T23:48:39.736823+00:00",
+  "scope": "30 non-Indian producer candidate organizations; actual bounded robots plus one relevant public page when robots permits or404; no bypass/no live writes/no contact",
+  "requestPolicy": {
+    "maxConcurrency": 4,
+    "timeoutSeconds": 10,
+    "robotsByteCap": 65536,
+    "pageByteCap": 700000
+  },
+  "sourceCount": 30,
+  "sources": [
+    {
+      "id": "almonty",
+      "name": "Almonty Industries",
+      "country": "Canada",
+      "url": "https://almonty.com/third-quarter-2026-financial-results/",
+      "targetMetals": [
+        "W"
+      ],
+      "independenceGroup": "almonty",
+      "type": "producer",
+      "classificationNote": "Tungsten concentrate producer; APT agency references are not its independent transaction price.",
+      "checkedAt": "2026-12-03T23:48:18.651460+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://almonty.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 259,
+        "truncated": false,
+        "sha256": "17b7728e53d63a9879d7f427c9ecddf3eed11dd177e6cc539999550ce638691e",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://almonty.com/third-quarter-2026-financial-results/",
+        "contentType": "text/html; charset=utf-8",
+        "bytesRead": 700000,
+        "truncated": true,
+        "sha256": "a779daea249d89ec35bc9389d62dd27ed83f28e41a8d6ba9d3aa1d12b443172a"
+      },
+      "availability": "public_http",
+      "pageTitle": "Almonty Industries Reports Third Quarter 2026 Financial Results | Almonty Industries",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://almonty.com/third-quarter-2026-financial-results/",
+          "label": ""
+        },
+        {
+          "url": "https://press.almonty.com/live-market-announcements/",
+          "label": "Press Releases"
+        },
+        {
+          "url": "https://almonty.com/investors/estma-reports/",
+          "label": "ESTMA Reports"
+        },
+        {
+          "url": "https://almonty.com/investors/market-announcements/",
+          "label": "Press Releases"
+        },
+        {
+          "url": "https://www.facebook.com/sharer.php?u=https%3A%2F%2Falmonty.com%2Fthird-quarter-2026-financial-results%2F&t=Almonty%20Industries%20Reports%20Third%20Quarter%202026%20Financial%20Results",
+          "label": "Facebook"
+        },
+        {
+          "url": "https://twitter.com/share?text=Almonty%20Industries%20Reports%20Third%20Quarter%202026%20Financial%20Results&url=https%3A%2F%2Falmonty.com%2Fthird-quarter-2026-financial-results%2F&via=almonty_",
+          "label": "X"
+        },
+        {
+          "url": "http://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Falmonty.com%2Fthird-quarter-2026-financial-results%2F&title=Almonty%20Industries%20Reports%20Third%20Quarter%202026%20Financial%20Results",
+          "label": "LinkedIn"
+        },
+        {
+          "url": "https://almonty.com/almonty-strengthens-board-with-two-independent-directors/",
+          "label": "Almonty Strengthens Board with Two Independent Directors and Announces Intention to Pursue a Secondary Listing on the Korean Exchange"
+        },
+        {
+          "url": "https://almonty.com/almonty-to-host-investor-day-october-19-2026/",
+          "label": ""
+        },
+        {
+          "url": "https://almonty.com/privacy-policy/",
+          "label": "Privacy Policy"
+        },
+        {
+          "url": "https://almonty.com/privacy-policy/#sms",
+          "label": "SMS Terms"
+        }
+      ],
+      "dateEvidence": [
+        "November 12, 2026",
+        "September 30, 2026",
+        "December 31, 2026",
+        "October 19, 2026"
+      ],
+      "priceTermCandidateSnippets": [
+        "ced a share repurchase program for up to 14.4 million common shares, for an aggregate purchase price of up to US$300 million, over a 36-month period. During the third quarter, the Company repurchased and cancelled 2,914,739 common shares at a weighted average price of US$16.58 per share and, s",
+        "e third quarter, the Company repurchased and cancelled 2,914,739 common shares at a weighted average price of US$16.58 per share and, subsequent to quarter end, repurchased and cancelled an additional 703,053 common shares. Management Commentary Lewis Black, Chairman, President & CEO, commente",
+        "n by the significant appreciation in the price of tungsten APT, with the European APT average price rising to US$2,800 per MTU during the third quarter of 2026 from US$615 per MTU in the third quarter of 2025. Income from mining operations in the third quarter of 2026 was $26.0 million, or 62.",
+        "ten APT, with the European APT average price rising to US$2,800 per MTU during the third quarter of 2026 from US$615 per MTU in the third quarter of 2025. Income from mining operations in the third quarter of 2026 was $26.0 million, or 62.0% of revenue, as compared to $1.3 million, or 14.4% of",
+        "ion, as compared to $268.4 million as of December 31, 2025. The increase primarily reflects gross proceeds of US$800 million from the convertible senior notes offering completed in June 2026, together with cash flow from operations, partially offset by investment in mining assets, the repaymen",
+        "Subsequent to quarter end, the Korean government initiated the process to release an agreed KRW10bn subsidy (~US$7.5m) to Almonty. Facebook X LinkedIn ← previous article next article → Follows Facebook 2.9k Followers LinkedIn 4k Followers X 1.2k Followers Receive Email Alerts Name (Required) F",
+        "ments will prove to be accurate and even if events or results described in the forward-looking statements are realized or substantially realized, there can be no assurance that they will have the expected consequences to, or effects on, Almonty. Accordingly, readers should not place undue reliance"
+      ],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "historical_APT_benchmark_report_not_independent_transaction",
+      "limitation": "Tungsten concentrate producer; APT agency references are not its independent transaction price. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "eqr",
+      "name": "EQ Resources",
+      "country": "Australia",
+      "url": "https://www.eqresources.com.au/",
+      "targetMetals": [
+        "W"
+      ],
+      "independenceGroup": "eq-resources",
+      "type": "producer",
+      "classificationNote": "Tungsten concentrate; USD/mtu concentrate cannot automatically become pure W price.",
+      "checkedAt": "2026-12-03T23:48:18.652391+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://eqresources.com.au/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 608,
+        "truncated": false,
+        "sha256": "da87f9c00bdab355297da1114362bfea3ca8c0e0201e8008190e4b39d74595a2",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://eqresources.com.au/",
+        "contentType": "text/html; charset=utf-8",
+        "bytesRead": 104161,
+        "truncated": false,
+        "sha256": "79a30ade5e2d6302ee0ea44f88375d02d80d68cb1bc93164b0113834930c58ef"
+      },
+      "availability": "public_http",
+      "pageTitle": "EQ Resources (ASX:EQR) | Global Tungsten Producer",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.eqresources.com.au/announcements",
+          "label": "ASX Announcements"
+        },
+        {
+          "url": "https://www.eqresources.com.au/agm",
+          "label": "2026 AGM"
+        },
+        {
+          "url": "https://www.eqresources.com.au/financial-reports",
+          "label": "Company Reports"
+        },
+        {
+          "url": "https://www.eqresources.com.au/technical-reports",
+          "label": "Technical Reports"
+        },
+        {
+          "url": "https://www.eqresources.com.au/analyst-reports",
+          "label": "Analyst Coverage"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Tungsten concentrate; USD/mtu concentrate cannot automatically become pure W price. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "sherritt",
+      "name": "Sherritt International",
+      "country": "Canada",
+      "url": "https://sherritt.com/sherritt-reports-third-quarter-2026-results/",
+      "targetMetals": [
+        "Co"
+      ],
+      "independenceGroup": "sherritt-moa-jv",
+      "type": "producer",
+      "classificationNote": "Cobalt quarterly realized sales need quarter and volume preserved.",
+      "checkedAt": "2026-12-03T23:48:18.691277+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://sherritt.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 170,
+        "truncated": false,
+        "sha256": "db5865294e2d916de825d9e9e3381a8f526f8a0bd7b40c288bd873dd11fddaa0",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://sherritt.com/sherritt-reports-third-quarter-2026-results/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 700000,
+        "truncated": true,
+        "sha256": "ccddd1238b86788ae76477d0c703c28e59bbc10fe8473cd563acf48540c9f127"
+      },
+      "availability": "public_http",
+      "pageTitle": "Sherritt Reports Third Quarter 2026 Results - sherritt",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://sherritt.com/sherritt-reports-third-quarter-2026-results/#content",
+          "label": "Skip to content"
+        },
+        {
+          "url": "https://sherritt.com/sherritt-reports-third-quarter-2026-results/#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6Ijk4IiwidG9nZ2xlIjpmYWxzZX0%3D",
+          "label": ""
+        },
+        {
+          "url": "https://sherritt.com/investors/financial-and-corporate-reports/",
+          "label": "Financial and Corporate Reports"
+        },
+        {
+          "url": "https://cts.businesswire.com/ct/CT?id=smartlink&url=http%3A%2F%2Fwww.sherritt.com&esheet=54640000&newsitemid=20261111543129&lan=en-US&anchor=www.sherritt.com&index=1&md5=ccce2dbdc2c452f7ac60a75064944146",
+          "label": "www.sherritt.com"
+        },
+        {
+          "url": "https://cts.businesswire.com/ct/CT?id=smartlink&url=http%3A%2F%2Fwww.sedarplus.ca&esheet=54640000&newsitemid=20261111543129&lan=en-US&anchor=www.sedarplus.ca&index=2&md5=3492a3190d880cd514ba2ca48bd674ea",
+          "label": "www.sedarplus.ca"
+        },
+        {
+          "url": "https://cts.businesswire.com/ct/CT?id=smartlink&url=http%3A%2F%2Fwww.sedarplus.ca&esheet=54640000&newsitemid=20261111543129&lan=en-US&anchor=www.sedarplus.ca&index=3&md5=bd6a962f135fe136ed0c478c9b52e51b",
+          "label": "www.sedarplus.ca"
+        }
+      ],
+      "dateEvidence": [
+        "September 30, 2026",
+        "October 19, 2026",
+        "November 16, 2026",
+        "November 13, 2026",
+        "October 30, 2026",
+        "September 23, 2026",
+        "September 30 2026"
+      ],
+      "priceTermCandidateSnippets": [
+        "(US$ per pound) Nickel $ 7.52 $ 6.81 10 % $ 7.86 $ 6.92 14 % Cobalt 26.04 17.17 52 % 26.17 15.86 65 % AVERAGE-REALIZED PRICE (2) (CAD) Nickel ($ per pound) $ 11.25 $ 9.42 19 % $ 10.95 $ 9.67 13 % Cobalt ($ per pound) 35.30 18.52 91 % 33.56 16.23 107 % Fertilizer ($ per tonne) 573.14 517.25 11 % 61",
+        "2 million compared to $14.5 million in the prior year period primarily due to higher sales volume and average-realized price (1) . Sales volume of 38,847 tonnes was 39% higher as customers purchased fall product earlier compared to the prior year period when sales were 27,948 tonnes. The average-r",
+        "s purchased fall product earlier compared to the prior year period when sales were 27,948 tonnes. The average-realized price (1) of fertilizers of $573.14/tonne was 11% higher compared to the prior year period. The Fort Site continues to produce ammonia fertilizer and sulphuric acid for sale. Prod",
+        "f mining, processing and refining activities in late Q2 2026, compared to the prior year period. NDCC (1) was US$56.68/lb compared to US$6.67/lb in the prior year period. Spending on capital (1) Sustaining spending on capital was $0.2 million compared to $4.9 million and spending on capital re",
+        " refining activities in late Q2 2026, compared to the prior year period. NDCC (1) was US$56.68/lb compared to US$6.67/lb in the prior year period. Spending on capital (1) Sustaining spending on capital was $0.2 million compared to $4.9 million and spending on capital related to the tailings fa",
+        ".8 4.0 (80 %) 36.2 20.0 81 % PRODUCTION AND SALES Electricity (GWh (2) ) 169 243 (30 %) 585 589 (1 %) AVERAGE-REALIZED PRICE (1) Electricity ($/MWh (2) ) $ 53.14 $ 52.33 2 % $ 52.58 $ 53.04 (1 %) UNIT OPERATING COSTS (1) Electricity ($/MWh) $ 14.43 $ 12.23 18 % $ 14.90 $ 23.27 (36 %) SPENDING ON C",
+        "revenue, adjusted earnings before interest, taxes, depreciation and amortization (“adjusted EBITDA”), average-realized price, unit operating cost/net direct cash cost (NDCC), adjusted net earnings/loss from continuing operations, adjusted net earnings/loss from continuing operations per share, spe"
+      ],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "historical_numeric_producer_report_requires_spec_rights_review",
+      "limitation": "Cobalt quarterly realized sales need quarter and volume preserved. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "molymet",
+      "name": "Molymet",
+      "country": "Chile",
+      "url": "https://molymet.cl/",
+      "targetMetals": [
+        "Mo"
+      ],
+      "independenceGroup": "molymet",
+      "type": "producer",
+      "classificationNote": "Molybdenum products; oxide/ferroalloy/pure metal must be separated.",
+      "checkedAt": "2026-12-03T23:48:18.693297+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://molymet.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 65536,
+        "truncated": true,
+        "sha256": "becf81349cd9cecdd6582972f3efd265154b990eebc18bbface1bdd700d887d8"
+      },
+      "availability": "robots_invalid_html_review",
+      "researchOutcome": "robots_invalid_html_review",
+      "limitation": "Molybdenum products; oxide/ferroalloy/pure metal must be separated. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "amerigo",
+      "name": "Amerigo Resources",
+      "country": "Canada/Chile",
+      "url": "https://www.amerigoresources.com/",
+      "targetMetals": [
+        "Cu",
+        "Mo"
+      ],
+      "independenceGroup": "amerigo-mvc",
+      "type": "producer",
+      "classificationNote": "Mine byproduct realizations generally concentrate basis, not pure metal.",
+      "checkedAt": "2026-12-03T23:48:19.623054+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://amerigoresources.com//robots.txt",
+        "contentType": "text/plain; charset=UTF-8",
+        "bytesRead": 5366,
+        "truncated": false,
+        "sha256": "54e09a30e13fdaac38a12c3e0d5455e75cd273b1eeadae672eb34bac0300ce3f",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://amerigoresources.com//",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 59976,
+        "truncated": false,
+        "sha256": "b7607362a3bde577ec14e93bff34aac5c26a6a0dd54a23b00a5cfb75b53061a8"
+      },
+      "availability": "public_http",
+      "pageTitle": "Amerigo Resources Ltd.",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.termsfeed.com/",
+          "label": "TermsFeed"
+        },
+        {
+          "url": "https://www.amerigoresources.com/_resources/presentations/corporate-presentation.pdf?v=0.383",
+          "label": "Presentation"
+        },
+        {
+          "url": "https://www.amerigoresources.com/_resources/presentations/CRS-Deck-2025.pdf?v=0.383",
+          "label": "CRS Deck"
+        },
+        {
+          "url": "https://www.amerigoresources.com/_resources/presentations/factsheet.pdf?v=0.383",
+          "label": "Factsheet"
+        },
+        {
+          "url": "https://www.amerigoresources.com/operations/technical_report/",
+          "label": "Technical Report"
+        },
+        {
+          "url": "https://www.amerigoresources.com/compliance/financials_reports/",
+          "label": "Filings"
+        },
+        {
+          "url": "https://www.amerigoresources.com/compliance/modern-slavery-report/",
+          "label": "Modern Slavery Report"
+        },
+        {
+          "url": "https://www.amerigoresources.com/investors/news/amerigo-renews-normal-course-issuer-bid-ncib-20261130",
+          "label": "Amerigo Renews Normal Course Issuer Bid (\"NCIB\")"
+        },
+        {
+          "url": "https://www.amerigoresources.com/investors/news/amerigo-announces-q32026-net-income-of-227-million-and-declares-cdn004-quarterly-dividend",
+          "label": "Amerigo Announces Q3-2026 Net Income of $22.7 Million and Declares Cdn$0.04 Quarterly Dividend"
+        },
+        {
+          "url": "https://www.amerigoresources.com/legal_notice/",
+          "label": "Legal"
+        }
+      ],
+      "dateEvidence": [
+        "30.11.2026",
+        "28.10.2026",
+        "20.10.2026"
+      ],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Mine byproduct realizations generally concentrate basis, not pure metal. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "minsur",
+      "name": "Minsur",
+      "country": "Peru",
+      "url": "https://www.minsur.com/",
+      "targetMetals": [
+        "Sn"
+      ],
+      "independenceGroup": "minsur-breca",
+      "type": "producer",
+      "classificationNote": "Primary tin producer; distinguish refined tin from consolidated sales revenue.",
+      "checkedAt": "2026-12-03T23:48:19.741707+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.minsur.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 14657,
+        "truncated": false,
+        "sha256": "14ea260b5284b61446355817cbee6b74f4319ce5713a7d5b46a6a600669d3d8f"
+      },
+      "availability": "robots_invalid_html_review",
+      "researchOutcome": "robots_invalid_html_review",
+      "limitation": "Primary tin producer; distinguish refined tin from consolidated sales revenue. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "msc",
+      "name": "Malaysia Smelting Corporation",
+      "country": "Malaysia",
+      "url": "https://www.msmelt.com/",
+      "targetMetals": [
+        "Sn"
+      ],
+      "independenceGroup": "msc-malaysia",
+      "type": "producer",
+      "classificationNote": "Primary tin smelter; revenues/tonnage require matched product and period.",
+      "checkedAt": "2026-12-03T23:48:19.911928+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.msmelt.com/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 23,
+        "truncated": false,
+        "sha256": "3a125e84a637dc3f5442bb6949fa200056f37db4627b4c2a3addc55bbb89b703",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.msmelt.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 4547,
+        "truncated": false,
+        "sha256": "83c61fd628143d2945c2041e323b74a8d6bb3fab449f34c93f9d6d011ab3f8e4"
+      },
+      "availability": "public_http",
+      "pageTitle": "Malaysia Smelting Corporation Berhad",
+      "documentAndTermsLinks": [],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Primary tin smelter; revenues/tonnage require matched product and period. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "timah",
+      "name": "PT Timah",
+      "country": "Indonesia",
+      "url": "https://timah.com/",
+      "targetMetals": [
+        "Sn"
+      ],
+      "independenceGroup": "pt-timah-mind-id",
+      "type": "producer",
+      "classificationNote": "Refined tin producer; published realized sale price potentially quarterly.",
+      "checkedAt": "2026-12-03T23:48:20.106074+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 500,
+        "error": "http_500"
+      },
+      "availability": "robots_transport_or_denied_stop",
+      "researchOutcome": "robots_transport_or_denied_stop",
+      "limitation": "Refined tin producer; published realized sale price potentially quarterly. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "penoles",
+      "name": "Industrias Penoles",
+      "country": "Mexico",
+      "url": "https://www.penoles.com.mx/",
+      "targetMetals": [
+        "Zn",
+        "Cu"
+      ],
+      "independenceGroup": "penoles-bal",
+      "type": "producer",
+      "classificationNote": "Primary zinc smelter; financial filings may contain realized prices.",
+      "checkedAt": "2026-12-03T23:48:20.988134+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.penoles.com.mx/robots.txt",
+        "contentType": "text/plain; charset=UTF-8",
+        "bytesRead": 71,
+        "truncated": false,
+        "sha256": "2f4eefb31e6ce78826c82f12288c33d78c8c037dd0b05ce33ec11e267225dbe5",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.penoles.com.mx/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 50344,
+        "truncated": false,
+        "sha256": "3481086937c47803ad3c79136f0b91d51256d5eb8c17dff975d82f159327b99f"
+      },
+      "availability": "public_http",
+      "pageTitle": "Industrias Peñoles | Inicio",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.penoles.com.mx/inversionistas/reportes-y-presentaciones/",
+          "label": "Reportes y Presentaciones"
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/reportes/BMV/trimestral/IPSAB_BMV_3T2026_USD.pdf",
+          "label": "30 Octubre, 2026 Reporte BMV 3T 2026"
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/reportes/BMV/informe/Informe_Director_3T26.pdf",
+          "label": "30 Octubre, 2026 Informe del Director 3T 2026"
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/reportes/Anuales/Pen_IA25-ESP.pdf",
+          "label": "27 abril 2026 Informe Anual 2025"
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/reportes/Anuales/Desarrollo Sustentable/PEN_IDS25-ESP.pdf",
+          "label": "12 Mayo 2026 Informe de Desarrollo Sostenible 2025"
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/inversionistas/comunicados/eventos-relevantes/2026/Evento_relevante_Renuncia_Consejero_Propietario-3ago26.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/inversionistas/comunicados/eventos-relevantes/2026/Aviso_extemporaneidad_info_2Q26.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/inversionistas/comunicados/aviso-a-los-accionistas/IPSAB_Aviso_Accionistas_Penoles_05mayo_2026.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/Nuestro-grupo/Gobierno-Corporativo/Documentacion-Asamblea/Cuadernillo_2026.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/inversionistas/comunicados/aviso-a-los-accionistas/IPSAB_Aviso_Accionistas_Penoles_27abril2026.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://www.penoles.com.mx/assets/files/inversionistas/comunicados/eventos-relevantes/2026/Cambio_Auditor_Externo_06Mar2026.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://www.penoles.com.mx/globales/aviso-legal.html",
+          "label": "Aviso Legal"
+        }
+      ],
+      "dateEvidence": [
+        "03/08/2026",
+        "30/07/2026",
+        "05/05/2026",
+        "27/04/2026",
+        "07/04/2026",
+        "06/03/2026"
+      ],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Primary zinc smelter; financial filings may contain realized prices. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "nexa",
+      "name": "Nexa Resources",
+      "country": "Luxembourg/Brazil/Peru",
+      "url": "https://www.nexaresources.com/",
+      "targetMetals": [
+        "Zn",
+        "Cu"
+      ],
+      "independenceGroup": "nexa-votorantim",
+      "type": "producer",
+      "classificationNote": "Mine/smelter observations must retain separate payability/treatment basis.",
+      "checkedAt": "2026-12-03T23:48:21.598397+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.nexaresources.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 179,
+        "truncated": false,
+        "sha256": "4cfd8521b7d74a4b0d7e24b9805ad86f76e86d31e0b1671a5eeb96720ca3d6ff",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.nexaresources.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 68093,
+        "truncated": false,
+        "sha256": "bf78a07ee1c3b83cdad12318cf0074e626147cd9f0c8364439b3ed11cdc418d8"
+      },
+      "availability": "public_http",
+      "pageTitle": "Home",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.nexaresources.com/wp-content/uploads/2025/04/RA_Nexa_2024.pdf",
+          "label": "Acesse o relatório completo"
+        },
+        {
+          "url": "https://www.nexaresources.com/nexa-reporta-ebitda-ajustado-de-us301-milhoes-no-3t26-utilizacao-da-planta-de-aripuana-atinge-90-em-setembro/",
+          "label": ""
+        },
+        {
+          "url": "https://www.nexaresources.com/nexa-reporta-lucro-liquido-de-us98-milhoes-e-ebitda-ajustado-de-us286-milhoes-no-2t26/",
+          "label": ""
+        },
+        {
+          "url": "https://www.nexaresources.com/nexa-reporta-lucro-liquido-de-us118-milhoes-no-1t26-aripuana-alcanca-novo-recorde-trimestral-de-producao-de-zinco/",
+          "label": ""
+        },
+        {
+          "url": "https://www.nexaresources.com/noticias/?assunto=/resultados/",
+          "label": "Resultados"
+        },
+        {
+          "url": "https://www.nexaresources.com/nexa-resources-reporta-ebitda-ajustado-de-us772-milhoes-e-lucro-liquido-de-us223-milhoes-em-2025/",
+          "label": ""
+        },
+        {
+          "url": "https://www.nexaresources.com/nexa-resources-reporta-solidos-resultados-com-lucro-liquido-de-us100-milhoes-no-3t25/",
+          "label": ""
+        }
+      ],
+      "dateEvidence": [
+        "29/10/2026",
+        "21/08/2026",
+        "05/08/2026",
+        "06/05/2026",
+        "27/02/2026"
+      ],
+      "priceTermCandidateSnippets": [
+        "ectos ambientais, sociais e de governança Saiba mais Confira nossos destaques Nexa Reporta EBITDA Ajustado de US$301 Milhões no 3T26; Utilização da Planta de Aripuanã Atinge 90% em Setembro Negócios 29/10/2026 Nexa desenvolve solução inovadora de capacete de segurança para diferentes tipos de ",
+        "ra de capacete de segurança para diferentes tipos de cabelo Inovação 21/08/2026 Nexa Reporta Lucro Líquido de US$98 Milhões e EBITDA Ajustado de US$286 Milhões no 2T26 Negócios 05/08/2026 Nexa Reporta Lucro Líquido de US$118 Milhões no 1T26; Aripuanã Alcança Novo Recorde Trimestral de Produção",
+        "ferentes tipos de cabelo Inovação 21/08/2026 Nexa Reporta Lucro Líquido de US$98 Milhões e EBITDA Ajustado de US$286 Milhões no 2T26 Negócios 05/08/2026 Nexa Reporta Lucro Líquido de US$118 Milhões no 1T26; Aripuanã Alcança Novo Recorde Trimestral de Produção de Zinco Resultados 06/05/2026 Nex",
+        "e US$98 Milhões e EBITDA Ajustado de US$286 Milhões no 2T26 Negócios 05/08/2026 Nexa Reporta Lucro Líquido de US$118 Milhões no 1T26; Aripuanã Alcança Novo Recorde Trimestral de Produção de Zinco Resultados 06/05/2026 Nexa Resources Reporta EBITDA Ajustado de US$772 Milhões e Lucro Líquido de ",
+        " Novo Recorde Trimestral de Produção de Zinco Resultados 06/05/2026 Nexa Resources Reporta EBITDA Ajustado de US$772 Milhões e Lucro Líquido de US$223 Milhões em 2025 Resultados 27/02/2026 Nexa Resources Reporta Sólidos Resultados com Lucro Líquido de US$100 Milhões no 3T25 Sem categoria 30/10",
+        "ão de Zinco Resultados 06/05/2026 Nexa Resources Reporta EBITDA Ajustado de US$772 Milhões e Lucro Líquido de US$223 Milhões em 2025 Resultados 27/02/2026 Nexa Resources Reporta Sólidos Resultados com Lucro Líquido de US$100 Milhões no 3T25 Sem categoria 30/10/2025 Confira nossos destaques Nex",
+        "e US$223 Milhões em 2025 Resultados 27/02/2026 Nexa Resources Reporta Sólidos Resultados com Lucro Líquido de US$100 Milhões no 3T25 Sem categoria 30/10/2025 Confira nossos destaques Nexa Reporta EBITDA Ajustado de US$301 Milhões no 3T26; Utilização da Planta de Aripuanã Atinge 90% em Setembro"
+      ],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Mine/smelter observations must retain separate payability/treatment basis. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "codelco",
+      "name": "Codelco",
+      "country": "Chile",
+      "url": "https://www.codelco.com/",
+      "targetMetals": [
+        "Cu",
+        "Mo"
+      ],
+      "independenceGroup": "codelco-chile",
+      "type": "producer",
+      "classificationNote": "Public procurement and producer reports; Mo oxide vs pure Mo differs.",
+      "checkedAt": "2026-12-03T23:48:21.600451+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 403,
+        "error": "http_403"
+      },
+      "availability": "robots_transport_or_denied_stop",
+      "researchOutcome": "robots_transport_or_denied_stop",
+      "limitation": "Public procurement and producer reports; Mo oxide vs pure Mo differs. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "teck",
+      "name": "Teck Resources",
+      "country": "Canada",
+      "url": "https://www.teck.com/",
+      "targetMetals": [
+        "Cu",
+        "Zn",
+        "Mo"
+      ],
+      "independenceGroup": "teck",
+      "type": "producer",
+      "classificationNote": "Quarterly realized prices may be concentrate or smelter product dependent.",
+      "checkedAt": "2026-12-03T23:48:21.806021+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 404,
+        "error": "http_404",
+        "review": "not_found_or_other_4xx_does_not_grant_reuse_rights"
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.teck.com/",
+        "contentType": "text/html;charset=UTF-8",
+        "bytesRead": 393009,
+        "truncated": false,
+        "sha256": "0a90d5b3b558b090f2311263fe387555d230a195db71c4b2706e1d5ab0ea096b"
+      },
+      "availability": "public_http",
+      "pageTitle": "Teck Resources Limited",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.teck.com/sustainability/approach-to-responsibility/sustainability-report-and-disclosure-portal/",
+          "label": "Sustainability Report and Disclosure Portal"
+        },
+        {
+          "url": "https://www.teck.com/investors/financial-reports/",
+          "label": "Financial Reports"
+        },
+        {
+          "url": "https://www.teck.com/investors/share-price/",
+          "label": "Share Price"
+        },
+        {
+          "url": "https://www.teck.com/documents-and-reports/",
+          "label": "Documents and Reports"
+        },
+        {
+          "url": "https://www.teck.com/news/stories/2026/",
+          "label": "2026"
+        },
+        {
+          "url": "https://www.teck.com/sustainability/approach-to-responsibility/sustainability-report-and-disclosure-portal/sustainability-reports-archive/",
+          "label": "Sustainability Reports Archive"
+        },
+        {
+          "url": "https://www.teck.com/sustainability/approach-to-responsibility/sustainability-report-and-disclosure-portal/glossary/",
+          "label": "Glossary"
+        },
+        {
+          "url": "https://www.teck.com/sustainability/approach-to-responsibility/sustainability-report-and-disclosure-portal/ESG-ratings-and-rankings/",
+          "label": "ESG Ratings and Rankings"
+        },
+        {
+          "url": "https://www.teck.com/news/events/q3-2026-conference-call",
+          "label": "Read more"
+        },
+        {
+          "url": "https://www.teck.com/news/news-releases/2026/teck-reports-unaudited-third-quarter-results-for-2026",
+          "label": "Read more"
+        },
+        {
+          "url": "https://www.teck.com/news/news-releases/2026/teck-reports-2025-sustainability-performance",
+          "label": "Read more"
+        },
+        {
+          "url": "https://www.teck.com/news/news-releases/2025/teck-announces-construction-of-highland-valley-copper-mine-life-extension-to-proceed",
+          "label": "Read more"
+        },
+        {
+          "url": "http://www.teck.com/news/news-releases/2026/teck-releases-north-america-truth-and-reconciliation-action-plan",
+          "label": "Teck Releases North America Truth and Reconciliation Action Plan"
+        },
+        {
+          "url": "https://www.teck.com/media/26-27-TR.pdf",
+          "label": "26-27-TR.pdf"
+        },
+        {
+          "url": "http://www.teck.com/news/news-releases/2026/teck-announces-dividend-en_ca-e407fac4",
+          "label": "Teck Announces Dividend"
+        },
+        {
+          "url": "https://www.teck.com/media/26-26-TR.pdf",
+          "label": "26-26-TR.pdf"
+        },
+        {
+          "url": "http://www.teck.com/news/news-releases/2026/teck-reports-unaudited-third-quarter-results-for-2026",
+          "label": "Teck Reports Unaudited Third Quarter Results for 2026"
+        },
+        {
+          "url": "https://www.teck.com/media/2026-Q3-Teck.pdf",
+          "label": "Q3 2026 Financial Report"
+        },
+        {
+          "url": "http://www.teck.com/media/Teck Investor Presentation 120126.pdf",
+          "label": "Investor Presentation"
+        },
+        {
+          "url": "https://www.teck.com/media/Teck Investor Presentation 120126.pdf",
+          "label": "Teck Investor Presentation 120126.pdf"
+        },
+        {
+          "url": "http://www.teck.com/news/events/q3-2026-conference-call",
+          "label": "Q3 2026 Conference Call"
+        },
+        {
+          "url": "https://www.teck.com/media/Teck-Q3-2026-Presentation.pdf",
+          "label": "Q3 2026 Presentation"
+        },
+        {
+          "url": "https://www.teck.com/media/Q3-2026-Presentation-Appendix.pdf",
+          "label": "Q3 2026 Presentation Appendix"
+        },
+        {
+          "url": "https://www.teck.com/media/Q3-2026-Financial-Report-Call-Audio.mp3",
+          "label": "Q3 2026 Audio"
+        },
+        {
+          "url": "https://www.teck.com/media/Q3-2026-Conference-Transcript.pdf",
+          "label": "Q3 2026 Call Transcript"
+        },
+        {
+          "url": "http://www.teck.com/news/events/q2-2026-conference-call",
+          "label": "Q2 2026 Conference Call"
+        },
+        {
+          "url": "https://www.teck.com/media/Teck-Q2-2026-Presentation.pdf",
+          "label": "Q2 2026 Presentation"
+        },
+        {
+          "url": "https://www.teck.com/media/Teck-Q2-2026-Unaudited-Results.pdf",
+          "label": "Q2 2026 Financial Report"
+        }
+      ],
+      "dateEvidence": [
+        "December 03, 2026",
+        "November 05, 2026",
+        "October 29, 2026",
+        "October 28, 2026",
+        "December 01, 2026"
+      ],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Quarterly realized prices may be concentrate or smelter product dependent. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "capstone",
+      "name": "Capstone Copper",
+      "country": "Canada/Chile",
+      "url": "https://capstonecopper.com/",
+      "targetMetals": [
+        "Cu"
+      ],
+      "independenceGroup": "capstone-copper",
+      "type": "producer",
+      "classificationNote": "Mine financial results are historical realized series, not current offer.",
+      "checkedAt": "2026-12-03T23:48:21.840497+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://capstonecopper.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 270,
+        "truncated": false,
+        "sha256": "93a25beda2cb28ebf8feff00a0f7c6ccff8b1a113398ad7f6d87f8bb7903e96c",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://capstonecopper.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 176431,
+        "truncated": false,
+        "sha256": "bf7f695f1ded9447879828029e67361603134fda8a2c2a7e1db45f6ac7c95613"
+      },
+      "availability": "public_http",
+      "pageTitle": "Capstone Copper, Leading Copper Producer in the Americas",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://capstonecopper.com/investors/reports-and-filings/",
+          "label": "Reports and filings"
+        },
+        {
+          "url": "https://capstonecopper.com/responsibility/reporting/",
+          "label": "Reporting"
+        },
+        {
+          "url": "https://capstonecopper.com/responsibility/modern-slavery-report/",
+          "label": "Modern Slavery Report"
+        },
+        {
+          "url": "https://capstonecopper.com/news/capstone-copper-announces-exploration-results-across-chile/",
+          "label": "Capstone Copper Announces Exploration Results Across Chile"
+        },
+        {
+          "url": "https://capstonecopper.com/news/capstone-copper-reports-third-quarter-2026-results/",
+          "label": "Capstone Copper Reports Third Quarter 2026 Results"
+        },
+        {
+          "url": "https://capstonecopper.com/privacy-policy/",
+          "label": "Privacy policy"
+        }
+      ],
+      "dateEvidence": [
+        "11/30/2026",
+        "11/12/2026",
+        "10/29/2026"
+      ],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Mine financial results are historical realized series, not current offer. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "antofagasta",
+      "name": "Antofagasta",
+      "country": "UK/Chile",
+      "url": "https://www.antofagasta.co.uk/",
+      "targetMetals": [
+        "Cu",
+        "Mo"
+      ],
+      "independenceGroup": "antofagasta-antofagasta",
+      "type": "producer",
+      "classificationNote": "Molybdenum byproduct likely concentrate; preserve product form.",
+      "checkedAt": "2026-12-03T23:48:22.142834+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.antofagasta.co.uk/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 76,
+        "truncated": false,
+        "sha256": "186c25eb9fe294d1449fcf1489d7559f3133b07ed981e353fe740d6ee25ed65b",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.antofagasta.co.uk/",
+        "contentType": "text/html; charset=utf-8",
+        "bytesRead": 115861,
+        "truncated": false,
+        "sha256": "b41663b1b428ba7a55edcd6ce5ec8d9dd2ebbaed7ca04b06c4856d0910b8e730"
+      },
+      "availability": "public_http",
+      "pageTitle": "Home | Antofagasta PLC",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.antofagasta.co.uk/cookies-notice/",
+          "label": "our privacy and cookies page."
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4905/49913-antofagasta-ar25-web-ready.pdf",
+          "label": "Download PDF"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4903/antofagasta-sustainability-report-2025.pdf",
+          "label": "Download PDF"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/sustainability/sustainability-report-2025/",
+          "label": "Sustainability Report 2025"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/sustainability/sustainability-reports-and-policies/",
+          "label": "Reports and Policies"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/reports-presentations/",
+          "label": "Reports & Presentations"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/annual-report-2025/",
+          "label": "Annual Report 2025"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/annual-report-2025/letter-from-the-chairman/",
+          "label": "Letter from the Chairman"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/annual-report-2025/letter-from-the-ceo/",
+          "label": "Letter from the CEO"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/annual-report-2025/kpis/",
+          "label": "KPIs"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/annual-report-library/",
+          "label": "Annual Report Library"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/news/2026/2026-half-year-results/",
+          "label": "2026 Half Year Results"
+        },
+        {
+          "url": "https://antofagasta-2026-hy-results.open-exchange.net/",
+          "label": "View webcast"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/news/2025/2024-full-year-results/",
+          "label": "Find out more"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/news/2026/notification-of-transaction-by-antofagasta-plc-director-pdmr/",
+          "label": "Notification of Transaction by Antofagasta plc – Director / Pdmr"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/news/2026/board-changes-1/",
+          "label": "Board Changes"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/news/2026/q3-2026-production-report/",
+          "label": "Q3 2026 Production Report"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/investors/news/2026/director-change-and-changes-to-board-committees/",
+          "label": "Director Change and Changes to Board Committees"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4976/20261015_aplc26q3prodreport-oct26-vf.pdf",
+          "label": "Quarterly Production Report – Q3 2026"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4972/20260813_antofagasta-hy26-aug26-vf.pdf",
+          "label": "2026 Half Year Results"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4965/aplc-26q2-production-report.xlsx",
+          "label": "Quarterly Production Report – Q2 2026 (Operating Tables in Excel Format)"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4964/20260715_aplc26q2prodreport-jun26-vf.pdf",
+          "label": "Quarterly Production Report – Q2 2026"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4962/canada-extractive-payments-to-governments-report-2025-final.pdf",
+          "label": "(Canada extractive) Report on Payment to Governments"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4935/49913-antofagasta-ar25-web.zip",
+          "label": "ANNUAL REPORT 2025 ESEF"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4932/49913-anto-2025-nom-web.pdf",
+          "label": "2026 NOTICE OF AGM"
+        },
+        {
+          "url": "https://sr2025.antofagasta.co.uk/",
+          "label": "VIEW SUSTAINABILITY 2025 REPORT ONLINE"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4684/antofagasta-plc-climate-action-plan-2023.pdf",
+          "label": "CLIMATE ACTION PLAN"
+        },
+        {
+          "url": "https://www.antofagasta.co.uk/media/4973/antofagasta-plc-sustainability-databook-2025-v14082026.xlsx",
+          "label": "SUSTAINABILITY DATABOOK 2025"
+        }
+      ],
+      "dateEvidence": [
+        "13.11.2026",
+        "15.10.2026",
+        "13.08.2026",
+        "12.08.2026",
+        "15.07.2026",
+        "30.06.2026",
+        "03 Dec 2026",
+        "15 Oct 2026"
+      ],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Molybdenum byproduct likely concentrate; preserve product form. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "caml",
+      "name": "Central Asia Metals",
+      "country": "UK/Kazakhstan",
+      "url": "https://www.centralasiametals.com/",
+      "targetMetals": [
+        "Cu",
+        "Zn"
+      ],
+      "independenceGroup": "central-asia-metals",
+      "type": "producer",
+      "classificationNote": "Kounrad copper vs Sasa zinc concentrate product forms differ.",
+      "checkedAt": "2026-12-03T23:48:22.212553+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.centralasiametals.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 183,
+        "truncated": false,
+        "sha256": "3822efbc0da44735a8e47549afa9296f7e45e30edb977c91e77bab5cb8c28d34",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.centralasiametals.com/",
+        "contentType": "text/html; charset=utf-8",
+        "bytesRead": 171978,
+        "truncated": false,
+        "sha256": "9f74ca7f8cfcb480ec781e9eec1eefe8e02c6c2063d520743d98f5c1a52c859b"
+      },
+      "availability": "public_http",
+      "pageTitle": "Home - Central Asia Metals Plc",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.centralasiametals.com/investors/regulatory-news/",
+          "label": "Announcements"
+        },
+        {
+          "url": "https://www.centralasiametals.com/investors/share-price-information/",
+          "label": "Share Information"
+        },
+        {
+          "url": "https://www.centralasiametals.com/investors/reports-and-presentations/",
+          "label": "Reporting"
+        },
+        {
+          "url": "https://wp-caml-2023.s3.eu-west-2.amazonaws.com/media/2026/07/Modern-Slavery-Statement-May-2026.pdf",
+          "label": "Modern Slavery Act"
+        },
+        {
+          "url": "https://www.centralasiametals.com/sustainability/sustainability-reports/",
+          "label": "Reports and Ratings"
+        },
+        {
+          "url": "https://wp-caml-2023.s3.eu-west-2.amazonaws.com/media/2026/12/CAML-Resourcing-Tomorrow-2026-v2-003.pdf",
+          "label": "LATEST PRESENTATION"
+        },
+        {
+          "url": "https://wp-caml-2023.s3.eu-west-2.amazonaws.com/media/2025/12/CAML_AR25_WEB.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://wp-caml-2023.s3.eu-west-2.amazonaws.com/media/2026/04/CAML_SR25_WEB.pdf",
+          "label": ""
+        },
+        {
+          "url": "https://www.centralasiametals.com/privacy-and-cookies-policy/",
+          "label": "Privacy and Cookies Policy"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Kounrad copper vs Sasa zinc concentrate product forms differ. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "atalaya",
+      "name": "Atalaya Mining",
+      "country": "Spain/UK",
+      "url": "https://atalayamining.com/",
+      "targetMetals": [
+        "Cu"
+      ],
+      "independenceGroup": "atalaya-mining",
+      "type": "producer",
+      "classificationNote": "Copper concentrate realization, not physical cathode.",
+      "checkedAt": "2026-12-03T23:48:22.641798+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://atalayamining.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 175,
+        "truncated": false,
+        "sha256": "327f1db30d9dd3ef1c95dd0ab2a807a59af2b67faf03872efaa5fab2f3a4be2f",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://atalayamining.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 193214,
+        "truncated": false,
+        "sha256": "a6837889bd5cd41b965d22592a2248ccbd3c6923afbb7328db0d2d1b519ac37b"
+      },
+      "availability": "public_http",
+      "pageTitle": "Home - Atalaya Mining",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://atalayamining.com/investors/announcements/",
+          "label": "Announcements"
+        },
+        {
+          "url": "https://atalayamining.com/investors/financial-results/",
+          "label": "Financial Results"
+        },
+        {
+          "url": "https://atalayamining.com/disclaimer-2/",
+          "label": "Equity Offering 2026"
+        },
+        {
+          "url": "https://atalayamining.com/announcements/",
+          "label": "Read more"
+        },
+        {
+          "url": "https://wp-atalaya-mining-2022.s3.eu-west-2.amazonaws.com/media/2026/11/2026.11.12-ATYM-Q3-and-YTD-Financial-Results-vWEB.pdf",
+          "label": "12 Nov 2026 ATYM – Q3 and YTD 2026 Financial Results Presentation"
+        },
+        {
+          "url": "https://wp-atalaya-mining-2022.s3.eu-west-2.amazonaws.com/media/2026/11/2026.11.12-ATYM_RNS-Q3-and-YTD-2026-Financial-Results-vF.pdf",
+          "label": "12 Nov 2026 Q3 and YTD 2026 Financial Results"
+        },
+        {
+          "url": "https://wp-atalaya-mining-2022.s3.eu-west-2.amazonaws.com/media/2026/04/ATYM-2025-Annual-Report.pdf",
+          "label": "Annual Report 2025"
+        },
+        {
+          "url": "https://wp-atalaya-mining-2022.s3.eu-west-2.amazonaws.com/media/2026/04/ATYM-2025-Sustainability-Report.pdf",
+          "label": "Sustainability Report 2025"
+        },
+        {
+          "url": "https://atalayamining.com/privacy-notice/",
+          "label": "Privacy Notice"
+        },
+        {
+          "url": "https://wp-atalaya-mining-2022.s3.eu-west-2.amazonaws.com/media/2025/03/ATYM.14-Prevention-of-Modern-Slavery-Policy.pdf",
+          "label": "Prevention of Modern Slavery Policy"
+        },
+        {
+          "url": "https://wp-atalaya-mining-2022.s3.eu-west-2.amazonaws.com/media/2026/07/2026_ATYM.14.1-Prevention-of-Modern-Slavery-Statement_exec.pdf",
+          "label": "Prevention of Modern Slavery Statement"
+        }
+      ],
+      "dateEvidence": [
+        "12 Nov 2026"
+      ],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Copper concentrate realization, not physical cathode. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "dcx",
+      "name": "DCX Chrome",
+      "country": "France",
+      "url": "https://www.dcx-chrome.com/",
+      "targetMetals": [
+        "Cr"
+      ],
+      "independenceGroup": "dcx-chrome",
+      "type": "producer",
+      "classificationNote": "Pure chromium manufacturer; no public quote assumed.",
+      "checkedAt": "2026-12-03T23:48:22.933969+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://dcx-chrome.com/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 46,
+        "truncated": false,
+        "sha256": "e0b01618eafecd1866587e94052e902384d62fabb945d1e9eb617aecd29e696c",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://dcx-chrome.com/",
+        "contentType": "text/html",
+        "bytesRead": 52258,
+        "truncated": false,
+        "sha256": "3188d73e9db7ab1353cce3b106060e2e262d074279bc52d0fdd20dff9b0b771c"
+      },
+      "availability": "public_http",
+      "pageTitle": "DCX Chrome : Aluminothermic chromium metal specialist",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.dcx-chrome.com/public/DCX_Fiche_Technique_ChromeMetal_AirmeltGrade.pdf",
+          "label": "SPECIFICATIONS"
+        },
+        {
+          "url": "https://www.dcx-chrome.com/public/DCX_Fiche_Technique_ChromeMetal_VacuumGrade_LowNitrogen.pdf",
+          "label": "SPECIFICATIONS"
+        },
+        {
+          "url": "https://www.dcx-chrome.com/public/DCX_Fiche_Technique_ChromeMetal_DDB_HighPurityGrade.pdf",
+          "label": "SPECIFICATIONS"
+        },
+        {
+          "url": "https://www.dcx-chrome.com/public/DCX_Fiche_Technique_ChromeMetalPowder.pdf",
+          "label": "SPECIFICATIONS"
+        },
+        {
+          "url": "https://www.dcx-chrome.com/public/DCX_Fiche_Technique_ChromeNitride.pdf",
+          "label": "SPECIFICATIONS"
+        },
+        {
+          "url": "https://www.dcx-chrome.com/public/DCX_Fiche_Technique_ChromeCarbide.pdf",
+          "label": "SPECIFICATIONS"
+        },
+        {
+          "url": "https://www.dcx-chrome.com/public/DCX_Fiche_Technique_ChromeAlumina.pdf",
+          "label": "SPECIFICATIONS"
+        },
+        {
+          "url": "https://www.dcx-chrome.com/mentions-legales-en.html",
+          "label": "LEGAL NOTICE"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Pure chromium manufacturer; no public quote assumed. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "gam",
+      "name": "Global Advanced Metals",
+      "country": "USA/Australia",
+      "url": "https://globaladvancedmetals.com/",
+      "targetMetals": [
+        "Ta",
+        "Nb"
+      ],
+      "independenceGroup": "global-advanced-metals",
+      "type": "producer",
+      "classificationNote": "Tantalum powder/manufactured products are not all bulk ingot grades.",
+      "checkedAt": "2026-12-03T23:48:23.726489+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://globaladvancedmetals.com/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 816,
+        "truncated": false,
+        "sha256": "7ef9ca5668105e619daedff0fe33502daf81f63434afa6788d77effa5048c476",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://globaladvancedmetals.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 60004,
+        "truncated": false,
+        "sha256": "189f2e1f8dcbd2975b6ba17cbaf890ef37b1d52bc87932dc94c237b3fcafb1aa"
+      },
+      "availability": "public_http",
+      "pageTitle": "Global Advanced Metals",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://globaladvancedmetals.com/reports-policies-certifications/",
+          "label": "Reports, Policies & Certifications"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Tantalum powder/manufactured products are not all bulk ingot grades. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "rhenium",
+      "name": "Rhenium Alloys",
+      "country": "USA",
+      "url": "https://www.rhenium.com/",
+      "targetMetals": [
+        "W",
+        "Mo"
+      ],
+      "independenceGroup": "rhenium-alloys",
+      "type": "producer",
+      "classificationNote": "Specialty alloys/finished wire differ from bulk pure metal.",
+      "checkedAt": "2026-12-03T23:48:24.009653+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://rhenium.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 155,
+        "truncated": false,
+        "sha256": "62677bd69b087272a4628aaf455f940b9081c7c01a300d2003feb9db05d06fee",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://rhenium.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 175398,
+        "truncated": false,
+        "sha256": "2c2fa1efb6539878cec5eae43ff727fc8af5dd7a76636ba40b398c201798b67d"
+      },
+      "availability": "public_http",
+      "pageTitle": "Rhenium Alloys Refractory metals, high-temperature products",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.rhenium.com/trade-shows/",
+          "label": "2026 Trade Shows"
+        },
+        {
+          "url": "https://www.rhenium.com/wp-content/uploads/forms/EMPLOYMENT_APPLICATION_RAI.pdf",
+          "label": "Join Our Team"
+        },
+        {
+          "url": "https://www.rhenium.com/privacy-policy/",
+          "label": "Privacy Policy"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Specialty alloys/finished wire differ from bulk pure metal. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "elmet",
+      "name": "Elmet Technologies",
+      "country": "USA",
+      "url": "https://www.elmettechnologies.com/",
+      "targetMetals": [
+        "W",
+        "Mo"
+      ],
+      "independenceGroup": "elmet-technologies",
+      "type": "producer",
+      "classificationNote": "Refractory-metal producer, manufactured products vs bulk raw metal differ.",
+      "checkedAt": "2026-12-03T23:48:24.522398+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.elmettechnologies.com/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 106,
+        "truncated": false,
+        "sha256": "179fc41c2661cb6c121ddd0dff95e1ff94152ac55ada0bbde12e654221f58309",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.elmettechnologies.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 262643,
+        "truncated": false,
+        "sha256": "ed45fdb619cbac7c85a681f20ad086a9590e50cfedd08bd89ca6f450e355b3d3"
+      },
+      "availability": "public_http",
+      "pageTitle": "Elmet Technologies | Molybdenum and Tungsten Products",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.elmettechnologies.com/terms-of-service/",
+          "label": "Terms of Service"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Refractory-metal producer, manufactured products vs bulk raw metal differ. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "tharisa",
+      "name": "Tharisa",
+      "country": "Cyprus/South Africa",
+      "url": "https://www.tharisa.com/",
+      "targetMetals": [
+        "Cr"
+      ],
+      "independenceGroup": "tharisa",
+      "type": "producer",
+      "classificationNote": "Chrome ore concentrate is not chromium metal.",
+      "checkedAt": "2026-12-03T23:48:24.988662+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.tharisa.com/robots.txt",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 27085,
+        "truncated": false,
+        "sha256": "c3f501098fa8e439c540221fac9fb6c582657028ff88d124a4c6b64b9215eda5"
+      },
+      "availability": "robots_invalid_html_review",
+      "researchOutcome": "robots_invalid_html_review",
+      "limitation": "Chrome ore concentrate is not chromium metal. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "merafe",
+      "name": "Merafe Resources",
+      "country": "South Africa",
+      "url": "https://www.meraferesources.co.za/",
+      "targetMetals": [
+        "Cr"
+      ],
+      "independenceGroup": "merafe-glencore-jv",
+      "type": "producer",
+      "classificationNote": "Ferrochrome USD/lb contained Cr not pure chromium metal quote.",
+      "checkedAt": "2026-12-03T23:48:25.310386+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://meraferesources.co.za/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 276,
+        "truncated": false,
+        "sha256": "db4fd0a11d70c882b7856a9418454009b6ad4526207c8dcf2e5e8a158e6bfce6",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://meraferesources.co.za/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 33789,
+        "truncated": false,
+        "sha256": "19f157a9a072b2dae7d9c77f5727462c42ca0f270b14db78e794f29510215ab2"
+      },
+      "availability": "public_http",
+      "pageTitle": "Home | Home | Merafe Resources",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.meraferesources.co.za/search-results.php",
+          "label": ""
+        },
+        {
+          "url": "https://www.meraferesources.co.za/integrated-annual-reports.php",
+          "label": "Integrated & annual reports"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/annual-results-annual-financial-statements.php",
+          "label": "Annual results & Annual financial statements"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/interim-results.php",
+          "label": "Interim results"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/other-reports.php",
+          "label": "Other reports"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/results/interims-2026/index.php",
+          "label": "VIEW ONLINE"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/reports/ir-2025/index.php",
+          "label": "VIEW ONLINE"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/results/annuals-2025/index.php",
+          "label": "VIEW ONLINE"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/results/annuals-2021/index.php",
+          "label": "VIEW ONLINE"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/reports/ir-2023/manufactured-capital.php#mapsection",
+          "label": "Western Limb (North West Province)"
+        },
+        {
+          "url": "https://www.meraferesources.co.za/pdf/investors/policies/Website-privacy-policy-October-2021.pdf",
+          "label": "Privacy policy"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Ferrochrome USD/lb contained Cr not pure chromium metal quote. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "afarak",
+      "name": "Afarak",
+      "country": "Finland/South Africa",
+      "url": "https://www.afarak.com/",
+      "targetMetals": [
+        "Cr"
+      ],
+      "independenceGroup": "afarak",
+      "type": "producer",
+      "classificationNote": "Ferrochrome/specialtyalloys distinct from pure metal.",
+      "checkedAt": "2026-12-03T23:48:27.507704+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://www.afarak.com/robots.txt",
+        "contentType": "text/plain; charset=UTF-8",
+        "bytesRead": 872,
+        "truncated": false,
+        "sha256": "40c4b39ba3bd684ff466d24192a1f64f7aa1951ab2bb89544bfd0baf5bcdad09",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://afarak.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 108992,
+        "truncated": false,
+        "sha256": "fdaa239f2b9e59c6f1c56d6da9a581759804719c45190e69c71702d1a29dd33a"
+      },
+      "availability": "public_http",
+      "pageTitle": "Home - Afarak",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://afarak.com/investors/terms-conditions/",
+          "label": "Terms & Conditions"
+        },
+        {
+          "url": "https://afarak.com/investors/share-price-tools/",
+          "label": "Share Price Tools"
+        },
+        {
+          "url": "https://www.afarak.com/",
+          "label": "Reports & Results"
+        },
+        {
+          "url": "https://afarak.com/investors/quarterly-report/",
+          "label": "Quarterly Reports"
+        },
+        {
+          "url": "https://afarak.com/investors/annual-reports/",
+          "label": "Annual Reports"
+        },
+        {
+          "url": "https://afarak.com/wp-content/uploads/2026/08/Afarak-Group-Interim-release-H1-2026.pdf",
+          "label": "Download"
+        },
+        {
+          "url": "https://afarak.com/investors/reports-results/",
+          "label": "Learn More"
+        },
+        {
+          "url": "https://afarak.com/wp-content/uploads/2023/05/Master-Privacy-Policy-Afarak-Holdings-2.pdf",
+          "label": "Privacy Policy"
+        },
+        {
+          "url": "https://afarak.com/wp-content/uploads/2023/05/Master-Privacy-Policy-Afarak-Holdings_FI-4.pdf",
+          "label": "Yleinen Tietosuojakäytäntö"
+        },
+        {
+          "url": "https://afarak.com/privacy-policy/",
+          "label": "Cookie Policy"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Ferrochrome/specialtyalloys distinct from pure metal. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "taseko",
+      "name": "Taseko Mines",
+      "country": "Canada",
+      "url": "https://www.tasekomines.com/",
+      "targetMetals": [
+        "Cu",
+        "Mo"
+      ],
+      "independenceGroup": "taseko",
+      "type": "producer",
+      "classificationNote": "Mine copper/molybdenum realizations product/form dependent.",
+      "checkedAt": "2026-12-03T23:48:27.816474+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 404,
+        "error": "http_404",
+        "review": "not_found_or_other_4xx_does_not_grant_reuse_rights"
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.trekormetals.com/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 49267,
+        "truncated": false,
+        "sha256": "e88d4ef6c553f30570b5127ddc6e01bc7ae1a6949e537a6e16760ae4034fafa5"
+      },
+      "availability": "public_http",
+      "pageTitle": "Trekor Metals",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.termsfeed.com/",
+          "label": "TermsFeed"
+        },
+        {
+          "url": "https://www.tasekomines.com/properties/technical-reports/",
+          "label": "Technical Reports"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/earnings-reports/",
+          "label": "Earnings Reports"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/",
+          "label": "Documents and Reports"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/corporate-presentations/",
+          "label": "Corporate Presentations"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/presidents-message-to-shareholders/",
+          "label": "President’s Message to Shareholders"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/sustainability-reports/",
+          "label": "Sustainability Reports"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/xbrl-documents/",
+          "label": "XBRL Documents"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/form-f40/",
+          "label": "Form 40-F"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/technical-reports/",
+          "label": "Technical Reports"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/documents-and-reports/extractive-sector-transparency-measures-act-reports/",
+          "label": "Extractive Sector Transparency Measures Act Reports"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/agm/",
+          "label": "Beyond Taseko: 2026 AGM Materials"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/news/trekor-announces-164-million-of-adjusted-ebitda-in-third-quarter",
+          "label": "Read Release"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/news/trekor-to-release-third-quarter-2026-results",
+          "label": "November 2, 2026 Trekor to Release Third Quarter 2026 Results"
+        },
+        {
+          "url": "https://www.tasekomines.com/investors/news/trekor-announces-41-million-pounds-of-copper-production-from-gibraltar-and-florence-copper-in-the-third-quarter",
+          "label": "October 8, 2026 Trekor Announces 41 Million Pounds of Copper Production from Gibraltar and Florence Copper in the Third Quarter"
+        },
+        {
+          "url": "https://www.tasekomines.com/_resources/presentations/November-2026-Corporate-Presentation.pdf",
+          "label": "November 2026 Corporate Presentation"
+        },
+        {
+          "url": "https://www.tasekomines.com/_resources/presentations/October-2026-Corporate-Presentation.pdf",
+          "label": "October 2026 Corporate Presentation"
+        },
+        {
+          "url": "https://www.tasekomines.com/_resources/presentations/Florence-Site-Tour-October-2026.pdf",
+          "label": "October 2026 Florence Copper Site Tour Presentation"
+        },
+        {
+          "url": "https://www.tasekomines.com/trekor-talks/clearwater-times-trekor-yellowhead-copper-projects-expected-impacts-on-the-north-thompson-valley",
+          "label": "Nov 18, 2026 Clearwater Times: Trekor Yellowhead Copper Project’s expected impacts on the North Thompson Valley"
+        },
+        {
+          "url": "https://www.tasekomines.com/trekor-talks/ceo-update-trekor-achieves-record-breaking-quarter-reflecting-growing-business",
+          "label": "Nov 12, 2026 CEO Update: Trekor Achieves Record-Breaking Quarter, Reflecting Growing Business"
+        },
+        {
+          "url": "https://www.tasekomines.com/trekor-talks/yellowhead-project-a-catalyst-for-regional-prosperity-and-national-economic-growth",
+          "label": "Nov 10, 2026 Yellowhead Project: a Catalyst for Regional Prosperity and National Economic Growth"
+        },
+        {
+          "url": "https://www.tasekomines.com/privacy-policy/",
+          "label": "Privacy Policy"
+        }
+      ],
+      "dateEvidence": [
+        "November 4, 2026",
+        "November 2, 2026",
+        "October 8, 2026"
+      ],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Mine copper/molybdenum realizations product/form dependent. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "uztmk",
+      "name": "Uzbekistan Technological Metals Complex",
+      "country": "Uzbekistan",
+      "url": "https://uztmk.uz/en/products/molybdenum",
+      "targetMetals": [
+        "Mo",
+        "W"
+      ],
+      "independenceGroup": "uztmk-uzbekistan",
+      "type": "producer",
+      "classificationNote": "Industrial molybdenum/tungsten manufacturer; need dated published unit offer.",
+      "checkedAt": "2026-12-03T23:48:29.923004+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://uztmk.uz/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 69,
+        "truncated": false,
+        "sha256": "889440e8c1f972bd989ca51c2c5111fd24b190c90d0a2b1e6fc2e8523157e808",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://uztmk.uz/en/products/molybdenum",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 123438,
+        "truncated": false,
+        "sha256": "f6ee61407bc26c604c53e37fb70c1291ecad00438b850ee41954f386b78f455a"
+      },
+      "availability": "public_http",
+      "pageTitle": "Molybdenum products | TMK\n",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://uztmk.uz/assets/structure.pdf",
+          "label": "Structure"
+        },
+        {
+          "url": "https://uztmk.uz/en/products/molybdenum",
+          "label": "Public Disclosures & Reporting"
+        },
+        {
+          "url": "https://uztmk.uz/en/docs/finance",
+          "label": "International Financial Reporting Standards"
+        },
+        {
+          "url": "https://uztmk.uz/en/docs/autidor",
+          "label": "Auditor's report"
+        },
+        {
+          "url": "https://uztmk.uz/assets/procurement.pdf",
+          "label": "Procurement"
+        },
+        {
+          "url": "https://uztmk.uz/en/terms-of-use",
+          "label": "Terms of Use"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Industrial molybdenum/tungsten manufacturer; need dated published unit offer. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "asm",
+      "name": "Australian Strategic Materials",
+      "country": "Australia/South Korea",
+      "url": "https://asm-au.com/",
+      "targetMetals": [
+        "Zr",
+        "Nb"
+      ],
+      "independenceGroup": "australian-strategic-materials",
+      "type": "producer",
+      "classificationNote": "Project economics/NPV and oxide basket not current zirconium/niobium metal quote.",
+      "checkedAt": "2026-12-03T23:48:31.542195+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://asm-au.com/robots.txt",
+        "contentType": "text/plain; charset=utf-8",
+        "bytesRead": 108,
+        "truncated": false,
+        "sha256": "851e8b3fed83ddf732c25449fbb07a44d9f519df741d6ea50c9786ec1142859a",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://asm-au.com/",
+        "contentType": "text/html; charset=utf-8",
+        "bytesRead": 284407,
+        "truncated": false,
+        "sha256": "008cf62d699fe433bd4fff5c29ce82606ca4eb1514394fa53b862c440ff0d920"
+      },
+      "availability": "public_http",
+      "pageTitle": "ASM: Rare Earths. Critical Minerals. High-tech Metals.",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://asm-au.com/investors/asx-announcements/",
+          "label": "ASX Announcements"
+        },
+        {
+          "url": "https://asm-au.com/investors/company-reports/",
+          "label": "Company Reports"
+        },
+        {
+          "url": "https://wcsecure.weblink.com.au/pdf/ASM/03120459.pdf",
+          "label": "ASM Securityholders have voted in favour of the Share Scheme and Option Scheme"
+        },
+        {
+          "url": "https://wcsecure.weblink.com.au/pdf/ASM/03128616.pdf",
+          "label": "The Schemes were Implemented on 28 August 2026"
+        },
+        {
+          "url": "https://wcsecure.weblink.com.au/pdf/ASM/03129076.pdf",
+          "label": "ASM Securities were removed from ASX at the close of trading, Monday 31 August 2026."
+        },
+        {
+          "url": "https://asm-au.com/annual-financial-report-2026/",
+          "label": ""
+        },
+        {
+          "url": "https://asm-au.com/privacy/",
+          "label": "Privacy Policy"
+        },
+        {
+          "url": "https://asm-au.com/terms-and-conditions/",
+          "label": "Terms"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Project economics/NPV and oxide basket not current zirconium/niobium metal quote. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "tosoh",
+      "name": "Tosoh",
+      "country": "Japan",
+      "url": "https://www.tosoh.com/",
+      "targetMetals": [
+        "Zr"
+      ],
+      "independenceGroup": "tosoh",
+      "type": "producer",
+      "classificationNote": "Specialty zirconia/chemicals not automatically zirconium metal.",
+      "checkedAt": "2026-12-03T23:48:33.411934+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 403,
+        "error": "http_403"
+      },
+      "availability": "robots_transport_or_denied_stop",
+      "researchOutcome": "robots_transport_or_denied_stop",
+      "limitation": "Specialty zirconia/chemicals not automatically zirconium metal. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "dkkk",
+      "name": "Daiichi Kigenso Kagaku Kogyo",
+      "country": "Japan",
+      "url": "https://www.dkkk.co.jp/",
+      "targetMetals": [
+        "Zr"
+      ],
+      "independenceGroup": "daiichi-kigenso",
+      "type": "producer",
+      "classificationNote": "Zirconium chemical products not industrial metal quote.",
+      "checkedAt": "2026-12-03T23:48:33.631572+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 404,
+        "error": "http_404",
+        "review": "not_found_or_other_4xx_does_not_grant_reuse_rights"
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.dkkk.co.jp/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 33108,
+        "truncated": false,
+        "sha256": "22249302537424f04a2e4868f03e0258afa67e0f1d6a31d187a61fd69ef310e6"
+      },
+      "availability": "public_http",
+      "pageTitle": "第一稀元素化学工業株式会社―ジルコニウム化合物のトップメーカー",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://www.dkkk.co.jp/ir/mid_term.html",
+          "label": "中期経営計画"
+        },
+        {
+          "url": "https://www.dkkk.co.jp/sustainability/report.html",
+          "label": "行動指針"
+        },
+        {
+          "url": "https://www.dkkk.co.jp/sustainability/integrated_report.html",
+          "label": "統合報告書"
+        },
+        {
+          "url": "https://www.dkkk.co.jp/privacypolicy/",
+          "label": "プライバシーポリシー"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Zirconium chemical products not industrial metal quote. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "kghm",
+      "name": "KGHM Polska Miedz",
+      "country": "Poland",
+      "url": "https://kghm.com/",
+      "targetMetals": [
+        "Cu",
+        "Mo"
+      ],
+      "independenceGroup": "kghm",
+      "type": "producer",
+      "classificationNote": "Copper producer; Mo byproduct preserve form and reporting period.",
+      "checkedAt": "2026-12-03T23:48:33.951612+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 200,
+        "effectiveUrl": "https://kghm.com/robots.txt",
+        "contentType": "text/plain",
+        "bytesRead": 2005,
+        "truncated": false,
+        "sha256": "17f7b0b22f4a02e7b9d4b252bf47b78870c738d7f35dcfdb043b02470e347603",
+        "pathAllowed": true
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://kghm.com/pl",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 278595,
+        "truncated": false,
+        "sha256": "fc25031cca81a0554762e1a6c75089d08e373e56d82faee9df0c576a966b452a"
+      },
+      "availability": "public_http",
+      "pageTitle": "KGHM Polska Miedź S.A. Strona korporacyjna",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://kghm.com/pl/zrownowazony-rozwoj/inwestycja-godna-zaufania/inwestycja-dlugoterminowa",
+          "label": "Inwestycja godna zaufania"
+        },
+        {
+          "url": "https://media.kghm.com/pl/informacje-prasowe/kghm-po-trzech-kwartalach-2026-roku-dobre-wyniki-umozliwiaja-planowanie-i-realizacje-przyszlosciowych-inwestycji",
+          "label": "KGHM po trzech kwartałach 2026 Dobre wyniki umożliwiają planowanie i realizację inwestycji"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Copper producer; Mo byproduct preserve form and reporting period. No collector or licence clearance inferred from public access; no public quote admitted."
+    },
+    {
+      "id": "cronimet",
+      "name": "CRONIMET",
+      "country": "Germany",
+      "url": "https://www.cronimet.de/",
+      "targetMetals": [
+        "W",
+        "Mo",
+        "Cr",
+        "Co",
+        "Nb",
+        "Ta"
+      ],
+      "independenceGroup": "cronimet",
+      "type": "producer",
+      "classificationNote": "Alloy/recycling feedstock and scrap prices are not bulk pure-metal prices.",
+      "checkedAt": "2026-12-03T23:48:34.916883+00:00",
+      "collectorEnabled": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservations": 0,
+      "rightsStatus": "not_reviewed_no_automatic_or_redistribution_permission_inferred",
+      "robots": {
+        "status": 404,
+        "error": "http_404",
+        "review": "not_found_or_other_4xx_does_not_grant_reuse_rights"
+      },
+      "probe": {
+        "status": 200,
+        "effectiveUrl": "https://www.cronimet.de/en/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytesRead": 150489,
+        "truncated": false,
+        "sha256": "e6f95583a5ce6cc8199ede3c1f787b26f5a83cd3e51549493e9699d3910ca1cb"
+      },
+      "availability": "public_http",
+      "pageTitle": "CRONIMET Holding GmbH",
+      "documentAndTermsLinks": [
+        {
+          "url": "https://friendlycaptcha.com/de/legal/privacy-end-users/",
+          "label": "https://friendlycaptcha.com/de/legal/privacy-end-users/"
+        },
+        {
+          "url": "https://privacy.xing.com/de/datenschutzerklaerung",
+          "label": "https://privacy.xing.com/de/datenschutzerklaerung"
+        },
+        {
+          "url": "https://de.linkedin.com/legal/privacy-policy",
+          "label": "https://de.linkedin.com/legal/privacy-policy"
+        },
+        {
+          "url": "https://privacy.microsoft.com/de-de/privacystatement",
+          "label": "https://privacy.microsoft.com/de-de/privacystatement."
+        },
+        {
+          "url": "https://de.linkedin.com/legal/cookie-policy",
+          "label": "https://de.linkedin.com/legal/cookie-policy"
+        },
+        {
+          "url": "https://privacycenter.instagram.com/policy/?entry_point=ig_help_center_data_policy_redirect",
+          "label": "https://privacycenter.instagram.com/policy/?entry_point=ig_help_center_data_policy_redirect"
+        },
+        {
+          "url": "https://www.tiktok.com/legal/page/eea/privacy-policy/de-DE",
+          "label": "https://www.tiktok.com/legal/page/eea/privacy-policy/de-DE"
+        },
+        {
+          "url": "https://www.tiktok.com/legal/tiktok-website-cookies-policy?lang=de-DE",
+          "label": "https://www.tiktok.com/legal/tiktok-website-cookies-policy?lang=de-DE"
+        },
+        {
+          "url": "https://de-de.facebook.com/privacy/policy/?entry_point=data_policy_redirect&entry=0",
+          "label": "https://de-de.facebook.com/privacy/policy/?entry_point=data_policy_redirect&entry=0"
+        },
+        {
+          "url": "https://policies.google.com/privacy?hl=de",
+          "label": "https://policies.google.com/privacy?hl=de"
+        },
+        {
+          "url": "https://legal.linkedin.com/pages-joint-controller-addendum",
+          "label": "https://legal.linkedin.com/pages-joint-controller-addendum"
+        },
+        {
+          "url": "https://www.facebook.com/legal/terms/page_controller_addendum",
+          "label": "https://www.facebook.com/legal/terms/page_controller_addendum"
+        },
+        {
+          "url": "https://www.facebook.com/privacy/policy/?entry_point=facebook_page_footer",
+          "label": "https://www.facebook.com/privacy/policy/?entry_point=facebook_page_footer"
+        },
+        {
+          "url": "https://policies.google.com/privacy?hl=de&gl=de#infocollect",
+          "label": "https://policies.google.com/privacy?hl=de&gl=de#infocollect"
+        },
+        {
+          "url": "https://policies.google.com/technologies/product-privacy?hl=de&gl=de",
+          "label": "https://policies.google.com/technologies/product-privacy?hl=de&gl=de"
+        },
+        {
+          "url": "https://policies.google.com/privacy?hl=de&gl=de#infochoices",
+          "label": "https://policies.google.com/privacy?hl=de&gl=de#infochoices"
+        },
+        {
+          "url": "https://de-de.facebook.com/privacy/explanation",
+          "label": "https://de-de.facebook.com/privacy/explanation"
+        },
+        {
+          "url": "https://twitter.com/de/privacy",
+          "label": "https://twitter.com/de/privacy"
+        },
+        {
+          "url": "https://www.linkedin.com/legal/privacy-policy?trk=uno-reg-join-privacy-policy",
+          "label": "https://www.linkedin.com/legal/privacy-policy?trk=uno-reg-join-privacy-policy"
+        },
+        {
+          "url": "https://easy-feedback.com/privacy/data-protection/",
+          "label": "https://easy-feedback.com/privacy/data-protection/"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1.%20CRONIMET%20Allgemein/Supplier_Code_of_Conduct_EN.pdf",
+          "label": "Code of Coduct for suppliers"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1.%20CRONIMET%20Allgemein/Supplier_Code_of_Conduct_DE.pdf",
+          "label": "Code of Conduct für Lieferanten"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1.%20CRONIMET%20Allgemein/Supplier_Code_of_Conduct_FR.pdf",
+          "label": "Code de Conduite des fournisseurs"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1.%20CRONIMET%20Allgemein/Supplier_Code_of_Conduct_PL.pdf",
+          "label": "Code of Conduct dla dostawców"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1.%20CRONIMET%20Allgemein/Supplier_Code_of_Conduct_IT.pdf",
+          "label": "Codice di condotta per i fornitori"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1.%20CRONIMET%20Allgemein/Supplier_Code_of_Conduct_ES.pdf",
+          "label": "Código de conducta para los proveedores"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1.%20CRONIMET%20Allgemein/Supplier_Code_of_Conduct_TR.pdf",
+          "label": "Tedarikçiler için Davranış Kuralları"
+        },
+        {
+          "url": "https://www.cronimet.de/assets/templates/cronimet/images/download/agb/1 CRONIMET Allgemein/en_2026_07_general_purchase_conditions.pdf",
+          "label": "General Terms of Purchase"
+        }
+      ],
+      "dateEvidence": [],
+      "priceTermCandidateSnippets": [],
+      "currentPriceDateSpecConfirmed": false,
+      "researchOutcome": "public_producer_page_primary_document_leads_no_eligible_quote",
+      "limitation": "Alloy/recycling feedstock and scrap prices are not bulk pure-metal prices. No collector or licence clearance inferred from public access; no public quote admitted."
+    }
+  ],
+  "collectorEnabledCount": 0,
+  "newEligiblePriceObservations": 0,
+  "summary": {
+    "investigatedCandidateOrganizations": 30,
+    "actualProbeOutcomes": {
+      "public_http": 24,
+      "robots_invalid_html_review": 3,
+      "robots_transport_or_denied_stop": 3
+    },
+    "newCollectorsConnected": 0,
+    "newEligibleCurrentPricesAdmitted": 0,
+    "historicalDocumentEvidenceRecords": 2
+  },
+  "documentEvidence": [
+    {
+      "sourceId": "sherritt",
+      "documentUrl": "https://sherritt.com/sherritt-reports-third-quarter-2026-results/",
+      "publicationDate": "2026-11-13",
+      "observationPeriodStart": "2026-07-01",
+      "observationPeriodEnd": "2026-09-30",
+      "metal": "Co",
+      "product": "Finished cobalt, producer realized quarterly sales",
+      "price": 35.3,
+      "currency": "CAD",
+      "unit": "lb",
+      "salesVolumeTonnes": 4,
+      "salesVolumeBasis": "Sherritt share",
+      "referenceSeriesValue": 26.04,
+      "referenceSeriesCurrency": "USD",
+      "referenceSeriesUnit": "lb",
+      "method": "Quarterly average-realized producer price, distinct from average-reference series",
+      "gradePurity": null,
+      "taxBasis": "not_confirmed",
+      "deliveryRegionBasis": "not_confirmed",
+      "independentOfReferenceSeries": "not_validated",
+      "currentQuote": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservationAdmitted": false,
+      "caution": "Only4tonnes sold, no finished production duringquarter; do not treat as current global wholesale point. Keep realized/reference columns and quarter/year headers separate."
+    },
+    {
+      "sourceId": "almonty",
+      "documentUrl": "https://almonty.com/third-quarter-2026-financial-results/",
+      "publicationDate": "2026-11-12",
+      "observationPeriodStart": "2026-07-01",
+      "observationPeriodEnd": "2026-09-30",
+      "metal": "W",
+      "product": "European ammonium paratungstate(APT)",
+      "price": 2800,
+      "currency": "USD",
+      "unit": "mtu",
+      "method": "Reported European APT quarterly average used to explain producer revenue",
+      "independentProducerTransaction": false,
+      "gradePurity": null,
+      "taxBasis": "not_confirmed",
+      "currentQuote": false,
+      "publicRedistributionCleared": false,
+      "eligiblePriceObservationAdmitted": false,
+      "caution": "APT is not pure W. Do not equate reported agency benchmark or revenue growth to a new independent realized bulk-metal transaction. No arbitrary oxide/concentrate-to-metal uplift."
+    }
+  ]
+}

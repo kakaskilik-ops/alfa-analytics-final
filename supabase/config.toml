@@ -94,3 +94,8 @@ entrypoint = "./functions/collect-producer-prices/index.ts"
 [functions.collect-index-ranges]
 verify_jwt = false
 entrypoint = "./functions/collect-index-ranges/index.ts"
+
+# Existing database collector-token verifier authenticates this private statistics worker.
+[functions.collect-global-producer-evidence]
+verify_jwt = false
+entrypoint = "./functions/collect-global-producer-evidence/index.ts"

@@ -12,12 +12,14 @@ import type { RareEvidence } from "./rareMetalPrices.ts";
 import { evaluateMarketFactors } from "./marketFactors.ts";
 import type { WholesaleGuidance } from "./wholesaleGuidance.ts";
 import type { RelatedMarketPoint } from "./imfMarkets.ts";
+import type { CurrentMarketReference } from "./currentMarketReferences.ts";
+import type { CenterObservation } from "./dataCenter.ts";
 import {
   producerEvidenceProfiles,
   type ProducerEvidence,
 } from "./producerPrices.ts";
 export const ENGINE4_VERSION = "ALFA-ME-4.0" as const;
-export const ENGINE4_REVISION = "2026-12-03.5" as const;
+export const ENGINE4_REVISION = "2026-12-04.1" as const;
 export interface DailyReference {
   metal_id: string;
   observed_on: string;
@@ -65,12 +67,17 @@ export interface Engine4Input {
   } | null;
   calibration: SourceCalibration[];
   inputRevision: string;
+  inputSnapshotAt?: string;
+  inputSnapshotChangeId?: number;
   wholesaleGuidance?: WholesaleGuidance[];
   relatedMarkets?: RelatedMarketPoint[];
   producerEvidence?: ProducerEvidence[];
   rareReferences?: RareEvidence[];
   contracts?: ContractEvidence[];
   rangeSummaries?: RangeSummary[];
+  currentReferences?: CurrentMarketReference[];
+  extendedRareReferences?: CenterObservation[];
+  globalProducerEvidence?: CenterObservation[];
   surveys?: {
     record_key: string;
     metal_ids: string[];
@@ -722,6 +729,13 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
         m.metalId,
         asOf,
       ),
+      // Quarterly consolidated revenues are context, never a current pure-metal price.
+      globalProducerEvidence: (input.globalProducerEvidence ?? []).filter((r) =>
+        r.metalIds.includes(m.metalId) && r.isPriceInput === false &&
+        r.kind === "statistical_indicator" && r.metric === "producer_realized_unit_revenue" &&
+        r.provenance?.rightsScope === "owner_private_regulatory_numerical_statistics" &&
+        r.provenance?.admitAsPhysicalPrice === false,
+      ),
       excluded: m.excluded,
     };
   });
@@ -732,6 +746,8 @@ export function runMarketEngine4(input: Engine4Input, now = Date.now()) {
   return {
     method: ENGINE4_VERSION,
     revision: ENGINE4_REVISION,
+    inputSnapshotAt: input.inputSnapshotAt ?? null,
+    inputSnapshotChangeId: input.inputSnapshotChangeId ?? null,
     scope: "owner_experimental",
     publicPriceWrites: false,
     budgetUsd: 0,

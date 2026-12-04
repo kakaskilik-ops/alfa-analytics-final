@@ -1,0 +1,1705 @@
+{
+  "capturedAt": "2026-12-03T23:40:59.850542+00:00",
+  "projectRef": "vlfzjvwgrvyllvshwmzr",
+  "budgetRub": 0,
+  "registryMetrics": {
+    "registered": 143,
+    "connected": 17,
+    "technicallyWorking": 15,
+    "remoteConnected": 10,
+    "remoteWorking": 8,
+    "selectedPriceSourceIds": [
+      "bcrp",
+      "foundry-guidance",
+      "imf-pcps",
+      "nbs-circulation",
+      "specmetal-references"
+    ],
+    "selectedPublisherLabels": [
+      "imf_cobalt_basis_unresolved",
+      "lme-cash-via-reazn",
+      "nbs-circulation",
+      "reuters_london_reference",
+      "specmetal-undisclosed-upstream",
+      "william-rowland"
+    ],
+    "validatedCommercialEstimates": 0
+  },
+  "observationSummary": {
+    "accepted": 14854,
+    "quarantined": 1443,
+    "sourceCount": 17,
+    "allRevisions": 16297
+  },
+  "latestDeduplicatedSummary": {
+    "records": 13881,
+    "accepted": 12438,
+    "sourceCount": 17
+  },
+  "latestReport": {
+    "savedAt": "2026-12-03T18:50:17.648695+00:00",
+    "revision": "2026-12-03.5",
+    "validated": 0,
+    "priceCount": 13,
+    "calculatedAt": "2026-12-03T18:50:16.420Z"
+  },
+  "sourceHealth": [
+    {
+      "id": "bank-canada",
+      "url": "https://www.bankofcanada.ca/valet/docs",
+      "mode": "remote",
+      "name": "Bank of Canada",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Canada",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 93,
+      "category": "fx",
+      "connected": true,
+      "licenseUrl": "https://www.bankofcanada.ca/terms/",
+      "quarantined": 0,
+      "recordsSeen": 90,
+      "observations": 93,
+      "lastAttemptAt": "2026-12-03T12:35:22.082272+00:00",
+      "lastIngestedAt": "2026-12-03T12:35:23.00781+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-03T12:35:23.177761+00:00"
+    },
+    {
+      "id": "bcrp",
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/cotizaciones-internacionales",
+      "mode": "remote",
+      "name": "Banco Central de Reserva del Perú (BCRPData)",
+      "error": null,
+      "metals": [
+        "copper",
+        "zinc"
+      ],
+      "offers": 0,
+      "region": "London",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 256,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso",
+      "quarantined": 0,
+      "recordsSeen": 126,
+      "observations": 256,
+      "lastAttemptAt": "2026-12-03T14:35:07.218518+00:00",
+      "lastIngestedAt": "2026-12-03T14:35:08.400324+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "reuters_london_reference",
+      "upstreamSuccessAt": "2026-12-03T14:35:08.603834+00:00"
+    },
+    {
+      "id": "cftc-cot",
+      "url": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json",
+      "mode": "existing_pipeline",
+      "name": "CFTC",
+      "error": null,
+      "metals": [
+        "copper"
+      ],
+      "offers": 0,
+      "region": "USA",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 4,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://www.cftc.gov/WebPolicy/index.htm",
+      "quarantined": 0,
+      "recordsSeen": 4,
+      "observations": 4,
+      "lastAttemptAt": "2026-12-03T23:35:02.365557+00:00",
+      "lastIngestedAt": "2026-12-02T12:11:59.729612+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 21600,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-03T18:15:04.958428+00:00"
+    },
+    {
+      "id": "ecb",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "mode": "remote",
+      "name": "European Central Bank",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Europe",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 36,
+      "category": "fx",
+      "connected": true,
+      "licenseUrl": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+      "quarantined": 0,
+      "recordsSeen": 35,
+      "observations": 36,
+      "lastAttemptAt": "2026-12-03T12:35:23.220673+00:00",
+      "lastIngestedAt": "2026-12-03T12:35:30.543196+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "ecb",
+      "upstreamSuccessAt": "2026-12-03T12:35:30.643316+00:00"
+    },
+    {
+      "id": "eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/international-trade-in-goods/data/database",
+      "mode": "remote",
+      "name": "Eurostat Comext",
+      "error": "dc_observation_write_failed",
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Europe",
+      "rights": "approved_open",
+      "working": false,
+      "accepted": 4976,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "quarantined": 0,
+      "recordsSeen": 4976,
+      "observations": 4976,
+      "lastAttemptAt": "2026-12-03T12:35:06.604033+00:00",
+      "lastIngestedAt": "2026-12-02T19:09:09.605604+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-02T12:12:05.465133+00:00"
+    },
+    {
+      "id": "foundry-guidance",
+      "url": "https://www.foundrytradejournal.com/news/metal-prices",
+      "mode": "remote",
+      "name": "Foundry Trade Journal — selected supplier guidance",
+      "error": null,
+      "metals": [
+        "ferromolybdenum",
+        "ferrotungsten",
+        "chromium",
+        "tin"
+      ],
+      "offers": 0,
+      "region": "UK supplier; delivery destination not stated",
+      "rights": "approved_private_facts",
+      "working": true,
+      "accepted": 5,
+      "category": "producer",
+      "connected": true,
+      "licenseUrl": "https://www.foundrytradejournal.com/news/metal-prices",
+      "quarantined": 0,
+      "recordsSeen": 5,
+      "observations": 5,
+      "lastAttemptAt": "2026-12-03T23:35:08.099537+00:00",
+      "lastIngestedAt": "2026-12-02T22:47:42.858211+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "upstream_supplier_identity_in_each_record",
+      "upstreamSuccessAt": "2026-12-03T23:35:15.166086+00:00"
+    },
+    {
+      "id": "frankfurter",
+      "url": "https://frankfurter.dev/",
+      "mode": "existing_pipeline",
+      "name": "Frankfurter",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Global",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 612,
+      "category": "fx",
+      "connected": true,
+      "licenseUrl": "https://frankfurter.dev/",
+      "quarantined": 0,
+      "recordsSeen": 612,
+      "observations": 612,
+      "lastAttemptAt": "2026-12-03T23:35:02.365557+00:00",
+      "lastIngestedAt": "2026-12-03T22:35:01.820874+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "provider_lineage_requires_review",
+      "upstreamSuccessAt": "2026-12-03T23:07:01.556+00:00"
+    },
+    {
+      "id": "imf-pcps",
+      "url": "https://data.imf.org/en/datasets/IMF.RES%3APCPS",
+      "mode": "remote",
+      "name": "IMF Primary Commodity Price System — reviewed monthly references",
+      "error": "dc_csv_quote",
+      "metals": [
+        "cobalt",
+        "chromium",
+        "molybdenum",
+        "aluminum",
+        "copper",
+        "tin",
+        "zinc"
+      ],
+      "offers": 0,
+      "region": "Series-specific; no unmeasured regional conversion",
+      "rights": "approved_open",
+      "working": false,
+      "accepted": 2625,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://www.imf.org/en/about/copyright-and-terms",
+      "quarantined": 0,
+      "recordsSeen": 0,
+      "observations": 2625,
+      "lastAttemptAt": "2026-12-03T00:35:06.719334+00:00",
+      "lastIngestedAt": "2026-12-03T00:40:41.333143+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "upstream_identity_in_each_series",
+      "upstreamSuccessAt": null
+    },
+    {
+      "id": "nbs-circulation",
+      "url": "https://www.stats.gov.cn/sj/zxfb/",
+      "mode": "existing_pipeline",
+      "name": "NBS China",
+      "error": null,
+      "metals": [
+        "copper",
+        "aluminum",
+        "zinc"
+      ],
+      "offers": 0,
+      "region": "China",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 9,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+      "quarantined": 0,
+      "recordsSeen": 9,
+      "observations": 9,
+      "lastAttemptAt": "2026-12-03T23:35:02.365557+00:00",
+      "lastIngestedAt": "2026-12-02T12:11:59.729612+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "nbs-sci",
+      "upstreamSuccessAt": "2026-12-03T11:15:10.978937+00:00"
+    },
+    {
+      "id": "prozorro",
+      "url": "https://prozorro-api-docs.readthedocs.io/en/latest/",
+      "mode": "remote",
+      "name": "Ukraine Prozorro",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Ukraine",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 20,
+      "category": "tender",
+      "connected": true,
+      "licenseUrl": "https://prozorro.gov.ua/openprocurement",
+      "quarantined": 0,
+      "recordsSeen": 14,
+      "observations": 20,
+      "lastAttemptAt": "2026-12-03T23:35:16.76518+00:00",
+      "lastIngestedAt": "2026-12-03T12:35:40.417058+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 3600,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-03T23:35:23.726454+00:00"
+    },
+    {
+      "id": "specmetal-references",
+      "url": "https://specmetal.ru/mirovye-ceny/",
+      "mode": "remote",
+      "name": "СпецМеталлМастер — датированные промышленные ориентиры",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Publisher Russia; price-series region undisclosed",
+      "rights": "approved_private_facts",
+      "working": true,
+      "accepted": 5,
+      "category": "publication",
+      "connected": true,
+      "licenseUrl": "https://specmetal.ru/tipovye-usloviya-postavki/",
+      "quarantined": 0,
+      "recordsSeen": 5,
+      "observations": 5,
+      "lastAttemptAt": "2026-12-03T13:45:03.33981+00:00",
+      "lastIngestedAt": "2026-12-03T13:45:20.893297+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "specmetal-undisclosed-upstream",
+      "upstreamSuccessAt": "2026-12-03T13:45:21.399962+00:00"
+    },
+    {
+      "id": "statcan",
+      "url": "https://www.statcan.gc.ca/en/developers/wds",
+      "mode": "remote",
+      "name": "Statistics Canada",
+      "error": null,
+      "metals": [
+        "copper",
+        "zinc",
+        "aluminum",
+        "cobalt",
+        "molybdenum"
+      ],
+      "offers": 0,
+      "region": "Canada",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 156,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://www.statcan.gc.ca/en/reference/licence",
+      "quarantined": 0,
+      "recordsSeen": 156,
+      "observations": 156,
+      "lastAttemptAt": "2026-12-03T12:35:18.062274+00:00",
+      "lastIngestedAt": "2026-12-02T12:12:07.81854+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "statcan-nrcan",
+      "upstreamSuccessAt": "2026-12-03T12:35:21.965499+00:00"
+    },
+    {
+      "id": "ted",
+      "url": "https://docs.ted.europa.eu/api/latest/search.html",
+      "mode": "existing_pipeline",
+      "name": "TED EU",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Europe",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 128,
+      "category": "tender",
+      "connected": true,
+      "licenseUrl": "https://ted.europa.eu/en/legal-notice",
+      "quarantined": 1421,
+      "recordsSeen": 1549,
+      "observations": 1549,
+      "lastAttemptAt": "2026-12-03T23:35:02.365557+00:00",
+      "lastIngestedAt": "2026-12-03T23:35:02.365557+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-03T23:18:04.911505+00:00"
+    },
+    {
+      "id": "un-comtrade",
+      "url": "https://comtradeapi.un.org/",
+      "mode": "existing_pipeline",
+      "name": "UN Comtrade",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "Global",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 247,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://comtradeplus.un.org/UsageRights",
+      "quarantined": 0,
+      "recordsSeen": 247,
+      "observations": 247,
+      "lastAttemptAt": "2026-12-03T23:35:02.365557+00:00",
+      "lastIngestedAt": "2026-12-02T12:11:59.729612+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-03T22:45:04.683+00:00"
+    },
+    {
+      "id": "usaspending",
+      "url": "https://api.usaspending.gov/docs/intro-tutorial",
+      "mode": "existing_pipeline",
+      "name": "USAspending",
+      "error": null,
+      "metals": [
+        "tungsten",
+        "molybdenum",
+        "ferromolybdenum",
+        "ferrotungsten",
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum",
+        "chromium",
+        "cobalt",
+        "zirconium",
+        "niobium",
+        "tantalum"
+      ],
+      "offers": 0,
+      "region": "USA",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 50,
+      "category": "tender",
+      "connected": true,
+      "licenseUrl": "https://www.usaspending.gov/about",
+      "quarantined": 22,
+      "recordsSeen": 72,
+      "observations": 72,
+      "lastAttemptAt": "2026-12-03T23:35:02.365557+00:00",
+      "lastIngestedAt": "2026-12-02T13:28:34.68737+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-03T23:18:07.169836+00:00"
+    },
+    {
+      "id": "vedanta-producers",
+      "url": "https://browse.vedantametalbazaar.com/catalog/zinc-lead",
+      "mode": "remote",
+      "name": "HZL / BALCO-Vedanta — official primary-metal circulars",
+      "error": null,
+      "metals": [
+        "zinc",
+        "aluminum"
+      ],
+      "offers": 4,
+      "region": "India; individual producer/grade/delivery profiles, not global averages",
+      "rights": "approved_private_facts",
+      "working": true,
+      "accepted": 4,
+      "category": "producer",
+      "connected": true,
+      "licenseUrl": "https://www.hzlindia.com/disclaimer",
+      "quarantined": 0,
+      "recordsSeen": 4,
+      "observations": 4,
+      "lastAttemptAt": "2026-12-03T08:52:58.859542+00:00",
+      "lastIngestedAt": "2026-12-03T08:53:07.539109+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": "vedanta-group",
+      "upstreamSuccessAt": "2026-12-03T08:53:08.209371+00:00"
+    },
+    {
+      "id": "world-bank",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "mode": "existing_pipeline",
+      "name": "World Bank Pink Sheet",
+      "error": null,
+      "metals": [
+        "tin",
+        "zinc",
+        "copper",
+        "aluminum"
+      ],
+      "offers": 0,
+      "region": "Global",
+      "rights": "approved_open",
+      "working": true,
+      "accepted": 3212,
+      "category": "statistics",
+      "connected": true,
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "quarantined": 0,
+      "recordsSeen": 3212,
+      "observations": 3212,
+      "lastAttemptAt": "2026-12-03T23:35:02.365557+00:00",
+      "lastIngestedAt": "2026-12-03T06:35:02.310393+00:00",
+      "confirmedTrades": 0,
+      "intervalSeconds": 86400,
+      "independenceGroup": null,
+      "upstreamSuccessAt": "2026-12-03T06:20:04.818+00:00"
+    }
+  ],
+  "staleSelectedInputs": [
+    {
+      "metalId": "ferromolybdenum",
+      "sourceAsOf": "2026-11-16",
+      "algorithm": "published_supplier_range_midpoint",
+      "independentSources": 1,
+      "sourceIds": [
+        "foundry-guidance"
+      ]
+    },
+    {
+      "metalId": "ferrotungsten",
+      "sourceAsOf": "2026-11-16",
+      "algorithm": "published_supplier_range_midpoint",
+      "independentSources": 1,
+      "sourceIds": [
+        "foundry-guidance"
+      ]
+    },
+    {
+      "metalId": "tin",
+      "sourceAsOf": "2026-11-16",
+      "algorithm": "published_supplier_range_midpoint",
+      "independentSources": 1,
+      "sourceIds": [
+        "foundry-guidance"
+      ]
+    },
+    {
+      "metalId": "aluminum",
+      "sourceAsOf": "2026-11-20",
+      "algorithm": "last_available_comparable_price_anchor",
+      "independentSources": 1,
+      "sourceIds": [
+        "nbs-circulation"
+      ]
+    },
+    {
+      "metalId": "chromium",
+      "sourceAsOf": "2026-11-16",
+      "algorithm": "published_supplier_range_midpoint",
+      "independentSources": 1,
+      "sourceIds": [
+        "foundry-guidance"
+      ]
+    },
+    {
+      "metalId": "cobalt",
+      "sourceAsOf": "2026-10-31",
+      "algorithm": "hybrid_monthly_selection:persistence",
+      "independentSources": 1,
+      "sourceIds": [
+        "imf-pcps"
+      ]
+    }
+  ],
+  "methodNotes": [
+    "Captured using service_role for private security_invoker views; postgres role alone can return false zero counts.",
+    "Connected means saved observations, not current success. Working measures recent successful upstream request, not quotation freshness.",
+    "Accepted records include trade/production/currency context; accepted does not mean usable physical price.",
+    "Independent source counts remain one per selected metal. Shared exchange/agency upstreams must not count as separate price chains."
+  ],
+  "bugs": [
+    {
+      "source": "eurostat",
+      "code": "dc_observation_write_failed",
+      "rootCause": "Postgres logs 2026-12-03T12:35:17.013Z: SQLSTATE 57014 while waiting for singleton data_center_storage FOR UPDATE; 4976-cell request 7,217,741 bytes serialized. Bounded idempotent chunks required, not weakened observation validation."
+    },
+    {
+      "source": "imf-pcps",
+      "code": "dc_csv_quote",
+      "rootCause": "Historical JSON-first content negotiation produced SDMX JSON. Deployed handler now requests text/csv. Corrected adapter awaits scheduled source cooldown expiry at 2026-12-04T00:35:06Z; no reset performed."
+    }
+  ],
+  "registeredSourceIds": [
+    "agmk",
+    "alcoa",
+    "alibaba",
+    "alphamin",
+    "amg",
+    "andrada",
+    "anm-brazil",
+    "asian-metal",
+    "ati",
+    "aurubis",
+    "austender",
+    "australia-req",
+    "b2b-center",
+    "bank-canada",
+    "bcrp",
+    "bgs",
+    "bhp",
+    "boliden",
+    "bse-stara",
+    "bursa-malaysia",
+    "canadabuys",
+    "cbmm",
+    "cbr",
+    "ccgp",
+    "census-trade",
+    "cftc-cot",
+    "chalco",
+    "chinatungsten",
+    "cme-comex",
+    "cmoc",
+    "cobalt-institute",
+    "cochilco",
+    "comexstat-brazil",
+    "contracts-finder",
+    "dce",
+    "doffin",
+    "dowa",
+    "ecb",
+    "eis",
+    "erg",
+    "eurostat",
+    "fabrikant",
+    "fastmarkets",
+    "find-a-tender",
+    "first-quantum",
+    "foundry-guidance",
+    "frankfurter",
+    "freeport",
+    "gem-india",
+    "gfex",
+    "glencore",
+    "global-sources",
+    "hc-starck",
+    "hindustan-copper",
+    "hindustan-zinc",
+    "hydro",
+    "iai",
+    "icdx",
+    "icsg",
+    "iluka",
+    "ilzsg",
+    "imf-pcps",
+    "imoa",
+    "indiamart",
+    "ine",
+    "ita",
+    "ivanhoe",
+    "jakarta-futures",
+    "japan-new-metals",
+    "jiangxi-copper",
+    "jinchuan",
+    "jinduicheng",
+    "jpx",
+    "jx-metals",
+    "kaz-minerals",
+    "kazakhmys",
+    "kazakhstan-procurement",
+    "kazatomprom",
+    "kazstat",
+    "korea-zinc",
+    "lme-mifid",
+    "made-in-china",
+    "mcx",
+    "mercado-publico",
+    "metals-x",
+    "metalshub",
+    "minem-peru",
+    "moex",
+    "mysteel",
+    "nalco",
+    "nbs-circulation",
+    "nornickel",
+    "nrcan",
+    "otic",
+    "plansee",
+    "pncp-brazil",
+    "polema",
+    "poongsan",
+    "pps-korea",
+    "prozorro",
+    "rio-tinto",
+    "roseltorg",
+    "rosstat",
+    "rts-tender",
+    "rusal",
+    "sam-gov",
+    "sandvik",
+    "sber-ast",
+    "scrapmonster",
+    "secop-colombia",
+    "shfe",
+    "smm",
+    "solikamsk",
+    "south32",
+    "southern-copper",
+    "specmetal-references",
+    "spimex",
+    "statcan",
+    "sumitomo-metal",
+    "sunsirs",
+    "taniobis",
+    "tantalum-niobium-center",
+    "ted",
+    "tek-torg",
+    "tenderned",
+    "tongling",
+    "tradekey",
+    "treibacher",
+    "ugmk",
+    "un-comtrade",
+    "ungm",
+    "usaspending",
+    "usgs",
+    "uzbekistan-procurement",
+    "uzstat",
+    "vale",
+    "vedanta-producers",
+    "wb-procurement",
+    "wolfram",
+    "world-bank",
+    "xiamen-tungsten",
+    "yunnan-tin",
+    "zhangyuan"
+  ],
+  "registryConfiguration": [
+    {
+      "id": "agmk",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "alcoa",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "alibaba",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "alphamin",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "amg",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "andrada",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "anm-brazil",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "asian-metal",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ati",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "aurubis",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "austender",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "australia-req",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "b2b-center",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "bank-canada",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-02"
+    },
+    {
+      "id": "bcrp",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-01"
+    },
+    {
+      "id": "bgs",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "bhp",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "boliden",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "bse-stara",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "bursa-malaysia",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "canadabuys",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "cbmm",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "cbr",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": null
+    },
+    {
+      "id": "ccgp",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "census-trade",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "cftc-cot",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-11-24"
+    },
+    {
+      "id": "chalco",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "chinatungsten",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "cme-comex",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "cmoc",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "cobalt-institute",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "cochilco",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "comexstat-brazil",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "contracts-finder",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": null
+    },
+    {
+      "id": "dce",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "doffin",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "dowa",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ecb",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-02"
+    },
+    {
+      "id": "eis",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "erg",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "eurostat",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-08-31"
+    },
+    {
+      "id": "fabrikant",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "fastmarkets",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "find-a-tender",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": null
+    },
+    {
+      "id": "first-quantum",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "foundry-guidance",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-11-16"
+    },
+    {
+      "id": "frankfurter",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-03"
+    },
+    {
+      "id": "freeport",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "gem-india",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "gfex",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "glencore",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "global-sources",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "hc-starck",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "hindustan-copper",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "hindustan-zinc",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "hydro",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "iai",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "icdx",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "icsg",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "iluka",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ilzsg",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "imf-pcps",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-10-31"
+    },
+    {
+      "id": "imoa",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "indiamart",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ine",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ita",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ivanhoe",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "jakarta-futures",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "japan-new-metals",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "jiangxi-copper",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "jinchuan",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "jinduicheng",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "jpx",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "jx-metals",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "kaz-minerals",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "kazakhmys",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "kazakhstan-procurement",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "kazatomprom",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "kazstat",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "korea-zinc",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "lme-mifid",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "made-in-china",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "mcx",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "mercado-publico",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "metals-x",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "metalshub",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "minem-peru",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "moex",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "mysteel",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "nalco",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "nbs-circulation",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-11-20"
+    },
+    {
+      "id": "nornickel",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "nrcan",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "otic",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "plansee",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "pncp-brazil",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "polema",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "poongsan",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "pps-korea",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "prozorro",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-02"
+    },
+    {
+      "id": "rio-tinto",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "roseltorg",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "rosstat",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "rts-tender",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "rusal",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "sam-gov",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "sandvik",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "sber-ast",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "scrapmonster",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "secop-colombia",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "shfe",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "smm",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "solikamsk",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "south32",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "southern-copper",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "specmetal-references",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-02"
+    },
+    {
+      "id": "spimex",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "statcan",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-09-30"
+    },
+    {
+      "id": "sumitomo-metal",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "sunsirs",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "taniobis",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "tantalum-niobium-center",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ted",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-03"
+    },
+    {
+      "id": "tek-torg",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "tenderned",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "tongling",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "tradekey",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "treibacher",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "ugmk",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "un-comtrade",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2025-12-31"
+    },
+    {
+      "id": "ungm",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "usaspending",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-10-17"
+    },
+    {
+      "id": "usgs",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "uzbekistan-procurement",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "uzstat",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "vale",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "vedanta-producers",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-12-03"
+    },
+    {
+      "id": "wb-procurement",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "wolfram",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "world-bank",
+      "can_collect": true,
+      "adapter_enabled": true,
+      "latest_period": "2026-11-30"
+    },
+    {
+      "id": "xiamen-tungsten",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "yunnan-tin",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    },
+    {
+      "id": "zhangyuan",
+      "can_collect": false,
+      "adapter_enabled": false,
+      "latest_period": null
+    }
+  ]
+}

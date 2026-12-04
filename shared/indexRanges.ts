@@ -4,6 +4,7 @@ export interface RangeSummary {
   metalId: string;
   sourceId:
     | "specmetal-references"
+    | "specmetal-references-extended"
     | "westmetall-tin-history"
     | "nbs-circulation";
   profile: string;
@@ -119,6 +120,7 @@ interface SelectedRow {
     method: string;
     inputs: { sourceUrl: string; publisher: string; fx?: { rate: number } }[];
     observationCount?: number;
+    currentRange?: RangeSummary;
   } | null;
   research?: { sourceUrl: string } | null;
 }
@@ -170,7 +172,10 @@ export function indexRange(
   if (row.massBasis !== "product" || row.taxStatus !== "unknown")
     return existing;
   // Only like-for-like history with an exact same-day anchor reconciliation may fill an absent range.
-  const candidates = (input.rangeSummaries ?? [])
+  const candidates = [
+    ...(input.rangeSummaries ?? []),
+    ...(row.analytical?.currentRange ? [row.analytical.currentRange] : []),
+  ]
     .filter(
       (s) =>
         s.metalId === row.metalId &&
@@ -189,7 +194,13 @@ export function indexRange(
         s.start <= s.anchorDate &&
         s.end >= s.anchorDate &&
         s.end <= s.asOf &&
-        Date.parse(s.start) >= Date.parse(asOf) - 89 * 86400000 &&
+        Date.parse(s.start) >= Date.parse(s.asOf) - 89 * 86400000 &&
+        day(s.minimumDate) &&
+        day(s.maximumDate) &&
+        s.minimumDate >= s.start &&
+        s.minimumDate <= s.end &&
+        s.maximumDate >= s.start &&
+        s.maximumDate <= s.end &&
         Number.isInteger(s.count) &&
         s.count >= 2 &&
         s.count <= 90 &&
@@ -203,10 +214,23 @@ export function indexRange(
         ((s.sourceId === "specmetal-references" &&
           s.profile.startsWith("specmetal-references:") &&
           s.sourceUrl.startsWith("https://specmetal.ru/mirovye-ceny/")) ||
+          (s.sourceId === "specmetal-references-extended" &&
+            row.metalId === "chromium" &&
+            s.profile ===
+              "specmetal-references:CR:USD_kg:product:tax_unknown:region_undisclosed" &&
+            s.sourceUrl === "https://specmetal.ru/mirovye-ceny/cena-na-hrom" &&
+            s.termsSha256 ===
+              "d26c51db2c5e1aebfdb4085953a81aef15d329c1a9e158bf073e0ef13127c711" &&
+            s.end === s.anchorDate) ||
           (s.sourceId === "westmetall-tin-history" &&
             row.metalId === "tin" &&
-            s.profile ===
-              "ftj:sn-cash:UK supplier; delivery destination not stated:unknown" &&
+            (s.profile ===
+              "ftj:sn-cash:UK supplier; delivery destination not stated:unknown" ||
+              (s.profile ===
+                "westmetall:tin:lme_cash:USD_kg:product:tax_unknown" &&
+                s.end === s.anchorDate &&
+                s.termsSha256 ===
+                  "0478ccaa0298402393f697bcc9ce3aa441f4d7a32a38fe9393f3331c0aa908ea")) &&
             s.sourceUrl ===
               "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Sn_cash")),
     )

@@ -152,7 +152,7 @@ test("owner data center counts saved data instead of adapters, filters actual st
   const panel = page.getByTestId("data-center-panel");
   await expect(panel).toBeVisible();
   await expect(
-    panel.getByText("Исследовано каналов").locator(".."),
+    panel.getByText("Источников в реестре").locator(".."),
   ).toContainText("139");
   await expect(
     panel.getByText("С данными / работают").locator(".."),
@@ -164,7 +164,7 @@ test("owner data center counts saved data instead of adapters, filters actual st
     .getByText("Карта покрытия 13 материалов и достаточность данных")
     .click();
   await expect(panel.locator("tbody tr")).toHaveCount(13);
-  await expect(panel).toContainText("Расчёт и публикация заблокированы");
+  await expect(panel).toContainText("Недостаточно данных для расчёта");
   await panel.getByLabel("Только источники с сохранёнными данными").uncheck();
   const cme = panel.locator("summary").filter({ hasText: "CME Group / COMEX" });
   await expect(cme).toContainText("не подключён");

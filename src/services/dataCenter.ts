@@ -18,6 +18,9 @@ export interface CenterSource {
   offers: number;
   connected: boolean;
   working: boolean;
+  can_collect: boolean;
+  adapter_enabled: boolean;
+  latest_period: string | null;
   upstream_success_at: string | null;
   last_ingested_at: string | null;
   last_attempt_at: string | null;

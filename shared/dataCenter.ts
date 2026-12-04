@@ -108,6 +108,10 @@ export function convertDatedCurrency(
 }
 export function parseCenterCsv(csv: string): Record<string, string>[] {
   if (csv.length > 10000000) throw Error("dc_csv_size");
+  // A UTF-8 BOM precedes the first quoted header in some official CSV exports.
+  // Remove only the transport marker, before quote parsing; embedded quotes and
+  // uneven columns remain errors rather than silently repaired observations.
+  csv = csv.replace(/^\uFEFF/, "");
   const rows: string[][] = [],
     row: string[] = [];
   let cell = "",

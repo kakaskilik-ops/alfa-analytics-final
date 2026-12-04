@@ -66,6 +66,7 @@ for (const name of [
   "collect-data-center",
   "collect-producer-prices",
   "collect-index-ranges",
+  "collect-global-producer-evidence",
   "compute-market-index",
   "compute-alfa-index",
 ])

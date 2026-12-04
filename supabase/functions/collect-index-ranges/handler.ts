@@ -1,9 +1,14 @@
 import { scheduledJob, JobError } from "../_shared/jobs.ts";
-import { collectTinRange } from "./source.ts";
+import { collectTinMarketReferences } from "./source.ts";
 import { TIN_PROFILE } from "../../../shared/tinRangeHistory.ts";
-/** Protected daily range statistics only. Does not alter any selected price or public table. */
-export function handler(req: Request) {
+import {
+  CURRENT_TIN_PROFILE,
+  CURRENT_TIN_SOURCE,
+} from "../../../shared/currentMarketReferences.ts";
+/** Protected daily private statistics/reference refresh. Never writes public prices. */
+export function handler(req: Request, collect = collectTinMarketReferences) {
   return scheduledJob(req, "collect-index-ranges", async (db) => {
+    const attemptedAt = new Date().toISOString();
     const r = await db
       .from("alfa_index_reports")
       .select("metals:report->metals")
@@ -13,16 +18,23 @@ export function handler(req: Request) {
     if (r.error) throw new JobError("index_range_anchor_unavailable");
     const metals = r.data?.metals as unknown,
       anchor = Array.isArray(metals)
-        ? metals.find((m) => m.metalId === "tin" && m.seriesKey === TIN_PROFILE)
+        ? metals.find(
+            (m) =>
+              m.metalId === "tin" &&
+              [TIN_PROFILE, CURRENT_TIN_PROFILE].includes(m.seriesKey),
+          )
         : null;
-    if (!anchor || typeof anchor.sourceAsOf !== "string" || !(anchor.usdKg > 0))
-      throw new JobError("index_range_anchor_unavailable");
-    let summary;
+    let result;
     try {
-      summary = await collectTinRange({
-        date: anchor.sourceAsOf,
-        value: anchor.usdKg,
-      });
+      result = await collect(
+        anchor && typeof anchor.sourceAsOf === "string" && anchor.usdKg > 0
+          ? {
+              date: anchor.sourceAsOf,
+              value: anchor.usdKg,
+              profile: anchor.seriesKey,
+            }
+          : undefined,
+      );
     } catch (e) {
       throw new JobError(
         e instanceof Error && /^index_range_[a-z_0-9]{1,70}$/.test(e.message)
@@ -30,15 +42,57 @@ export function handler(req: Request) {
           : "index_range_collection_failed",
       );
     }
-    const saved = await db.rpc("alfa_index_range_save", { p_rows: [summary] });
+    const { summary, currentReference } = result;
+    const upstreamAt = new Date().toISOString();
+    // Store only bounded numerical reference facts and provenance. The source
+    // HTML archive is not copied into Supabase or exposed by the private API.
+    const reference = await db.rpc("data_center_ingest", {
+      p_source: CURRENT_TIN_SOURCE,
+      p_records: [currentReference],
+      p_url: currentReference.sourceUrl,
+      p_body: null,
+    });
+    if (reference.error)
+      throw new JobError("index_range_reference_write_failed");
+    const saved = await db.rpc("alfa_index_range_save", {
+      p_rows: [
+        summary,
+        ...(summary.profile !== currentReference.range.profile
+          ? [currentReference.range]
+          : []),
+      ],
+    });
     if (saved.error) throw new JobError("index_range_write_failed");
+    // This handler reaches here only after its real scheduled source fetch and
+    // both writes succeed. Offline backfill/recalculation never uses this path
+    // and must retain the old upstream timestamp.
+    const health = await db
+      .from("data_center_health")
+      .update({
+        last_attempt_at: attemptedAt,
+        upstream_success_at: upstreamAt,
+        error_code: null,
+        records_seen: 1,
+        adapter_enabled: true,
+        mode: "existing_pipeline",
+        next_allowed_at: new Date(
+          Date.parse(attemptedAt) + 86400000,
+        ).toISOString(),
+      })
+      .eq("source_id", CURRENT_TIN_SOURCE)
+      .select("source_id")
+      .single();
+    if (health.error) throw new JobError("index_range_health_write_failed");
     return {
-      rows: Number(saved.data),
+      rows: Number(saved.data) + Number(reference.data ?? 0),
       details: {
         source: "westmetall-tin-history",
-        summaryCount: 1,
+        summaryCount:
+          summary.profile === currentReference.range.profile ? 1 : 2,
         observations: summary.count,
-        rangeOnly: true,
+        currentReferenceRows: Number(reference.data ?? 0),
+        currentReferenceDate: currentReference.periodStart,
+        rangeOnly: false,
         publicPricesWritten: 0,
       },
     };

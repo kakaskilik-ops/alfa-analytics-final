@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Panel from "@/components/common/Panel";
 import { useSiteRole } from "@/lib/siteRole";
 import { METALS } from "@/data/metals";
+import { useLatestIndexReport } from "@/hooks/useLatestIndexReport";
 import {
   CENTER_KIND_LABELS,
   fetchCenterRegistry,
@@ -19,6 +20,7 @@ const stamp = (s: string | null) =>
     : "Нет успешной загрузки";
 const rights: Record<string, string> = {
   approved_open: "Разрешённый открытый канал",
+  approved_private_facts: "Ограниченные численные факты · только владельцу",
   registration_required: "Требуется бесплатная регистрация",
   permission_required: "Нужно разрешение поставщика",
   unconfirmed: "Условия сбора не подтверждены",
@@ -30,6 +32,7 @@ export default function DataCenterPanel() {
   return role === "owner" ? <OwnerDataCenter /> : null;
 }
 function OwnerDataCenter() {
+  const { report } = useLatestIndexReport();
   const [sources, setSources] = useState<CenterSource[]>([]),
     [coverage, setCoverage] = useState<CenterCoverage[]>([]),
     [rows, setRows] = useState<CenterRow[]>([]);
@@ -84,6 +87,7 @@ function OwnerDataCenter() {
   }, [filter, state]);
   const connected = sources.filter((s) => s.connected),
     working = connected.filter((s) => s.working);
+  const priceSourceIds = new Set(report?.metals.flatMap(m => m.analytical?.inputs.map(r => r.sourceId) ?? []) ?? []);
   return (
     <div data-testid="data-center-panel" className="min-w-0">
       <Panel className="mb-4 p-5 text-sm">
@@ -98,8 +102,8 @@ function OwnerDataCenter() {
           </button>
         </div>
         <p className="mt-2 text-ink-400">
-          Этап накопления данных. Новые расчётные цены не публикуются;
-          существующие котировки сохранены. Доступ только владельцу.
+          Реестр исследований, состояние сборщиков и происхождение наблюдений.
+          Расчётные оценки доступны владельцу в ALFA INDEX; доступная страница не означает подключённый ценовой источник.
         </p>
         {state === "loading" && <p className="mt-3">Загрузка реестра…</p>}
         {error && (
@@ -111,7 +115,7 @@ function OwnerDataCenter() {
           <>
             <div className="my-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
               {[
-                ["Исследовано каналов", sources.length],
+                ["Источников в реестре", sources.length],
                 [
                   "С данными / работают",
                   `${connected.length} / ${working.length}`,
@@ -124,6 +128,8 @@ function OwnerDataCenter() {
                   "Подтверждённых сделок",
                   sources.reduce((n, s) => n + Number(s.confirmed_trades), 0),
                 ],
+                ["Автоматический сбор включён", sources.filter(s => s.can_collect && s.adapter_enabled).length],
+                ["Использованы для расчётных цен", priceSourceIds.size],
               ].map(([label, value]) => (
                 <div key={label} className="rounded border border-ink-700 p-3">
                   <p className="text-xs text-ink-400">{label}</p>
@@ -171,7 +177,7 @@ function OwnerDataCenter() {
                         <td>{c.production_statistics}</td>
                         <td>{c.confirmed_trades}</td>
                         <td>
-                          Расчёт и публикация заблокированы на этапе сбора
+                          {report?.metals.find(m => m.metalId === c.metal_id)?.usdKg != null ? "Расчёт ALFA INDEX · приватно" : "Недостаточно данных для расчёта"}
                         </td>
                       </tr>
                     ))}
@@ -242,6 +248,11 @@ function OwnerDataCenter() {
                             данные сохранены.
                           </p>
                         )}
+                        <p>
+                          Последняя дата исходных наблюдений: {s.latest_period ?? "не установлена"}.
+                          Статус работы отражает успешность загрузки; свежесть цены проверяется отдельно по дате наблюдения.
+                        </p>
+                        {priceSourceIds.has(s.id) && <p className="text-brand-400">Использован в последнем сохранённом расчёте ALFA INDEX.</p>}
                         <p>
                           {s.metadata.legalReview?.conditions ??
                             s.metadata.legalReview?.note}
