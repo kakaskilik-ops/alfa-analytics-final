@@ -12,9 +12,8 @@ try {
   await db.exec("set role service_role");
   const core = (await db.query("select public.alfa_index_inputs() v")).rows[0]
     .v;
-  // This scenario's benchmark/report dates are fixed historical fixtures.
-  core.market.observedOn = "2026-12-03";
-  const r = runMarketEngine4(core, Date.parse("2026-12-03T10:00:00Z"));
+  // Calculate on the DB market day so saving this report cannot enter prior-day training history.
+  const r = runMarketEngine4(core, Date.parse(core.market.observedOn + "T12:00:00Z"));
   await db.query(
     `select public.alfa_index_save('${"e".repeat(64)}',${q(JSON.stringify(r))}::jsonb)`,
   );
