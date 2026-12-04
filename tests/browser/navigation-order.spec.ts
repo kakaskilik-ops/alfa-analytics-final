@@ -16,7 +16,8 @@ test("owner can reorder any tab, including reports, persist after reload and res
   await expect(nav.getByRole("button")).toHaveCount(11);
   await page.getByRole("button", { name: "Порядок вкладок", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Порядок вкладок" });
-  await dialog.getByRole("button", { name: "Поднять: ALFA INDEX", exact: true }).click({ clickCount: 2 });
+  await dialog.getByRole("button", { name: "Поднять: ALFA INDEX", exact: true }).click();
+  await dialog.getByRole("button", { name: "Поднять: ALFA INDEX", exact: true }).click();
   await expect(nav.getByRole("button").first()).toContainText("ALFA INDEX");
   await expect(dialog.getByRole("button", { name: "Поднять: ALFA INDEX", exact: true })).toBeDisabled();
   await dialog.getByRole("button", { name: "Поднять: Скачать отчёты", exact: true }).click();
