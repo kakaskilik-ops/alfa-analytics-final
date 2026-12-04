@@ -9,9 +9,10 @@ import { tableCsv, downloadCsv } from "@/services/export";
 const amount = (v: number | null) => v === null ? "Не опубликовано" : new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 4 }).format(v);
 const date = (v: string | null) => v ? new Date(v).toLocaleDateString("ru-RU", { timeZone: "UTC" }) : "Дата не указана";
 export default function TendersPage() {
+  const [includeUnreviewed, setIncludeUnreviewed] = useState(false);
   const [metal, setMetal] = useState(""), [country, setCountry] = useState(""), [stage, setStage] = useState(""), [direction, setDirection] = useState(""), [search, setSearch] = useState("");
   const { state, reload } = useAsyncData(fetchTenders, "tenders", true);
-  const all = state.status === "ready" ? state.data.rows : [];
+  const all = state.status === "ready" ? state.data.rows.filter(r => includeUnreviewed || r.quality !== "quarantined") : [];
   const rows = useMemo(() => filterTenders(all, { metal, country, stage, direction, search }), [all, metal, country, stage, direction, search]);
   const countries = [...new Set(all.map(r => r.country))].sort();
   const stages = [...new Map(all.map(r => [r.stage, r.stageLabel])).entries()];
@@ -23,6 +24,7 @@ export default function TendersPage() {
   return <>
     <PageHeader title="Тендеры" description="Закупки, продажи и результаты промышленных процедур из доступных официальных реестров." />
     <Panel className="p-4 sm:p-5">
+      <label className="mb-4 flex items-center gap-2 text-xs text-ink-400"><input type="checkbox" checked={includeUnreviewed} onChange={e => setIncludeUnreviewed(e.target.checked)} />Включить непроверенные процедуры и связанные товары</label>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <label className="grid gap-1 text-xs text-ink-400">Металл<select aria-label="Металл тендера" className={selectClass} value={metal} onChange={e => setMetal(e.target.value)}><option value="">Все 13 металлов</option>{METALS.map(m => <option key={m.id} value={m.id}>{m.nameRu}</option>)}</select></label>
         <label className="grid gap-1 text-xs text-ink-400">Страна реестра / покупателя<select aria-label="Страна тендера" className={selectClass} value={country} onChange={e => setCountry(e.target.value)}><option value="">Все доступные страны</option>{countries.map(c => <option key={c}>{c}</option>)}</select></label>
@@ -42,6 +44,7 @@ export default function TendersPage() {
       {state.data.truncated && <p className="mt-3 text-xs text-ink-400">Показана последняя доступная выборка реестров. Фильтры применяются к загруженным записям.</p>}
       {!rows.length && <Panel className="mt-4 p-6 text-sm text-ink-400">По выбранным условиям опубликованных записей нет. Отсутствующие процедуры и цены не создаются.</Panel>}
       <div className="mt-4 grid gap-3 lg:grid-cols-2">{rows.map(r => <Panel key={r.id} className="p-4">
+        {r.quality === "quarantined" && <p className="mb-2 text-xs text-amber-300">На проверке: покупка промышленного металла и пригодность цены не подтверждены.</p>}
         <div className="mb-2 flex flex-wrap justify-between gap-2 text-xs text-ink-400"><span>{r.country} · {date(r.date)}</span><span>{r.stageLabel}</span></div>
         <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-medium leading-6 text-ink-100 hover:text-brand-400">{r.title}</a>
         <div className="mt-2 text-xs text-brand-400">{r.metalIds.map(id => METALS.find(m => m.id === id)?.nameRu || id).join(" · ")}</div>
