@@ -2,14 +2,14 @@
   "baselineMain": "1bcd7ec0f45bad1375a9edf0d90e3b4c0e179371",
   "purpose": "Approved homepage and authentication remain locked. New rare-metal pricing inputs are authorized in this phase; pricing hashes updated after review. All previously applied migrations remain byte-identical.",
   "sha256": {
-    "shared/marketEngine4.ts": "7ddb0c75d7a887a5bc8c883cd6a4c6abd4d4060cb2a38a96bd28c6bca1559d8f",
-    "shared/adaptiveIndex.ts": "8dd54a3167282d0ccaff72e266ff2cf915f5c9abc19e6a78619893efe315a7b1",
+    "shared/marketEngine4.ts": "1e41a6ea04100250c852a2c8e62a13bc2ec19fcad0d1017bd88c2a0473b0a2a9",
+    "shared/adaptiveIndex.ts": "84cf9906a5eaf965f9b011a295874d9db8734f0704f644b6fb826ddce2d6c129",
     "shared/hybridMarketModel.ts": "015b8b8ed7ffc91195b313987dbcb34939aad0085bedcd9ae137880fa83f82d2",
     "shared/commercialPrices.ts": "5753e3c64e9f5848cc78719bc93f87065807a1b012e98f2474846d471bd79e77",
     "supabase/functions/owner-key-login/handler.ts": "a120ef675dd4a787d0d7b01f1cf8b720ea464bd8eb3d2971fa951f47333776c4",
     "src/components/auth/OwnerKeyGate.tsx": "4f89c7de6eb93aefda8112f568b607b329a8084b7bc9f07897d4ee9bef311551",
     "src/lib/supabase.ts": "5f23ebc28d275dae6e1e4208ed311ea92362d9f15eff357c7d75ba523a8a5d79",
-    "supabase/config.toml": "e90a72a8bba7a4e83ed3935dc1058f2c10f86f094e2a126a475c314046a61038",
+    "supabase/config.toml": "3ab5fcf58e745a4a6823f6b83fb05f5923eb3b43a95e6783b0221a28c9a9a992",
     "supabase/migrations/20261113131040_create_metals_analytics_schema.sql": "32eb68909849d3d78d16f0a439809e8c3bc975024d39feb0356daea8bf6af15a",
     "supabase/migrations/20261113131047_seed_metals_sources_coverage.sql": "250d2b75a50564408bf5f9bc64eb6a332972a03c88274beebda78d29650a56f7",
     "supabase/migrations/20261113131054_secure_collector_and_schedule.sql": "d47b7a00d15003395077f3eeb421f139f735305903ba3499ad1997b3951dd076",
@@ -55,7 +55,7 @@
     "src/services/alfaIndex.ts": "92010b15d9ae5d0772df2d6f714b90bbb950c73a3890d356a1852f8c044f8517",
     "src/services/alfaIndexReports.ts": "71b248a29b85ed79d86cb87b7bfefd4dbfbdeffc3bdaa37f7a701bb99e46e36b",
     "src/hooks/useLatestIndexReport.ts": "e5aaa7ad75190d119b71d605c318b3e1e5e001c9b70d8bdec19db9c298300116",
-    "src/App.tsx": "3e25e35353454e28d1cf751d9252383230673b8a0af33b5e8f8236cc016e87ac",
+    "src/App.tsx": "e555279c8ce12ded5f69867d848ede3a9e73f633ac786e7fd0971376971222a8",
     "src/pages/AlfaIndexPage.tsx": "80c7dad3cb1b69734cc5b5541b010efe0a02d63f97b7411f3ac1a29b07abd389",
     "supabase/migrations/20261203133649_rare_metals_private_references.sql": "c40d806bcb51ba4ec82fe52ccef1ebd3c88d0de26ebc657a57f62acd9452da2d",
     "supabase/migrations/20261203135239_scoped_index_input_timeout.sql": "1e8cca20f6a02ea261534a723216362eed12049988503ac98611d94b486f22de",
@@ -71,5 +71,10 @@
     "baselineMain": "5278f187789afc3a65c0f2a1d6bf72f383829c62",
     "date": "2026-12-03",
     "scope": "Owner-requested final navigation section and private client-side XLSX/PDF downloads. Only App routing/irrelevant status-banner exclusion changes; approved home, pricing algorithms, auth and 42 applied migrations untouched."
+  },
+  "globalExpansionReview": {
+    "baselineMain": "10fed31d0f58ecf2f87e10ef0f91d026f818edf9",
+    "date": "2026-12-04",
+    "scope": "Owner-authorized fresh private source profiles, SEC quarterly context, protected automatic dirty-input recomputation and separate Tenders navigation. Approved home/Metals/auth and all 42 applied migrations unchanged."
   }
 }

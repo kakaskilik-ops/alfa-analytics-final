@@ -12,6 +12,7 @@ import SourcesPage from "@/pages/SourcesPage";
 import AlfaIndexPage from "@/pages/AlfaIndexPage";
 import ReportsPage from "@/pages/ReportsPage";
 import MonitorPage from "@/pages/MonitorPage";
+import TendersPage from "@/pages/TendersPage";
 import PrivateSmmData from "@/components/market/PrivateSmmData";
 import Sidebar, { type Section } from "@/components/layout/Sidebar";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -31,6 +32,7 @@ export default function App() {
       "smm",
       "alfa-index",
       "reports",
+      "tenders",
     ].includes(location.hash.slice(1))
       ? (location.hash.slice(1) as Section)
       : "market";
@@ -114,7 +116,7 @@ export default function App() {
       />
 
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 md:px-10 md:py-10">
-        {!["alfa-index", "market", "metals", "reports"].includes(section) && (
+        {!["alfa-index", "market", "metals", "reports", "tenders"].includes(section) && (
           <div
             className="mx-auto max-w-7xl mb-4 flex items-center gap-3 text-xs text-ink-400"
             role="status"
@@ -151,6 +153,7 @@ export default function App() {
         <div key={section} className="mx-auto max-w-7xl animate-fade-up">
           {section === "alfa-index" && <AlfaIndexPage />}
           {section === "reports" && <ReportsPage />}
+          {section === "tenders" && <TendersPage />}
           {section === "news" && <NewsPage />}
           {section === "smm" &&
             (role === "owner" ? (

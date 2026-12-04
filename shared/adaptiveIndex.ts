@@ -5,6 +5,9 @@ import { kalmanLogLevel } from "./kalmanPrice.ts";
 import { FOUNDRY_GUIDE_URL, guideFxRequest } from "./wholesaleGuidance.ts";
 import { hybridMonthlyModel } from "./hybridMarketModel.ts";
 import { IMF_REQUEST, IMF_SERIES } from "./imfMarkets.ts";
+import { currentReferenceEstimate } from "./currentMarketReferences.ts";
+import { extendedRareEstimate } from "./globalReferenceAdmission.ts";
+import type { RangeSummary } from "./indexRanges.ts";
 import {
   admittedRareEvidence,
   rareProfile,
@@ -458,6 +461,7 @@ export function selectTimeModel(
   };
 }
 export interface AnalyticalEstimate {
+  currentRange?: RangeSummary;
   category: EstimateCategory;
   price: number;
   minimum: number | null;
@@ -564,6 +568,11 @@ export function analyticalEstimate(
 ): AnalyticalEstimate | null {
   const asOf = input.market.observedOn;
   if (!productCostOnly) {
+    // Closed, individually reviewed profiles. A fresh cash/reference series is
+    // not pooled with an older physical offer or selected against Argus.
+    const current = currentReferenceEstimate(input.currentReferences ?? [], metalId, asOf)
+      ?? extendedRareEstimate(input.extendedRareReferences ?? [], metalId, asOf);
+    if (current) return current;
     const rows = admittedRareEvidence(
       input.rareReferences ?? [],
       metalId,

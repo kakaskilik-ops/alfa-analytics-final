@@ -99,6 +99,8 @@ export async function scheduledJob(
                 revision: result.details?.revision,
                 method: result.details?.method,
                 cached: result.details?.cached === true,
+                inputSnapshotAt: typeof result.details?.inputSnapshotAt === "string" && Number.isFinite(Date.parse(result.details.inputSnapshotAt)) ? result.details.inputSnapshotAt : null,
+                inputSnapshotChangeId: typeof result.details?.inputSnapshotChangeId === "number" && Number.isSafeInteger(result.details.inputSnapshotChangeId) && result.details.inputSnapshotChangeId >= 0 ? result.details.inputSnapshotChangeId : null,
                 publicPricesWritten: 0,
               },
             }

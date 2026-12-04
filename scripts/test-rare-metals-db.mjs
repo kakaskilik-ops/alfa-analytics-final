@@ -103,7 +103,7 @@ try {
   const input = (await db.query("select public.alfa_index_inputs() v")).rows[0]
     .v;
   assert.equal(input.rareReferences.length, 5);
-  const report = runMarketEngine4(input, now);
+  const report = runMarketEngine4(input, Date.parse(input.market.observedOn + "T12:00:00Z"));
   for (const metal of RARE_METALS) {
     const r = report.metals.find((r) => r.metalId === metal);
     assert.ok(r.usdKg > 0);

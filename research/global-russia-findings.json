@@ -1,0 +1,1769 @@
+{
+  "reviewedAt": "2026-12-03T23:45:33.495392+00:00",
+  "budgetRub": 0,
+  "counts": {
+    "reviewedSources": 40,
+    "http200": 27,
+    "newRegistryDomains": 39,
+    "newAdmittedObservations": 0,
+    "verifiedCommercialLicenses": 0,
+    "independenceGroupsReviewed": 39
+  },
+  "noProductionMutation": true,
+  "historicalArgusUsedAsInputs": false,
+  "independentCommercialValidation": false,
+  "newCommercialPriceFeedsEnabled": 0,
+  "strongestResults": [
+    {
+      "source": "Specmetal chromium",
+      "url": "https://specmetal.ru/mirovye-ceny/cena-na-hrom",
+      "date": "2026-12-03",
+      "rawPrice": 9545,
+      "rawUnit": "USD/t",
+      "normalizedUsdKg": 9.545,
+      "grade": "Cr≥99%",
+      "form": null,
+      "taxStatus": "unknown",
+      "lot": null,
+      "region": "not disclosed",
+      "upstream": "not disclosed",
+      "independenceGroup": "specmetal-undisclosed-upstream",
+      "sha256": "6f64b6c873eaa74a3fdafa98e36f4f614050f3b5fec33dd608e7a93e35026403",
+      "decision": "additional limited attributed private reference; not a new independent chain; no commercial feed licence proved"
+    },
+    {
+      "source": "Specmetal cobalt",
+      "url": "https://specmetal.ru/mirovye-ceny/lme-kobalt",
+      "date": "2026-12-01",
+      "rawPrice": 46150,
+      "rawUnit": "USD/t",
+      "normalizedUsdKg": 46.15,
+      "grade": null,
+      "form": null,
+      "taxStatus": "unknown",
+      "previous": {
+        "date": "2026-11-23",
+        "rawPrice": 33080
+      },
+      "jumpPercent": 39.5102781137,
+      "upstream": "not disclosed",
+      "sha256": "b011a571541538328a3c60a9973f18e98d8586c114a654111cb6621de56b2817",
+      "decision": "quarantine until independent corroboration; nameLME does not establish directexchangegrade/spotbasis"
+    },
+    {
+      "source": "DialGroup",
+      "url": "https://dialgroupp.ru/wp-content/uploads/2026/03/%D0%9F%D1%80%D0%B0%D0%B9%D1%81-01.03.26.docx.pdf",
+      "date": "2026-03-01",
+      "sha256": "920c61ea5da5fbd11ad84a3b5488d327ba059d0ebcafcb6cbf281606102c089a",
+      "decision": "verified datedindustrialwholesalerhistory; notcurrent; taxincludedrateundisclosed",
+      "historicalFacts": [
+        {
+          "metal": "Cr",
+          "grade": "Х99",
+          "value": 1280000,
+          "unit": "RUB/t physical product",
+          "date": "2026-03-01",
+          "taxStatus": "included",
+          "vatRate": null,
+          "minimumLotTonnes": 1,
+          "warehouse": "Екатеринбург",
+          "currentEligible": false
+        },
+        {
+          "metal": "FeW",
+          "grade": "ФВ70",
+          "value": 4000000,
+          "unit": "RUB/t physical product",
+          "date": "2026-03-01",
+          "taxStatus": "included",
+          "vatRate": null,
+          "minimumLotTonnes": 1,
+          "warehouse": "Екатеринбург",
+          "currentEligible": false
+        },
+        {
+          "metal": "FeMo",
+          "grade": "ФМо55",
+          "value": 3500000,
+          "unit": "RUB/t physical product",
+          "date": "2026-03-01",
+          "taxStatus": "included",
+          "vatRate": null,
+          "minimumLotTonnes": 1,
+          "warehouse": "Екатеринбург",
+          "currentEligible": false
+        },
+        {
+          "metal": "FeMo",
+          "grade": "ФМо60",
+          "value": 3600000,
+          "unit": "RUB/t physical product",
+          "date": "2026-03-01",
+          "taxStatus": "included",
+          "vatRate": null,
+          "minimumLotTonnes": 1,
+          "warehouse": "Екатеринбург",
+          "currentEligible": false
+        }
+      ]
+    },
+    {
+      "url": "https://www.ural-olovo.ru/prays-list/",
+      "status": 200,
+      "sha256": "053d3c910e9ea25fa6fbf4b6b3b71730bbcef5b1ff651dec849d6e9f7ff045de",
+      "checkedAt": "2026-12-03T23:50:47.435002+00:00",
+      "header": "Цена за1кг сНДС",
+      "tinGrades": [
+        "ОВЧ000",
+        "О1",
+        "О1ПЧ"
+      ],
+      "zincGrades": [
+        "ЦВ0",
+        "ЦВ",
+        "Ц0",
+        "Ц1",
+        "Ц2",
+        "Ц3"
+      ],
+      "amount": "Дог. for all products",
+      "lot": "wholesale; minimumquantitynotstated",
+      "decision": "No numerical source price published; contact notsent; cannotcalculatecurrentprice"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ao-pobedit",
+      "name": "АО Победит",
+      "url": "https://www.ao-pobedit.ru/catalog/katalog-tugoplavkih-metallov",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo"
+      ],
+      "kind": "producer",
+      "independenceGroup": "pobedit-manufacturer-chain",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.ao-pobedit.ru/catalog/katalog-tugoplavkih-metallov",
+        "checkedAt": "2026-12-03T23:44:58.822875+00:00",
+        "status": 200,
+        "finalUrl": "https://www.ao-pobedit.ru/catalog/katalog-tugoplavkih-metallov",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 17456,
+        "sha256": "a81695c9b0798c0f3aea02f961d134d6f1791c8c33512beaf0574d39fc947645",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "алог содержит информацию о выпускаемой АО «ПОБЕДИТ» продукции из металлического вольфрама, молибдена и рения. Производимую продукцию можно разделить на пять основных групп: Вольфрамовые и молибденовые порошки Подробнее --> Вольфрамовые и молибденовые порошки Вольфрамо",
+        "ит информацию о выпускаемой АО «ПОБЕДИТ» продукции из металлического вольфрама, молибдена и рения. Производимую продукцию можно разделить на пять основных групп: Вольфрамовые и молибденовые порошки Подробнее --> Вольфрамовые и молибденовые порошки Вольфрамовые и молиб",
+        "либдена и рения. Производимую продукцию можно разделить на пять основных групп: Вольфрамовые и молибденовые порошки Подробнее --> Вольфрамовые и молибденовые порошки Вольфрамовые и молибденовые штабики Подробнее --> Вольфрамовые и молибденовые штабики Вольфрамовый и м",
+        ". Производимую продукцию можно разделить на пять основных групп: Вольфрамовые и молибденовые порошки Подробнее --> Вольфрамовые и молибденовые порошки Вольфрамовые и молибденовые штабики Подробнее --> Вольфрамовые и молибденовые штабики Вольфрамовый и молибденовый про",
+        "елить на пять основных групп: Вольфрамовые и молибденовые порошки Подробнее --> Вольфрамовые и молибденовые порошки Вольфрамовые и молибденовые штабики Подробнее --> Вольфрамовые и молибденовые штабики Вольфрамовый и молибденовый прокат (прутки, проволока) Подробнее -"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Official refractory catalogue; prices not assumed; stock and batch on request.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "pobedit-spb",
+      "name": "Победит СПб",
+      "url": "https://www.pobeditspb.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo"
+      ],
+      "kind": "distributor",
+      "independenceGroup": "pobedit-manufacturer-chain",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.pobeditspb.ru/",
+        "checkedAt": "2026-12-03T23:44:59.200498+00:00",
+        "status": 200,
+        "finalUrl": "https://www.pobeditspb.ru/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 10347,
+        "sha256": "4dc77fbc6be652d9d5fd209d645830b25929733deaa1474597bff0e1fbc83ecb",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " ПОБЕДИТ-СПБ ООО «Победит-СПб» (с 2004 г.-официальный представитель ОАО «Победит» г.Владикавказ) предлагает поставку по отпускным ценам завода: Пластины для оснащения режущего инструмента из сплавов ВК6, ВК8, Т5К10, Т1",
+        "нта Резцы оснащенные твердым сплавом и СТМ на основе нитрида бора --> Электроды вольфрамовые в пеналах для аргонно-дуговой сварки. Молибден и вольфрам в виде порошков и штабиков Волоки заготовки для волочения проволоки и прутков круглого сечения Поставки осуществляютс",
+        "е нитрида бора --> Электроды вольфрамовые в пеналах для аргонно-дуговой сварки. Молибден и вольфрам в виде порошков и штабиков Волоки заготовки для волочения проволоки и прутков круглого сечения Поставки осуществляются со склада в г.Санкт-Петербурге или со склада заво",
+        "ора --> Электроды вольфрамовые в пеналах для аргонно-дуговой сварки. Молибден и вольфрам в виде порошков и штабиков Волоки заготовки для волочения проволоки и прутков круглого сечения Поставки осуществляются со склада в г.Санкт-Петербурге или со склада завода в течени",
+        "ция изготавливается по чертежам и ценам, согласованным с Заказчиком. Сертификат 2025 Ваше сотрудничество с нами обеспечит надежность и высокое качество Ваших изделий Главная | О фирме | Продукция | Цены | Контакты реслекс.рф - 2006 "
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Authorized Pobedit representative; same manufacturer chain, not independent factory quotation.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "wolframpo",
+      "name": "ПО Вольфрам",
+      "url": "https://wolframpo.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeW",
+        "FeMo"
+      ],
+      "kind": "producer",
+      "independenceGroup": "wolframpo",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://wolframpo.ru/",
+        "checkedAt": "2026-12-03T23:44:58.801899+00:00",
+        "status": 200,
+        "finalUrl": "https://wolframpo.ru/",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 26711,
+        "sha256": "ce74c5f795a82570c132e7ed2daae6b66d686f65bc30f8a485e2a3dde86e4e04",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " ПО ВОЛЬФРАМ Прокат Вольфрама Прокат Молибдена Прокат Тантала Проволока термопарная ВР 5/20 Сплавы Вольфрама и Молибдена Ферросплавы Справочник Наши потребности О компании Статьи Молибденовая ",
+        " ПО ВОЛЬФРАМ Прокат Вольфрама Прокат Молибдена Прокат Тантала Проволока термопарная ВР 5/20 Сплавы Вольфрама и Молибдена Ферросплавы Справочник Наши потребности О компании Статьи Молибденовая проволока Молибд",
+        " ПО ВОЛЬФРАМ Прокат Вольфрама Прокат Молибдена Прокат Тантала Проволока термопарная ВР 5/20 Сплавы Вольфрама и Молибдена Ферросплавы Справочник Наши потребности О компании Статьи Молибденовая проволока Молибденовый пруток Мол",
+        " ПО ВОЛЬФРАМ Прокат Вольфрама Прокат Молибдена Прокат Тантала Проволока термопарная ВР 5/20 Сплавы Вольфрама и Молибдена Ферросплавы Справочник Наши потребности О компании Статьи Молибденовая проволока Молибденовый пруток Молибденовый лист ",
+        " Вольфрама Прокат Молибдена Прокат Тантала Проволока термопарная ВР 5/20 Сплавы Вольфрама и Молибдена Ферросплавы Справочник Наши потребности О компании Статьи Молибденовая проволока Молибденовый пруток Молибденовый лист Вольфрамовая проволока Вольфрамовые электроды В"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Industrial rolled product catalogue; quote date/price required.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "moliren",
+      "name": "Молирен",
+      "url": "https://moliren.ru/prajs-list.html",
+      "country": "Russia",
+      "metals": [
+        "Mo",
+        "W",
+        "FeMo",
+        "FeW"
+      ],
+      "kind": "producer",
+      "independenceGroup": "moliren",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://moliren.ru/prajs-list.html",
+        "checkedAt": "2026-12-03T23:44:58.624690+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "2b35e40f1532604404b9af4fa1fdc93b4154fc46b03ca7dd644533fff04e1178",
+        "bytes": 728
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Price list lists on-request amounts; no raw-metal price invented.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "vestamet",
+      "name": "Веста",
+      "url": "https://vestamet.ru/production",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "Ta",
+        "Nb",
+        "Zr"
+      ],
+      "kind": "supplier",
+      "independenceGroup": "vestamet",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://vestamet.ru/production",
+        "checkedAt": "2026-12-03T23:44:58.702981+00:00",
+        "status": 200,
+        "finalUrl": "https://vestamet.ru/production",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 115805,
+        "sha256": "169761bc98566bf426090dc95257a84b0218b0e67eac764a0fab1f37acc9148d",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "аша продукция Ниобиевый прокат Ниобиевый лист Ниобиевый пруток Ниобиевый штабик Вольфрам рениевые сплавы Вольфрам рениевая проволока Танталовый прокат Танталовый лист Танталовый пруток Молибденовый прокат Молибденовый лист Молибденовая полоса Молибденовый пруток Молиб",
+        "рокат Ниобиевый лист Ниобиевый пруток Ниобиевый штабик Вольфрам рениевые сплавы Вольфрам рениевая проволока Танталовый прокат Танталовый лист Танталовый пруток Молибденовый прокат Молибденовый лист Молибденовая полоса Молибденовый пруток Молибденовая проволока Молибде",
+        "ый пруток Ниобиевый штабик Вольфрам рениевые сплавы Вольфрам рениевая проволока Танталовый прокат Танталовый лист Танталовый пруток Молибденовый прокат Молибденовый лист Молибденовая полоса Молибденовый пруток Молибденовая проволока Молибденовая труба Вольфрамовый п",
+        "й штабик Вольфрам рениевые сплавы Вольфрам рениевая проволока Танталовый прокат Танталовый лист Танталовый пруток Молибденовый прокат Молибденовый лист Молибденовая полоса Молибденовый пруток Молибденовая проволока Молибденовая труба Вольфрамовый прокат Вольфрамовый",
+        "м рениевые сплавы Вольфрам рениевая проволока Танталовый прокат Танталовый лист Танталовый пруток Молибденовый прокат Молибденовый лист Молибденовая полоса Молибденовый пруток Молибденовая проволока Молибденовая труба Вольфрамовый прокат Вольфрамовый лист Вольфрамов"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Industrial rolled material offer; from-prices require date, tax and lot before engine admission.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "midural",
+      "name": "MidUral Group",
+      "url": "https://www.miduralgroup.ru/products-kzf.htm/14-ferrovoljfram",
+      "country": "Russia",
+      "metals": [
+        "FeW",
+        "Cr"
+      ],
+      "kind": "producer",
+      "independenceGroup": "midural",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.miduralgroup.ru/products-kzf.htm/14-ferrovoljfram",
+        "checkedAt": "2026-12-03T23:44:59.175176+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+        "bytes": 98
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Official FV70/75/80 composition; no public price assumed.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "dialgroupp",
+      "name": "ДИАЛ Групп",
+      "url": "https://dialgroupp.ru/wp-content/uploads/2026/03/%D0%9F%D1%80%D0%B0%D0%B9%D1%81-01.03.26.docx.pdf",
+      "country": "Russia",
+      "metals": [
+        "FeW",
+        "FeMo",
+        "Cr"
+      ],
+      "kind": "supplier",
+      "independenceGroup": "dialgroupp",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://dialgroupp.ru/wp-content/uploads/2026/03/%D0%9F%D1%80%D0%B0%D0%B9%D1%81-01.03.26.docx.pdf",
+        "checkedAt": "2026-12-03T23:45:04.917624+00:00",
+        "status": 200,
+        "finalUrl": "https://dialgroupp.ru/wp-content/uploads/2026/03/%D0%9F%D1%80%D0%B0%D0%B9%D1%81-01.03.26.docx.pdf",
+        "contentType": "application/pdf",
+        "bytes": 223289,
+        "sha256": "920c61ea5da5fbd11ad84a3b5488d327ba059d0ebcafcb6cbf281606102c089a",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "ООО ДИАЛ-ГРУПП прайс-лист на ФЕРРОСПЛАВЫ от01.03.2026",
+        "Цена с НДС за физ. тн; Цены указаны на объем от1тн",
+        "Хром металлический Х99 1 280 000; Ферровольфрам ФВ70 4 000 000; Ферромолибден ФМо55 3 500 000; ФМо60 3 600 000; склад Екатеринбург"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "verified_historical_wholesale_supplier_price",
+      "review": "Dated historical industrial price PDF01Mar2026; no current-price use.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "metalsmining",
+      "name": "Металз энд Майнинг",
+      "url": "https://public.metalsmining.ru/",
+      "country": "Russia",
+      "metals": [
+        "FeMo",
+        "FeW"
+      ],
+      "kind": "agency",
+      "independenceGroup": "metalsmining",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://public.metalsmining.ru/",
+        "checkedAt": "2026-12-03T23:45:00.847318+00:00",
+        "status": 403,
+        "error": "HTTP Error 403: Forbidden",
+        "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+        "bytes": 146
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Public methodology does not imply free quote-feed licence; CPT USD/kg-contained no-VAT series.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "component-reaktiv",
+      "name": "Компонент Реактив",
+      "url": "https://component-reaktiv.ru/metall.html",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "Ta",
+        "Nb",
+        "Cr",
+        "Co",
+        "Sn",
+        "Zn"
+      ],
+      "kind": "producer",
+      "independenceGroup": "component-reaktiv",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://component-reaktiv.ru/metall.html",
+        "checkedAt": "2026-12-03T23:45:01.937617+00:00",
+        "status": 200,
+        "finalUrl": "https://component-reaktiv.ru/metall.html",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 33382,
+        "sha256": "f69c4d4e2a9fa887b307c34bab5159a8b362fe0fe11f64a6c5420f2257dc8080",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "ь --> Доставка Тара О нас Новости Контакты Меню Контакты Металлы Цены указаны в руб/кг. без НДС и без стоимости Тары Главная Продукция Неорганические растворители Металлы Расшифровка cтандартов предприятия: СТП ТУ КОМП X-XXX-XX X - Содержание основного вещества, XXX",
+        "ставка Тара О нас Новости Контакты Меню Контакты Металлы Цены указаны в руб/кг. без НДС и без стоимости Тары Главная Продукция Неорганические растворители Металлы Расшифровка cтандартов предприятия: СТП ТУ КОМП X-XXX-XX X - Содержание основного вещества, XXX - Порядк",
+        "мер, XX - Год введения в производство Наименование реактива Квалификация Цена в руб/кг. без стоимости Тары Паспорт Алюминий Al Химически чистый 3 300.00 СТП ТУ КОМП 4-271-10 Химически чистый* 2 700.00 СТП ТУ КОМП 4-271-10 Висмут Bi Химически чистый 7 400.00 СТП ТУ К",
+        "й 7 400.00 СТП ТУ КОМП 3-273-10 Химически чистый* 6 600.00 СТП ТУ КОМП 3-273-10 Вольфрам W Чистый для анализа 6 300.00 СТП ТУ КОМП 3-684-13 Кадмий Cd Химически чистый 2 500.00 СТП ТУ КОМП 3-305-10 Химически чистый* 2 200.00 СТП ТУ КОМП 3-305-10 Кобальт Co Химически чи",
+        "й 2 500.00 СТП ТУ КОМП 3-305-10 Химически чистый* 2 200.00 СТП ТУ КОМП 3-305-10 Кобальт Co Химически чистый 14 200.00 СТП ТУ КОМП 2-313-11 Химически чистый* 13 400.00 СТП ТУ КОМП 2-313-11 Литий Li Химически чистый 46 500.00 за 1 кг. (фасовка 500г, цена с учетом тары)"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Laboratory reagent grades/packaging; reject as global wholesale industrial metal price.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "uzmis",
+      "name": "Уральский завод металлов и сплавов",
+      "url": "https://uzmis.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Zr",
+        "Sn",
+        "Zn"
+      ],
+      "kind": "producer",
+      "independenceGroup": "uzmis",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://uzmis.ru/",
+        "checkedAt": "2026-12-03T23:45:01.698915+00:00",
+        "status": 200,
+        "finalUrl": "https://uzmis.ru/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 21801,
+        "sha256": "f4025465b5adc7ea914f19c97400dd3d9820522343d3974b5eb9b84e4f684465",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "од Металлов и Сплавов Телефон +7 (343) 206 99 86 e-mail: zakaz@uzmis.ru Каталог ОЛОВО (химический символ — Sn; лат. Stannum) Предлагаем к поставкам: анод, пруток, проволоку, гранулы, а так же олово чистое: ОВЧ 000, О1ПЧ, 01,02,03, оловянные порошки ПО1,2,3. ЦИНК (х",
+        "ат. Stannum) Предлагаем к поставкам: анод, пруток, проволоку, гранулы, а так же олово чистое: ОВЧ 000, О1ПЧ, 01,02,03, оловянные порошки ПО1,2,3. ЦИНК (химический символ — Zn; лат. Zinc) Предлагаем к поставкам: анод, полусферу, чушку, гранулы, а так же цинковые спл",
+        "улы, а так же олово чистое: ОВЧ 000, О1ПЧ, 01,02,03, оловянные порошки ПО1,2,3. ЦИНК (химический символ — Zn; лат. Zinc) Предлагаем к поставкам: анод, полусферу, чушку, гранулы, а так же цинковые сплавы на заказ: ЦА, ЦВО, ЦВ, ЦОА, Ц0, Ц1, Ц2, Ц3, ЦА015, ЦА03, 04, ",
+        "n; лат. Zinc) Предлагаем к поставкам: анод, полусферу, чушку, гранулы, а так же цинковые сплавы на заказ: ЦА, ЦВО, ЦВ, ЦОА, Ц0, Ц1, Ц2, Ц3, ЦА015, ЦА03, 04, ЦА4,5,10,50,80ЦАМ По ГОСТ и ТУ НИКЕЛЬ (химический символ — Ni; лат. Nickel) Предлагаем к поставкам порошок,",
+        "ошок, аноды, катоды, гранулы, слитки: ПНЭ-1, Н0, Н1У, Н1, Н2, Н3, по ГОСТ и ТУ, Цирконий (химический символ — Zr; лат. Zirconium) Предлагаем к поставкам: пруток, гранулы, труба, катод, йодидный цирконий. ЦрОИт-7, Э-110, Э-635,110Б, 110Б4, 110Б43, 125, 702, 704,705, Ц"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Product catalogue; date and price needed.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "ural-olovo",
+      "name": "Урал Олово",
+      "url": "https://www.ural-olovo.ru/",
+      "country": "Russia",
+      "metals": [
+        "Sn",
+        "Zn",
+        "Cu"
+      ],
+      "kind": "producer",
+      "independenceGroup": "ural-olovo",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.ural-olovo.ru/",
+        "checkedAt": "2026-12-03T23:45:01.481155+00:00",
+        "status": 200,
+        "finalUrl": "https://www.ural-olovo.ru/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 154214,
+        "sha256": "a6533e7029ae937bf43485562fc7a0d41683d42e148259c9046c112308562c63",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " Металлургическая компания Урал-Олово О компании Прайс Контакты Продукция Баббит Баббит оловянный Б83 Баббит оловянный Б83с Баббит оловянный Б88 Баббит свинцовый Б16 Баббит свинцовый БН Припои Припой оловянно свинцовы",
+        "рипой оловянно свинцовый Припои специального назначения Припои в мелкой фасовке Олово Олово в слитках высокой чистоты ОВЧ 000 Олово в чушках Оловянный пруток Оловянная гранула Оловянный полусферический анод Цинк Цинк в чушках Сплавы горячего цинкования Сплавы цинко",
+        "оловянно свинцовый Припои специального назначения Припои в мелкой фасовке Олово Олово в слитках высокой чистоты ОВЧ 000 Олово в чушках Оловянный пруток Оловянная гранула Оловянный полусферический анод Цинк Цинк в чушках Сплавы горячего цинкования Сплавы цинковые ан",
+        "азначения Припои в мелкой фасовке Олово Олово в слитках высокой чистоты ОВЧ 000 Олово в чушках Оловянный пруток Оловянная гранула Оловянный полусферический анод Цинк Цинк в чушках Сплавы горячего цинкования Сплавы цинковые антифрикционные Сплавы цинковые литейные Г",
+        "лово в чушках Оловянный пруток Оловянная гранула Оловянный полусферический анод Цинк Цинк в чушках Сплавы горячего цинкования Сплавы цинковые антифрикционные Сплавы цинковые литейные Гранула цинковая Лигатуры на основе цинка Висмут Висмут металлический в слитке Ви"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Official tin/solder manufacturer price list candidate, grade separation essential. Direct/prays-list/200confirmedwholesaleRUB/kgVATincludedbasisbutallamountsДог.;nopublicnumericprice.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": {
+        "url": "https://www.ural-olovo.ru/prays-list/",
+        "status": 200,
+        "sha256": "053d3c910e9ea25fa6fbf4b6b3b71730bbcef5b1ff651dec849d6e9f7ff045de",
+        "checkedAt": "2026-12-03T23:50:47.435002+00:00",
+        "header": "Цена за1кг сНДС",
+        "tinGrades": [
+          "ОВЧ000",
+          "О1",
+          "О1ПЧ"
+        ],
+        "zincGrades": [
+          "ЦВ0",
+          "ЦВ",
+          "Ц0",
+          "Ц1",
+          "Ц2",
+          "Ц3"
+        ],
+        "amount": "Дог. for all products",
+        "lot": "wholesale; minimumquantitynotstated",
+        "decision": "No numerical source price published; contact notsent; cannotcalculatecurrentprice"
+      }
+    },
+    {
+      "id": "ferrolabs",
+      "name": "Ферролабс",
+      "url": "https://ferrolabs.ru/products/zvetnye-metally/",
+      "country": "Russia",
+      "metals": [
+        "Cu",
+        "Co",
+        "Sn",
+        "Zn"
+      ],
+      "kind": "producer",
+      "independenceGroup": "ferrolabs",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://ferrolabs.ru/products/zvetnye-metally/",
+        "checkedAt": "2026-12-03T23:45:01.936481+00:00",
+        "status": 200,
+        "finalUrl": "https://ferrolabs.ru/products/zvetnye-metally/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 93325,
+        "sha256": "40c54951636998a59fa70612a3d4ac3e1d86a6a290ba3ed3c45bcef69448142a",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "ить прайс-лист Скачать прайс --> Каталог Цветные металлы и сплавы Баббит Висмут Вольфрам Кобальт Магний Молибден Никель Олово Свинец Сурьма Цинк и цинковые сплавы Экзотермические смеси Ферросплавы Марганец Силикокальций Ферробор Феррованадий Ферровольфрам Ферромаргане",
+        "-лист Скачать прайс --> Каталог Цветные металлы и сплавы Баббит Висмут Вольфрам Кобальт Магний Молибден Никель Олово Свинец Сурьма Цинк и цинковые сплавы Экзотермические смеси Ферросплавы Марганец Силикокальций Ферробор Феррованадий Ферровольфрам Ферромарганец Ферром",
+        "райс --> Каталог Цветные металлы и сплавы Баббит Висмут Вольфрам Кобальт Магний Молибден Никель Олово Свинец Сурьма Цинк и цинковые сплавы Экзотермические смеси Ферросплавы Марганец Силикокальций Ферробор Феррованадий Ферровольфрам Ферромарганец Ферромолибден Ферронио",
+        " Цветные металлы и сплавы Баббит Висмут Вольфрам Кобальт Магний Молибден Никель Олово Свинец Сурьма Цинк и цинковые сплавы Экзотермические смеси Ферросплавы Марганец Силикокальций Ферробор Феррованадий Ферровольфрам Ферромарганец Ферромолибден Феррониобий Ферросили",
+        "плавы Баббит Висмут Вольфрам Кобальт Магний Молибден Никель Олово Свинец Сурьма Цинк и цинковые сплавы Экзотермические смеси Ферросплавы Марганец Силикокальций Ферробор Феррованадий Ферровольфрам Ферромарганец Ферромолибден Феррониобий Ферросиликоалюминий Ферросил"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Catalogue solicits quotation; no unallocated price or oxide-to-metal relabelling.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "metkhim",
+      "name": "НПП Метхим",
+      "url": "https://xn--e1agkc2as.xn--p1ai/pricing",
+      "country": "Russia",
+      "metals": [
+        "Co",
+        "Cr",
+        "Sn",
+        "Zn"
+      ],
+      "kind": "supplier",
+      "independenceGroup": "metkhim",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://xn--e1agkc2as.xn--p1ai/pricing",
+        "checkedAt": "2026-12-03T23:45:03.941858+00:00",
+        "status": 200,
+        "finalUrl": "https://xn--e1agkc2as.xn--p1ai/pricing",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 43144,
+        "sha256": "f27df8ed3711464660be78fd7ab431cce58f833878f642c4d8c1d7aeb00aa9f9",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        ": Главная Цены ЦЕНЫ НА ОСНОВНОЙ АССОРТИМЕНТ Наименование Цена от (р/кг) Аммоний вольфрамовокислый марка ПВА, ч, чда, осч 1300 Аммоний молибденовокислый ч, чда 1300 Алюминий оксид ч 100 Бериллий оксид ч 2000 Бор оксид осч 800 Бор карбид 1000 Ванадий (V) оксид ч 2000 Ва",
+        "ие Цена от (р/кг) Аммоний вольфрамовокислый марка ПВА, ч, чда, осч 1300 Аммоний молибденовокислый ч, чда 1300 Алюминий оксид ч 100 Бериллий оксид ч 2000 Бор оксид осч 800 Бор карбид 1000 Ванадий (V) оксид ч 2000 Ванадий карбид ч 3000 Висмут гранулированный ч 1500 Висм",
+        "300 Аммоний молибденовокислый ч, чда 1300 Алюминий оксид ч 100 Бериллий оксид ч 2000 Бор оксид осч 800 Бор карбид 1000 Ванадий (V) оксид ч 2000 Ванадий карбид ч 3000 Висмут гранулированный ч 1500 Висмут оксид ч, чда, хч 1000 Вольфрам оксид ч, чда 1600 Вольфрам кар",
+        "100 Бериллий оксид ч 2000 Бор оксид осч 800 Бор карбид 1000 Ванадий (V) оксид ч 2000 Ванадий карбид ч 3000 Висмут гранулированный ч 1500 Висмут оксид ч, чда, хч 1000 Вольфрам оксид ч, чда 1600 Вольфрам карбид ч 3000 Вольфрам борид ч дог Галлий оксид хч, осч 20000 ",
+        "анадий карбид ч 3000 Висмут гранулированный ч 1500 Висмут оксид ч, чда, хч 1000 Вольфрам оксид ч, чда 1600 Вольфрам карбид ч 3000 Вольфрам борид ч дог Галлий оксид хч, осч 20000 Галий азотнокислый чда 20000 Гадолиний оксид ГдО-Л 3000 Гольмий оксид ГоО-Л 8000 Европий о"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Oxide/salt/carbidic reagent products differ from pure metals.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "tantal-metall",
+      "name": "ГК Тантал",
+      "url": "https://tolyatti.tantal-metall.com/product-category/redkozemelnye-metally",
+      "country": "Russia",
+      "metals": [
+        "Ta",
+        "Zr",
+        "Nb"
+      ],
+      "kind": "supplier",
+      "independenceGroup": "tantal-metall",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://tolyatti.tantal-metall.com/product-category/redkozemelnye-metally",
+        "checkedAt": "2026-12-03T23:45:04.411977+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "3e2f82b829ccf05d0aab49642406ae753cdcd4ec1fec7e106c9145c38eab0768",
+        "bytes": 1493
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Regional mirrors one chain; rare-metal prices individually quoted, not a bulk market quote.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "himmetproduct",
+      "name": "Химметпродукт",
+      "url": "https://perm.himmetproduct.ru/produktsija_na_osnove_redkih_metallov_i_ih_splavov/",
+      "country": "Russia",
+      "metals": [
+        "Mo",
+        "FeMo",
+        "Ta",
+        "Nb",
+        "Zr"
+      ],
+      "kind": "supplier",
+      "independenceGroup": "himmetproduct",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://perm.himmetproduct.ru/produktsija_na_osnove_redkih_metallov_i_ih_splavov/",
+        "checkedAt": "2026-12-03T23:45:04.537623+00:00",
+        "status": 200,
+        "finalUrl": "https://perm.himmetproduct.ru/produktsija_na_osnove_redkih_metallov_i_ih_splavov/",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 131471,
+        "sha256": "38e527a2933abda652cd902bb2642e7e7ab65dafd4d3dce32516243ef50d95fc",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "гниевый порошок (8) Алюминиевый порошок (23) Бориды (44) Бронзовый порошок (21) Вольфрамат (28) Вольфрамовый порошок (12) Гафнаты (6) Гранулированная шихта (3) Графитовый порошок (11) Дактилоскопический порошок (10) Железный порошок (11) Карбиды (19) Компактированный ",
+        "(8) Алюминиевый порошок (23) Бориды (44) Бронзовый порошок (21) Вольфрамат (28) Вольфрамовый порошок (12) Гафнаты (6) Гранулированная шихта (3) Графитовый порошок (11) Дактилоскопический порошок (10) Железный порошок (11) Карбиды (19) Компактированный порошковый матер",
+        "ал (8) Магниевый порошок (4) Медный порошок (11) Металлиды (9) Метацирконат (9) Молибденовый порошок (7) Молотая сера (5) Никелевый порошок (31) Ниобиевый порошок (2) Нитриды (9) Окатыши железорудные (1) Оловянный порошок (5) Порошки нержавеющих сталей (3) Порошковая ",
+        "вянный порошок (5) Порошки нержавеющих сталей (3) Порошковая смесь (26) Порошок кобальта (3) Порошок латуни (1) Порошок наплавочный (23) Порошок теллура (1) Порошок циркония (3) Резистивный сплав (23) Релит зерновой, сферический (1) Самофлюсующийся порошок (19) Свинц",
+        "ьта (3) Порошок латуни (1) Порошок наплавочный (23) Порошок теллура (1) Порошок циркония (3) Резистивный сплав (23) Релит зерновой, сферический (1) Самофлюсующийся порошок (19) Свинцовый порошок (3) Силициды (14) Термореагирующий порошок (4) Титано-вольфрамовый карби"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Advertised metal forms and1kg orders; quote required, no global bulk price inferred.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "metralab",
+      "name": "MetraLab",
+      "url": "https://metralab.ru/tugoplavkie-metally",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeMo",
+        "Co",
+        "Ta",
+        "Nb",
+        "Zr"
+      ],
+      "kind": "scrap_buyer",
+      "independenceGroup": "metralab",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://metralab.ru/tugoplavkie-metally",
+        "checkedAt": "2026-12-03T23:45:05.449614+00:00",
+        "status": 200,
+        "finalUrl": "https://metralab.ru/tugoplavkie-metally",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 482425,
+        "sha256": "cad08e373f1a6636c16b713bd2ddc4d1341690244e3b3e8f65d76d435b1044fe",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " Приём вольфрама, молибдена и ВК/ТК в Москве | MetraLab metralab@mail.ru +7 991 224 81 67 +7 909 993 09 68 Главная Каталог и цены Тугоплавкие металлы Никель и жаропрочные сплавы Олово и оловосоде",
+        " Приём вольфрама, молибдена и ВК/ТК в Москве | MetraLab metralab@mail.ru +7 991 224 81 67 +7 909 993 09 68 Главная Каталог и цены Тугоплавкие металлы Никель и жаропрочные сплавы Олово и оловосодержащие спла",
+        "93 09 68 Главная Каталог и цены Тугоплавкие металлы Никель и жаропрочные сплавы Олово и оловосодержащие сплавы Редкие металлы Быстрорежущие стали Цветные металлы РЭЛ — платы и процессоры Как мы работаем Анализ Получить оценку Статьи и новости Контакты Главная Катал",
+        " Главная Каталог и цены Тугоплавкие металлы Никель и жаропрочные сплавы Олово и оловосодержащие сплавы Редкие металлы Быстрорежущие стали Цветные металлы РЭЛ — платы и процессоры Как мы работаем Анализ Получить оценку Статьи и новости Контакты Главная Каталог и цен",
+        "Контакты Главная Каталог и цены Тугоплавкие металлы Никель и жаропрочные сплавы Олово и оловосодержащие сплавы Редкие металлы Быстрорежущие стали Цветные металлы РЭЛ — платы и процессоры Как мы работаем Анализ Получить оценку Статьи и новости Контакты metralab@mail"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "02Nov2026 purchase/scrap bid list; kept separate from virgin physical metal wholesale.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "pmpk-lom",
+      "name": "ПМПК",
+      "url": "https://pmpk-lom.ru/lom/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "Ta",
+        "Nb",
+        "Zr",
+        "Sn"
+      ],
+      "kind": "scrap_buyer",
+      "independenceGroup": "pmpk-lom",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://pmpk-lom.ru/lom/",
+        "checkedAt": "2026-12-03T23:45:07.935819+00:00",
+        "status": 200,
+        "finalUrl": "https://pmpk-lom.ru/lom/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 180609,
+        "sha256": "6fcf49634fad64677aba3a391981a5d45226228216825757521c0c08c10341d2",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "аллов Покупаем дорого (все цены обговариваем персонально по каждому материалу): Молибден, вольфрам, ниобий, тантал, цирконий и все их сплавы по маркам и др. Покупаем прокат и лом Серебро из радиодеталей (К-52, ЭТО) 90 000 руб/кг Техническое серебро не магнитное Ag80% ",
+        "паем дорого (все цены обговариваем персонально по каждому материалу): Молибден, вольфрам, ниобий, тантал, цирконий и все их сплавы по маркам и др. Покупаем прокат и лом Серебро из радиодеталей (К-52, ЭТО) 90 000 руб/кг Техническое серебро не магнитное Ag80% 72 000 руб",
+        "о (все цены обговариваем персонально по каждому материалу): Молибден, вольфрам, ниобий, тантал, цирконий и все их сплавы по маркам и др. Покупаем прокат и лом Серебро из радиодеталей (К-52, ЭТО) 90 000 руб/кг Техническое серебро не магнитное Ag80% 72 000 руб/кг Техн",
+        "ены обговариваем персонально по каждому материалу): Молибден, вольфрам, ниобий, тантал, цирконий и все их сплавы по маркам и др. Покупаем прокат и лом Серебро из радиодеталей (К-52, ЭТО) 90 000 руб/кг Техническое серебро не магнитное Ag80% 72 000 руб/кг Техническое ",
+        "вариваем персонально по каждому материалу): Молибден, вольфрам, ниобий, тантал, цирконий и все их сплавы по маркам и др. Покупаем прокат и лом Серебро из радиодеталей (К-52, ЭТО) 90 000 руб/кг Техническое серебро не магнитное Ag80% 72 000 руб/кг Техническое серебро м"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Scrap procurement bids; not primary industrial metal selling price.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "vekomet",
+      "name": "ВеКо",
+      "url": "https://www.vekomet.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeMo",
+        "FeW",
+        "Co",
+        "Cr",
+        "Ta",
+        "Nb",
+        "Zr",
+        "Sn"
+      ],
+      "kind": "scrap_buyer",
+      "independenceGroup": "vekomet",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.vekomet.ru/",
+        "checkedAt": "2026-12-03T23:45:06.420939+00:00",
+        "status": 200,
+        "finalUrl": "https://www.vekomet.ru/",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 82303,
+        "sha256": "f6d8a6439a6aca92c1052d40699a309072fd97cdc2ddb8e6a7b6d5cd0a7ccbea",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "ов на его основе( Баббиты Б-83, Б-16,Пос30, Пос40, Пос61) 6.Тугоплавкие металлы Вольфрам, Молибден и сплавы (ВкТк,ВНД,ВНМ,ВНЖ..) 7.Ферросплавы ( FeMo,FeW,FeNb,FeCr,FeV,FeMn..) 8.Щелочные аккумуляторы ( НК, ТНЖ, ТПНЖ) 9. Платы электронные вcех видов (Материнские, Бытов",
+        "основе( Баббиты Б-83, Б-16,Пос30, Пос40, Пос61) 6.Тугоплавкие металлы Вольфрам, Молибден и сплавы (ВкТк,ВНД,ВНМ,ВНЖ..) 7.Ферросплавы ( FeMo,FeW,FeNb,FeCr,FeV,FeMn..) 8.Щелочные аккумуляторы ( НК, ТНЖ, ТПНЖ) 9. Платы электронные вcех видов (Материнские, Бытовые, Атс, П",
+        "ушными. НОВОСТИ Цены на медь показали максимальный рост за 10 месяцев 28 ноября 2026 г. 16:37 NALCO и РУСАЛ изучат возможности извлечения скандия из красного шлама 22 ноября 2026 г. 9:28 В РФ фиксируют снижение импорта нержавеющего проката 15 ноября 2026 г. 9:33 В",
+        "NALCO и РУСАЛ изучат возможности извлечения скандия из красного шлама 22 ноября 2026 г. 9:28 В РФ фиксируют снижение импорта нержавеющего проката 15 ноября 2026 г. 9:33 Вы можете оставить нам сообщение, мы ответим вам при первой возможности Как вас зовут: Ваш теле",
+        "бря 2026 г. 9:28 В РФ фиксируют снижение импорта нержавеющего проката 15 ноября 2026 г. 9:33 Вы можете оставить нам сообщение, мы ответим вам при первой возможности Как вас зовут: Ваш телефон или почта: Ваше сообщение ОТПРАВИТЬ НАШИ ПРЕИМУЩЕСТВА Оплата сразу на ме"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Scrap buyer differentiated by grade; no conversion to virgin market price.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "metal4u",
+      "name": "Металл4У",
+      "url": "https://metal4u.ru/catalog/by_id/653389",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo"
+      ],
+      "kind": "marketplace",
+      "independenceGroup": "metal4u",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://metal4u.ru/catalog/by_id/653389",
+        "checkedAt": "2026-12-03T23:45:07.677246+00:00",
+        "status": 200,
+        "finalUrl": "https://metal4u.ru/catalog/by_id/653389",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 5785,
+        "sha256": "f9b7cde7f544b8fd858c336970fdec96d5c9bce38a72ef92b957764a50297008",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "﻿﻿ Вольфрам ПО, ООО » На главную » О Журнале » График выхода и тематический план » Условия размещения рекламы » Цены на металл, металлопрокат » Статьи » План выставок » Подписка » Каталог пре",
+        "ыставок » Подписка » Каталог предприятий » Контакты » LME » Новости металлургии Вольфрам ПО, ООО Контактная информация Адрес: 107023, г. Москва, ул.Электрозаводская, д.21, корп.1, оф.207, Телефон: +7(495)999-6602; 287-4517 Факс: +7(495)287-4513 e-mail: powolfram@mail.",
+        "кс: +7(495)287-4513 e-mail: powolfram@mail.ru Сайт: http://wolframpo.ru ООО «ПО Вольфрам»; предлагает продукцию высокого качества и конкурентоспособные цены на вольфрам, молибден, ферросплавы, термопару ВР 5/20, прокат молибдена МЧ, МЧВП, ЦМ-2А, вольфрама, тантала и д",
+        "Вольфрам»; предлагает продукцию высокого качества и конкурентоспособные цены на вольфрам, молибден, ферросплавы, термопару ВР 5/20, прокат молибдена МЧ, МЧВП, ЦМ-2А, вольфрама, тантала и других изделий из цветного металла. Регион: Москва © Металлы и цены ",
+        " предлагает продукцию высокого качества и конкурентоспособные цены на вольфрам, молибден, ферросплавы, термопару ВР 5/20, прокат молибдена МЧ, МЧВП, ЦМ-2А, вольфрама, тантала и других изделий из цветного металла. Регион: Москва © Металлы и цены "
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Supplier listing requires specification, date, unit, independent seller.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "prcs",
+      "name": "ПРЦ",
+      "url": "https://prcs.ru/analytics-article/rossijskij-rynok-oksida-volframa-i-volframosoderzhaschej-produkcii-/",
+      "country": "Russia",
+      "metals": [
+        "W"
+      ],
+      "kind": "industry_report",
+      "independenceGroup": "prcs",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://prcs.ru/analytics-article/rossijskij-rynok-oksida-volframa-i-volframosoderzhaschej-produkcii-/",
+        "checkedAt": "2026-12-03T23:45:07.746155+00:00",
+        "status": 200,
+        "finalUrl": "https://prcs.ru/analytics-article/rossijskij-rynok-oksida-volframa-i-volframosoderzhaschej-produkcii-/",
+        "contentType": "text/html; charset=\"utf-8\"",
+        "bytes": 431750,
+        "sha256": "14d0cd6d89b56bf820f0728df4c358ce8ff16c994b165e2e27d47266e871aa53",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " Российский рынок вольфрама Услуги Разработка инвестиционного проекта Разработка бизнес-плана Маркетинговое исследование Финансовая модель проекта Разработка проектной и сметной документации Технико-экономи",
+        "работку моих персональных данных, в соответствии с Федеральным законом от 27.07.2006 года №152-ФЗ «О персональных данных», на условиях и для целей, определенных в Согласии на обработку персональных данных Отправить запрос * Обязательные для заполнения поля. \" clas",
+        "работки персональных данных ООО «ПКР» Главная > Рынки > Российский рынок оксида вольфрама и вольфрамосодержащей продукции Контакты Услуги Разработка инвестиционного проекта Разработка бизнес-плана Маркетинговое исследование Финансовая модель проекта Разработка проектн",
+        "ональных данных ООО «ПКР» Главная > Рынки > Российский рынок оксида вольфрама и вольфрамосодержащей продукции Контакты Услуги Разработка инвестиционного проекта Разработка бизнес-плана Маркетинговое исследование Финансовая модель проекта Разработка проектной и сметной",
+        "оника ЦОДы и Дата-центры Господдержка Рынки Технологии Инжиниринг Новости 19.11.2026 О нас Об Инвестиционной Группе «ПКР» ПКР в СМИ Аккредитация и партнёрство Наши заказчики Карьера в ПКР Информация для СМИ 23.07.2018 Отправить запрос на полную статью #Металлообра"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Public report context; full paid report not accessed, oxide price not pure W.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "radium",
+      "name": "Радиум",
+      "url": "https://radium.works/suppliers",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo"
+      ],
+      "kind": "producer",
+      "independenceGroup": "radium",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://radium.works/suppliers",
+        "checkedAt": "2026-12-03T23:45:09.177816+00:00",
+        "status": 200,
+        "finalUrl": "https://radium.works/suppliers",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 250450,
+        "sha256": "ebe0f0980c7066a1fd2041965b094074ccd381a74d727b26119690b3382c4d8e",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "оставок ожидаем ваших обращений в отдел закупок: ppu@radium.works 01 Изделия из вольфрама, молибдена Мы ищем производителей и поставщиков изделий из химически чистого вольфрама и молибдена. Для нужд производства требуется изготовлений деталей высокого качества по черт",
+        "даем ваших обращений в отдел закупок: ppu@radium.works 01 Изделия из вольфрама, молибдена Мы ищем производителей и поставщиков изделий из химически чистого вольфрама и молибдена. Для нужд производства требуется изготовлений деталей высокого качества по чертежам. Если ",
+        "ма, молибдена Мы ищем производителей и поставщиков изделий из химически чистого вольфрама и молибдена. Для нужд производства требуется изготовлений деталей высокого качества по чертежам. Если вы обладаете опытом в производстве таких материалов и готовы предложить инно",
+        "а Мы ищем производителей и поставщиков изделий из химически чистого вольфрама и молибдена. Для нужд производства требуется изготовлений деталей высокого качества по чертежам. Если вы обладаете опытом в производстве таких материалов и готовы предложить инновационные ре",
+        ", мы будем рады обсудить возможности взаимовыгодного сотрудничества. 02 Порошок вольфрама, молибдена, оксида алюминия Нашему производству необходимы поставщики химически чистых (от 99,5%) порошковых материалов: вольфрам (W), молибден (Mo), оксид алюминия (Al₂O₃). Разм"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Supplier/procurement information, not assigned a metal quote.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "bcm-m",
+      "name": "БСМ Металл",
+      "url": "https://magnitogorsk.bcm-m.ru/catalog/metallurgicheskoe-syre",
+      "country": "Russia",
+      "metals": [
+        "Sn",
+        "Cr",
+        "Co",
+        "Mo",
+        "W"
+      ],
+      "kind": "supplier",
+      "independenceGroup": "bcm-m",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://magnitogorsk.bcm-m.ru/catalog/metallurgicheskoe-syre",
+        "checkedAt": "2026-12-03T23:45:14.467952+00:00",
+        "status": null,
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Regional from-price listings are not verified dated bulk quotations.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "normet",
+      "name": "Нормет",
+      "url": "https://xn--h1aeawgfg.xn----8sbaracqferjhk1cvh2mk.xn--p1ai/",
+      "country": "Russia",
+      "metals": [
+        "FeW",
+        "FeMo",
+        "Cr"
+      ],
+      "kind": "supplier",
+      "independenceGroup": "normet",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://xn--h1aeawgfg.xn----8sbaracqferjhk1cvh2mk.xn--p1ai/",
+        "status": null,
+        "checkedAt": "2026-12-03T23:45:10.020672+00:00",
+        "error": "robots_disallowed_not_requested"
+      },
+      "robotsPermitsPath": false,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Sep2026 ferroalloy list; regional mirrors one chain; no undated current quote.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "nevareaktiv",
+      "name": "НеваРеактив",
+      "url": "https://www.nevareaktiv.ru/",
+      "country": "Russia",
+      "metals": [
+        "Co",
+        "Cr",
+        "Sn",
+        "Zn",
+        "W",
+        "Mo"
+      ],
+      "kind": "reagent_distributor",
+      "independenceGroup": "nevareaktiv",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.nevareaktiv.ru/",
+        "checkedAt": "2026-12-03T23:45:09.771583+00:00",
+        "status": 200,
+        "finalUrl": "https://www.nevareaktiv.ru/",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 44420,
+        "sha256": "08931c91abe20d931ef038df98e5b3b730e9dadfb5f589daa9bf0e8776c1e1c5",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "ик в ваших домах будет тепло, а в сердцах — уверенность в завтрашнем дне. 01.10.2026 Выставка «ExpoCoating MOSCOW - 2026» Приглашаем посетить стенд нашей компании на выставке «ExpoCoating 2026» 12.06.2026 День России С праздником, дорогие друзья! 31.05.2026 31 мая",
+        "рдцах — уверенность в завтрашнем дне. 01.10.2026 Выставка «ExpoCoating MOSCOW - 2026» Приглашаем посетить стенд нашей компании на выставке «ExpoCoating 2026» 12.06.2026 День России С праздником, дорогие друзья! 31.05.2026 31 мая - День Химика Поздравляем коллег с ",
+        "OSCOW - 2026» Приглашаем посетить стенд нашей компании на выставке «ExpoCoating 2026» 12.06.2026 День России С праздником, дорогие друзья! 31.05.2026 31 мая - День Химика Поздравляем коллег с профессиональным праздником! 27.05.2026 С днём рождения, любимый город! ",
+        "» Приглашаем посетить стенд нашей компании на выставке «ExpoCoating 2026» 12.06.2026 День России С праздником, дорогие друзья! 31.05.2026 31 мая - День Химика Поздравляем коллег с профессиональным праздником! 27.05.2026 С днём рождения, любимый город! Санкт-Петерб",
+        "е «ExpoCoating 2026» 12.06.2026 День России С праздником, дорогие друзья! 31.05.2026 31 мая - День Химика Поздравляем коллег с профессиональным праздником! 27.05.2026 С днём рождения, любимый город! Санкт-Петербургу исполняется 323 года Все новости Каталог | НеваР"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Chemically pure reagents and laboratory package sizes are not global bulk metal prices.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "texstomkom",
+      "name": "Техстомком",
+      "url": "https://texstomkom.ru/ct/katalog_texstomkom_2020.pdf",
+      "country": "Russia",
+      "metals": [
+        "Co",
+        "Cr",
+        "Mo"
+      ],
+      "kind": "dental_alloy",
+      "independenceGroup": "texstomkom",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://texstomkom.ru/ct/katalog_texstomkom_2020.pdf",
+        "checkedAt": "2026-12-03T23:45:11.017809+00:00",
+        "status": 200,
+        "finalUrl": "https://texstomkom.ru/ct/katalog_texstomkom_2020.pdf",
+        "contentType": "application/pdf",
+        "bytes": 520468,
+        "sha256": "92afe9ec8d0eb169267bc458382f0195dfc6dc420aa8c2c26c79d28ca66e7e6d",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        ">>/Pages 2 0 R/Type /Catalog>> endobj 2 0 obj > endobj 3 0 obj /CreationDate (D:20200115160814+03'00')/Creator (\\377\\376\\(\\000F\\000l\\000e\\000x\\000i\\000P\\000D\\000F\\000 \\000P\\000r\\000o\\000\\)\\000)/ICNAppName (FlexiPDF Pro)/ICNAppPlatform (Win)/ICNAppVersion (2.1.0)/K",
+        " (FlexiPDF Pro)/ICNAppPlatform (Win)/ICNAppVersion (2.1.0)/Keywords /ModDate (D:20210925182639)/Producer (www.ilovepdf.com)/Subject /Title >> endobj 4 0 obj >/Font >/Para >/Para1-10 >/Para1-11 >/Para1-12 >/Para1-13 >/Para1-14 >/Para1-15 >/Para1-16 > /Para1-17 >/Pa",
+        "\u0000 \u0000U\u0000S\u0000E\u0000 \u0000O\u0000R\u0000 \u0000O\u0000T\u0000H\u0000E\u0000R\u0000 \u0000D\u0000E\u0000A\u0000L\u0000I\u0000N\u0000G\u0000S\u0000 \u0000I\u0000N\u0000 \u0000T\u0000H\u0000E\u0000 \u0000S\u0000O\u0000F\u0000T\u0000W\u0000A\u0000R\u0000E\u0000.� 2017 The Monotype Corporation. All Rights Reserved. Hebrew OpenType Layout logic copyright � 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open sou",
+        "type Corporation. All Rights Reserved. Hebrew OpenType Layout logic copyright � 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.Times New Ro",
+        "rporation. All Rights Reserved. Hebrew OpenType Layout logic copyright � 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.Times New RomanRegu"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Dental Co-Cr-Mo alloys/finished special products; excluded as pure Co/Cr industrial price.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "minprom-alania",
+      "name": "Минпром РСО Алания",
+      "url": "https://minprom.alania.gov.ru/sites/minprom/files/media/pages/files/2026-06/%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93.pdf",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo"
+      ],
+      "kind": "government_catalogue",
+      "independenceGroup": "minprom-alania",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://minprom.alania.gov.ru/sites/minprom/files/media/pages/files/2026-06/%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93.pdf",
+        "checkedAt": "2026-12-03T23:45:21.421004+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+        "bytes": 91
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "2026 regional official manufacturer catalogue; specifications/producer discovery only.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "smr-company",
+      "name": "Сорский ферромолибденовый завод",
+      "url": "https://smr-company.ru/",
+      "country": "Russia",
+      "metals": [
+        "FeMo",
+        "Mo"
+      ],
+      "kind": "producer",
+      "independenceGroup": "smr-company",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://smr-company.ru/",
+        "status": null,
+        "checkedAt": "2026-12-03T23:45:12.079388+00:00",
+        "error": "robots_access_denied_not_bypassed"
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Official factory identified by governmentindustrial catalogue; no priced quote assumed.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "gkz",
+      "name": "ГКЗ Роснедра",
+      "url": "https://gkz-rf.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "Nb",
+        "Ta",
+        "Zr"
+      ],
+      "kind": "government",
+      "independenceGroup": "gkz",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://gkz-rf.ru/",
+        "checkedAt": "2026-12-03T23:45:12.956278+00:00",
+        "status": 200,
+        "finalUrl": "https://gkz-rf.ru/",
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 142343,
+        "sha256": "4774071e6fbb39092c8e844885e3713c00d8dde052d725e25f8efa3059268766",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "о предоставляемых в пользование участках недр Подробнее 100 лет ФБУ \"ГКЗ\" 08.05.2026 Новости ГОСУДАРСТВЕННАЯ КОМИССИЯ ПО ЗАПАСАМ ПОЛЕЗНЫХ ИСКОПАЕМЫХ В ГОДЫ ВОВ Подробнее Новости Все новости Памяти Елены Станиславовны Ловчевой 29.09.2026 Российская делегация принял",
+        "ОДЫ ВОВ Подробнее Новости Все новости Памяти Елены Станиславовны Ловчевой 29.09.2026 Российская делегация приняла участие в мероприятиях China Mining 2026 в Тяньцзине 21.09.2026 Памяти Артура Евгеньевича Растрогина 10.08.2026 Памяти Гатиятуллина Н.С. 25.07.2026 В ",
+        "вой 29.09.2026 Российская делегация приняла участие в мероприятиях China Mining 2026 в Тяньцзине 21.09.2026 Памяти Артура Евгеньевича Растрогина 10.08.2026 Памяти Гатиятуллина Н.С. 25.07.2026 В Москве прошла конференция «Трудноизвлекаемые запасы – настоящее и буду",
+        "ая делегация приняла участие в мероприятиях China Mining 2026 в Тяньцзине 21.09.2026 Памяти Артура Евгеньевича Растрогина 10.08.2026 Памяти Гатиятуллина Н.С. 25.07.2026 В Москве прошла конференция «Трудноизвлекаемые запасы – настоящее и будущее» 17.06.2026 В Росто",
+        "a Mining 2026 в Тяньцзине 21.09.2026 Памяти Артура Евгеньевича Растрогина 10.08.2026 Памяти Гатиятуллина Н.С. 25.07.2026 В Москве прошла конференция «Трудноизвлекаемые запасы – настоящее и будущее» 17.06.2026 В Ростове-на-Дону прошла научно-практическая конференци"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Product classification/resource context, not metal price.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "meganorm",
+      "name": "Меганорм ИТС24-2025",
+      "url": "https://meganorm.ru/mega_doc/norm_update_01032026/zaklyuchenie/0/its_24-2025_informatsionno-tekhnicheskiy_spravochnik_po.html",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "Nb",
+        "Ta",
+        "Zr"
+      ],
+      "kind": "standards",
+      "independenceGroup": "meganorm",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://meganorm.ru/mega_doc/norm_update_01032026/zaklyuchenie/0/its_24-2025_informatsionno-tekhnicheskiy_spravochnik_po.html",
+        "checkedAt": "2026-12-03T23:45:13.300916+00:00",
+        "status": 200,
+        "finalUrl": "https://meganorm.ru/mega_doc/norm_update_01032026/zaklyuchenie/0/its_24-2025_informatsionno-tekhnicheskiy_spravochnik_po.html",
+        "contentType": "text/html",
+        "bytes": 524289,
+        "sha256": "4c44cc170f6aa01ddeeb597fa2f31cf7fa26e081fbe36db745a947ee6a37498f",
+        "truncated": true
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " \"ИТС 24-2025. Информационно-технический справочник по наилучшим доступным технологиям. Производство редких и редкоземельных металлов\" (утв. Приказом Росстандарта от 15.12.2025 N 2763) Главная ",
+        "зводство редких и редкоземельных металлов\" (утв. Приказом Росстандарта от 15.12.2025 N 2763) Главная // Актуальные документы // Актуальные документы (обновление 01.02.2026 по 01.03.2026) // Заключение СПРАВКА Источник публикации М.: Бюро НДТ, 2025 Примечание к док",
+        "2763) Главная // Актуальные документы // Актуальные документы (обновление 01.02.2026 по 01.03.2026) // Заключение СПРАВКА Источник публикации М.: Бюро НДТ, 2025 Примечание к документу Документ вводится в действие с 01.09.2026. Текст документа приведен в соответств",
+        "// Актуальные документы // Актуальные документы (обновление 01.02.2026 по 01.03.2026) // Заключение СПРАВКА Источник публикации М.: Бюро НДТ, 2025 Примечание к документу Документ вводится в действие с 01.09.2026. Текст документа приведен в соответствии с публикаци",
+        ".02.2026 по 01.03.2026) // Заключение СПРАВКА Источник публикации М.: Бюро НДТ, 2025 Примечание к документу Документ вводится в действие с 01.09.2026. Текст документа приведен в соответствии с публикацией на сайте https://www.rst.gov.ru/portal/gost по состоянию на"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "BAT technology/process and production context; no arbitrary oxide recovery coefficient. Bounded response exceeded512KiB; incomplete page, not counted as complete-document validation.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "etpgpb",
+      "name": "ЭТП ГПБ",
+      "url": "https://etpgpb.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeMo",
+        "FeW",
+        "Sn",
+        "Zn",
+        "Cu",
+        "Al",
+        "Cr",
+        "Co",
+        "Zr",
+        "Nb",
+        "Ta"
+      ],
+      "kind": "tender",
+      "independenceGroup": "etpgpb",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://etpgpb.ru/",
+        "checkedAt": "2026-12-03T23:45:17.969846+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+        "bytes": 91
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Public notices; allocated award lines and terms required, no auth/CAPTCHA bypass.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "tenderpro",
+      "name": "Tender Pro",
+      "url": "https://www.tender.pro/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeMo",
+        "FeW",
+        "Sn",
+        "Zn",
+        "Cu",
+        "Al",
+        "Cr",
+        "Co",
+        "Zr",
+        "Nb",
+        "Ta"
+      ],
+      "kind": "tender",
+      "independenceGroup": "tenderpro",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.tender.pro/",
+        "checkedAt": "2026-12-03T23:45:15.749161+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "e0b936c70cf0dc0728d4850a90429faba6cd7f812d1616967510797db92a9248",
+        "bytes": 6453
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Procedures include requests/second stages, not assumed concluded contracts.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "metaltorg",
+      "name": "МеталлТорг",
+      "url": "https://www.metaltorg.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeMo",
+        "FeW",
+        "Sn",
+        "Zn",
+        "Cu",
+        "Al",
+        "Cr",
+        "Co",
+        "Zr",
+        "Nb",
+        "Ta"
+      ],
+      "kind": "industry_agency",
+      "independenceGroup": "metaltorg",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.metaltorg.ru/",
+        "checkedAt": "2026-12-03T23:45:16.383894+00:00",
+        "status": 200,
+        "finalUrl": "https://www.metaltorg.ru/",
+        "contentType": "text/html; charset=windows-1251",
+        "bytes": 103989,
+        "sha256": "013842a2de4d1fe3d7af0c4b60b2c91001ac0dc2de0e8bfe8c3169cfdd78d6a6",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " ������� � �������� �������� ����� �� ����� ������ ������� ��������: �������� � 2026 ���� � ������ ��������� � ���� s2s.ru: ������� ������� � �����, ����, ������� ��������, ������� � �������. ������������ ����� ���������� pdo.ru: ����, ����� � ����������� ������� ",
+        "������� ������� � ����� �� ������ � ��������. ������� ����� �������� 03 ������� 2026 �. 23:27 Bawden Capital: ������� ����� ��� ���������� 21:58 ��������� ������� ����� �� ������ ��������� ���� � 2027 ���� 14:29 � ������� � �������� ���� ����������� ����� �/� ����",
+        "� ����� ��� ���������� 21:58 ��������� ������� ����� �� ������ ��������� ���� � 2027 ���� 14:29 � ������� � �������� ���� ����������� ����� �/� ����� ����������� �� ��������� ������� 14:01 � ������� ����������� ����� �/� ����� ����������� �� ������������� ������� ",
+        "���. ������������ ������� ����������� ������ ����������� ����� ������� �������� 2000 10 ���. �������� �������� ������������ � 3-� �������� 2026 �. ��� ������� ��������... ��������������� �����������, ������������ ������ �� ���������������� ������������: 144 �� \"��",
+        "��� ������� �������� 2000 10 ���. �������� �������� ������������ � 3-� �������� 2026 �. ��� ������� ��������... ��������������� �����������, ������������ ������ �� ���������������� ������������: 144 �� \"������� ����\" �������� ���������� �� ������� �.�. ���������� "
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Free publications vs subscription databank rights remain separate.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "metalinfo",
+      "name": "Металлоснабжение и сбыт",
+      "url": "https://www.metalinfo.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeMo",
+        "FeW",
+        "Sn",
+        "Zn",
+        "Cu",
+        "Al",
+        "Cr",
+        "Co",
+        "Zr",
+        "Nb",
+        "Ta"
+      ],
+      "kind": "industry_news",
+      "independenceGroup": "metalinfo",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.metalinfo.ru/",
+        "checkedAt": "2026-12-03T23:45:17.120709+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "259e5f5d1e7a53890c4c6020ce592c091e71531abfe46b104aeeddbbada7409e",
+        "bytes": 7120
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Article facts may be attributed; news not firm price transaction/feed licence.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "metalresearch",
+      "name": "МеталлРесерч",
+      "url": "https://www.metalresearch.ru/",
+      "country": "Russia",
+      "metals": [
+        "W",
+        "Mo",
+        "FeMo",
+        "FeW",
+        "Sn",
+        "Zn",
+        "Cu",
+        "Al",
+        "Cr",
+        "Co",
+        "Zr",
+        "Nb",
+        "Ta"
+      ],
+      "kind": "industry_agency",
+      "independenceGroup": "metalresearch",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.metalresearch.ru/",
+        "checkedAt": "2026-12-03T23:45:17.589969+00:00",
+        "status": 200,
+        "finalUrl": "https://www.metalresearch.ru/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 58021,
+        "sha256": "795d937036f0bc4b87d791f2bf0d0977c8269d9af8d6277afb2284af6a3e09e5",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " Заказать анализ рынка в 2026 году — Стоимость и сроки проведения | MetalResearch MetalResearch Металлургические исследования Рейтинг компаний маркетинговых исследований Рейтинг маркетинговых компаний Маркетин",
+        "ричного свинца) Рынок свинцовых аккумуляторов Рынок свинцовых контейнеров Рынок цинка Рынок вторичного цинка (ломов цинка) Рынок оксидов цинка Рынок цинковых порошков Рынок олова Рынок вторичного олова (ломов олова) Рынок оловянной проволоки Рынок драгметаллов Рын",
+        "винцовых аккумуляторов Рынок свинцовых контейнеров Рынок цинка Рынок вторичного цинка (ломов цинка) Рынок оксидов цинка Рынок цинковых порошков Рынок олова Рынок вторичного олова (ломов олова) Рынок оловянной проволоки Рынок драгметаллов Рынок электронного лома Ры",
+        "муляторов Рынок свинцовых контейнеров Рынок цинка Рынок вторичного цинка (ломов цинка) Рынок оксидов цинка Рынок цинковых порошков Рынок олова Рынок вторичного олова (ломов олова) Рынок оловянной проволоки Рынок драгметаллов Рынок электронного лома Рынок катализат",
+        "овых контейнеров Рынок цинка Рынок вторичного цинка (ломов цинка) Рынок оксидов цинка Рынок цинковых порошков Рынок олова Рынок вторичного олова (ломов олова) Рынок оловянной проволоки Рынок драгметаллов Рынок электронного лома Рынок катализаторов с содержанием ДМ"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Research report advertisement not free raw quote dataset.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "cink",
+      "name": "Челябинский цинковый завод",
+      "url": "https://www.zinc.ru/",
+      "country": "Russia",
+      "metals": [
+        "Zn"
+      ],
+      "kind": "producer",
+      "independenceGroup": "ugmk-group",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.zinc.ru/",
+        "checkedAt": "2026-12-03T23:45:19.843522+00:00",
+        "status": 200,
+        "finalUrl": "https://www.zinc.ru/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 32149,
+        "sha256": "ca8daf92d2f978fe734d267ee17980616a03b12eacaa9bba063ece0e93acf55f",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " Челябинский цинковый завод АО 8 800 600 66 55 Войти Соц.сети --> Меню О компании Деятельность Персонал Экология Новости Контакты Соц.сети --> О компании Деятельность Персонал Экология Новости Конт",
+        "тельность Персонал Экология Новости Контакты 8 800 600 66 55 Войти Качественный цинк для качественной жизни Подробнее Качественный цинк для качественной жизни. Подробнее Качественный цинк для качественной жизни Подробнее О компании О нас Деятельность Продукция Тех",
+        "600 66 55 Войти Качественный цинк для качественной жизни Подробнее Качественный цинк для качественной жизни. Подробнее Качественный цинк для качественной жизни Подробнее О компании О нас Деятельность Продукция Технология Экология Результаты спецоценки Персонал Под",
+        "изни Подробнее Качественный цинк для качественной жизни. Подробнее Качественный цинк для качественной жизни Подробнее О компании О нас Деятельность Продукция Технология Экология Результаты спецоценки Персонал Подготовка и обучение персонала Отправить резюме Акцион",
+        "Контакты Как с нами связаться Реквизиты Приглашаем сотрудничать АО «Челябинский цинковый завод» приглашает к сотрудничеству проектные организации для выполнения проектов строительства, реконструкции, технического перевооружения и ремонта объектов завода. Приглашаю"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Official primary zinc product/pricing candidate; corporate affiliation not independentUMMC ifsame. Domain zinc.ru resolved official CHCZ title, not a quoted cash zinc series.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "kzocm",
+      "name": "Кировский ОЦМ",
+      "url": "https://www.kzocm.ru/",
+      "country": "Russia",
+      "metals": [
+        "Cu",
+        "Zn"
+      ],
+      "kind": "producer",
+      "independenceGroup": "kzocm",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://www.kzocm.ru/",
+        "status": null,
+        "checkedAt": "2026-12-03T23:45:20.537107+00:00",
+        "error": "robots_disallowed_not_requested"
+      },
+      "robotsPermitsPath": false,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "Rolled/brass finished products not rawcopper/zinc global spot.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "ezocm",
+      "name": "Екатеринбургский ОЦМ",
+      "url": "https://ezocm.ru/",
+      "country": "Russia",
+      "metals": [
+        "Ta",
+        "Nb",
+        "Zr"
+      ],
+      "kind": "producer",
+      "independenceGroup": "ezocm",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://ezocm.ru/",
+        "checkedAt": "2026-12-03T23:45:21.010189+00:00",
+        "status": 200,
+        "finalUrl": "https://ezocm.ru/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 74209,
+        "sha256": "0d133ff23f0d4746b6dc857afc6be2fa71540cac8fbcd8a152038419a0a24df1",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "311‑46‑00 mail@ezocm.ru Лаборатория Закупки Тендеры Производство Документы 1916-2026 © Plaurum АО «ЕЗ ОЦМ» +7 (343) 311‑46‑00 Ru En О заводе Карьера Сотрудничество Продукция Услуги Пресс-центр Контакты Лаборатория Закупки Тендеры Производство Назад О заводе Сотруд",
+        "ральная аналитическая лаборатория (ЦАЛ) Управление персоналом Пресс-служба 1916-2024 © Plaurum АО «ЕЗ ОЦМ» Политика в области обработки персональных данных +7 (343) 311‑46‑00 mail@ezocm.ru Ru En Поиск по сайту Найти Производство драгоценных металлов и изделий ЕЗ О",
+        "М представит продукцию из драгоценных металлов на международной выставке «ХИМИЯ-2026» 02.11.2026 Новости ЕЗ ОЦМ направит на развитие производства порядка 3 млрд рублей до 2030 года 23.10.2026 Новости На ЕЗ ОЦМ прошли экскурсии для студентов екатеринбургских коллед",
+        " продукцию из драгоценных металлов на международной выставке «ХИМИЯ-2026» 02.11.2026 Новости ЕЗ ОЦМ направит на развитие производства порядка 3 млрд рублей до 2030 года 23.10.2026 Новости На ЕЗ ОЦМ прошли экскурсии для студентов екатеринбургских колледжей 22.05.20",
+        ".2026 Новости ЕЗ ОЦМ направит на развитие производства порядка 3 млрд рублей до 2030 года 23.10.2026 Новости На ЕЗ ОЦМ прошли экскурсии для студентов екатеринбургских колледжей 22.05.2026 Новости ЕЗ ОЦМ представил свою продукцию на международной выставке «ХИМИЯ-20"
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Specialty product catalogue; purity/industrial quote required.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "giredmet",
+      "name": "Гиредмет",
+      "url": "https://giredmet.ru/",
+      "country": "Russia",
+      "metals": [
+        "Ta",
+        "Nb",
+        "Zr",
+        "W",
+        "Mo"
+      ],
+      "kind": "research_producer",
+      "independenceGroup": "giredmet",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://giredmet.ru/",
+        "checkedAt": "2026-12-03T23:45:22.371498+00:00",
+        "status": 200,
+        "finalUrl": "https://giredmet.ru/ru/",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 82094,
+        "sha256": "29fd98ce88c0af34ac29c3e399cfc4aaeeb99e088ba99e718c843031ae9e32bd",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        "а технологий Контакты III Международная научно-практическая конференция «РЕДМЕТ-2024» 3-5 апреля, Москва Нам 90 лет --> --> --> --> НОВОСТИ 15 Ноябрь 2026 Исполняется 100 лет со дня рождения Эллина Бочкарёва – выдающегося ученого и руководителя «Гиредмета» с 1973 ",
+        "я «РЕДМЕТ-2024» 3-5 апреля, Москва Нам 90 лет --> --> --> --> НОВОСТИ 15 Ноябрь 2026 Исполняется 100 лет со дня рождения Эллина Бочкарёва – выдающегося ученого и руководителя «Гиредмета» с 1973 по 2000 годы Подробнее 28 Октябрь 2026 В материаловедческих институтах",
+        "ния Эллина Бочкарёва – выдающегося ученого и руководителя «Гиредмета» с 1973 по 2000 годы Подробнее 28 Октябрь 2026 В материаловедческих институтах Химико-технологического кластера «Росатома» прошел День директора Подробнее 22 Октябрь 2026 В институте «Гиредмет» п",
+        "ося ученого и руководителя «Гиредмета» с 1973 по 2000 годы Подробнее 28 Октябрь 2026 В материаловедческих институтах Химико-технологического кластера «Росатома» прошел День директора Подробнее 22 Октябрь 2026 В институте «Гиредмет» прошли технические туры для студ",
+        "технологического кластера «Росатома» прошел День директора Подробнее 22 Октябрь 2026 В институте «Гиредмет» прошли технические туры для студентов РТУ МИРЭА Подробнее 22 Октябрь 2026 Росатом определил приоритеты развития материаловедческих институтов ХТК Подробнее "
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "Material/process specifications and procurement; no arbitrary price conversion.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "specmetal-extended",
+      "name": "СпецМеталлМастер",
+      "url": "https://specmetal.ru/mirovye-ceny/cena-na-hrom",
+      "country": "Russia",
+      "metals": [
+        "Cr",
+        "Co"
+      ],
+      "kind": "published_reference",
+      "independenceGroup": "specmetal-undisclosed-upstream",
+      "newRegistryDomain": true,
+      "http": {
+        "url": "https://specmetal.ru/mirovye-ceny/cena-na-hrom",
+        "checkedAt": "2026-12-03T23:45:22.503803+00:00",
+        "status": 200,
+        "finalUrl": "https://specmetal.ru/mirovye-ceny/cena-na-hrom",
+        "contentType": "text/html; charset=UTF-8",
+        "bytes": 57448,
+        "sha256": "c4ba371eb5ae59c097af1164e79df727cffffae5e7641fdcdf8f7900cdbf173b",
+        "truncated": false
+      },
+      "robotsPermitsPath": true,
+      "evidenceExcerpts": [
+        " .snowflake svg path { fill: #78aece !important; } Цены на ХРОМ (≥99%) | CR | СпецМеталлМастер В связи с резким изменением цен на бирже металлов- цены действительны ОДИН рабочий день! Цены уточняйте у менеджеров! 8 800 500 53 63 zakaz@specmeta",
+        ") ( 0 ) Ru En О нас Каталог Тугоплавкие металлы Редкоземельные и редкие металлы Вольфрамовые электроды Порошки металлов Изделия Твердые сплавы Услуги Гибка листового металла Лазерная резка металла Сварочные работы Фрезерные работы Токарные работы Электроэрозионная обр",
+        "Контакты Меню О нас Каталог Тугоплавкие металлы Редкоземельные и редкие металлы Вольфрамовые электроды Порошки металлов Изделия Твердые сплавы Услуги Гибка листового металла Лазерная резка металла Сварочные работы Фрезерные работы Токарные работы Электроэрозионная обр",
+        "икатов Контакты 8 800 500 53 63 zakaz@specmetal.ru Главная Мировые цены Цена на ХРОМ Цена на ХРОМ Содержание: Cr≥99% Индекс металла: CR Последняя цена Telegram Max Цена на ОКСИД ХРОМА 4176 +0,05 % Последняя цена 03.12.2026 Цена на ТРИОКСИД ХРОМА 3281 +0,03 % После",
+        "ты 8 800 500 53 63 zakaz@specmetal.ru Главная Мировые цены Цена на ХРОМ Цена на ХРОМ Содержание: Cr≥99% Индекс металла: CR Последняя цена Telegram Max Цена на ОКСИД ХРОМА 4176 +0,05 % Последняя цена 03.12.2026 Цена на ТРИОКСИД ХРОМА 3281 +0,03 % Последняя цена 03."
+      ],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_available",
+      "review": "One undisclosed upstream chain; rawUSD/t verified;private limited reference only, no commercialfeed licence.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    },
+    {
+      "id": "rosstat-rare-method",
+      "name": "Росстат методика редких металлов",
+      "url": "https://rosstat.gov.ru/storage/mediabank/MET_N_090405.pdf",
+      "country": "Russia",
+      "metals": [
+        "FeMo",
+        "W",
+        "Nb",
+        "Ta",
+        "Zr"
+      ],
+      "kind": "official_statistics",
+      "independenceGroup": "rosstat-rare-method",
+      "newRegistryDomain": false,
+      "http": {
+        "url": "https://rosstat.gov.ru/storage/mediabank/MET_N_090405.pdf",
+        "checkedAt": "2026-12-03T23:45:24.516626+00:00",
+        "status": 503,
+        "error": "HTTP Error 503: Service Unavailable",
+        "sha256": "33fbc61ad080ef68dd7a6479f8c53f1bf864dba2930567dbbc4ceb47490a1909",
+        "bytes": 98
+      },
+      "robotsPermitsPath": null,
+      "evidenceExcerpts": [],
+      "rights": {
+        "commercialReuse": "not_confirmed",
+        "automaticCollection": "not_authorized_by_this_review",
+        "robotsIsNotLicense": true
+      },
+      "status": "reviewed_unavailable",
+      "review": "2024 comparable weighted statisticalprices are historicalcontext only, not currentphysical metal prices.",
+      "integrationDecision": "research_only_pending_legal_and_specification_validation",
+      "pricePageEvidence": null
+    }
+  ],
+  "limitations": [
+    "No Russian quoted source in this review proves a reusable commercial price-feed licence. Robots rules are not a copyright licence.",
+    "Catalogue listings without original quote date, grade, unit, lot and VAT basis are not current bulk market prices.",
+    "Scrap procurement bids remain separate from virgin primary metal prices.",
+    "Initial procurement budgets and aggregate contracts are never assigned as metal unit prices.",
+    "Supplier subsidiaries and regional mirrors count as one chain.",
+    "USSR/2024methodology values, oldPricePDFs and processingcostproxies remain datedcontext, not currentprices."
+  ]
+}

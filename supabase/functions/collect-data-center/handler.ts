@@ -1,4 +1,5 @@
 import { CenterSourceError } from "./errors.ts";
+import { ingestCenterBatch } from "./ingest.ts";
 import { bcrpRequest, parseBcrp } from "../../../shared/bcrp.ts";
 import { collectProzorro } from "./prozorro.ts";
 import { collectFoundry } from "./foundry.ts";
@@ -327,14 +328,7 @@ export async function handler(req: Request) {
         const r = await collectCenterSource(id, cursor);
         seen = r.seen;
         cursor = r.cursor;
-        const save = await db.rpc("data_center_ingest", {
-          p_source: id,
-          p_records: r.records,
-          p_url: r.url,
-          p_body: r.raw,
-        });
-        if (save.error) throw new JobError("dc_observation_write_failed");
-        written += save.data ?? 0;
+        written += await ingestCenterBatch(db, id, r);
       } catch (e) {
         failed++;
         error = safeError(e);

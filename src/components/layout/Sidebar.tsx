@@ -8,6 +8,7 @@ import {
   Radar,
   ChartNoAxesCombined,
   Download,
+  FileText,
   type LucideIcon,
 } from "lucide-react";
 import Logo from "@/components/brand/Logo";
@@ -24,6 +25,7 @@ export type Section =
   | "monitor"
   | "alfa-index"
   | "reports"
+  | "tenders"
   | "smm";
 
 const NAV_ITEMS: {
@@ -43,6 +45,7 @@ const NAV_ITEMS: {
   { id: "analytics", label: "Аналитика", icon: TrendingUp },
   { id: "news", label: "Новости", icon: Activity },
   { id: "monitor", label: "Монитор рынка", icon: Radar },
+  { id: "tenders", label: "Тендеры", icon: FileText },
   { id: "sources", label: "Источники", icon: Database },
   { id: "ai", label: "ИИ-аналитик", icon: Bot },
   { id: "smm", label: "SMM · личный кабинет", icon: Database },

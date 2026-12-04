@@ -43,6 +43,8 @@ export async function handler(req: Request) {
           method: ENGINE4_VERSION,
           revision: ENGINE4_REVISION,
           cached: true,
+          inputSnapshotAt: input.inputSnapshotAt ?? null,
+          inputSnapshotChangeId: input.inputSnapshotChangeId ?? null,
           publicPricesWritten: 0,
         },
       };
@@ -58,6 +60,8 @@ export async function handler(req: Request) {
         method: ENGINE4_VERSION,
         revision: ENGINE4_REVISION,
         cached: false,
+        inputSnapshotAt: input.inputSnapshotAt ?? null,
+        inputSnapshotChangeId: input.inputSnapshotChangeId ?? null,
         experimentalMetals: report.experimentalMetals,
         commercialExperimentalMetals: report.commercialExperimentalMetals,
         validatedMetals: 0,

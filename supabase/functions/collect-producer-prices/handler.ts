@@ -3,7 +3,9 @@ import { collectProducers } from "../collect-data-center/producers.ts";
 import { CenterSourceError } from "../collect-data-center/errors.ts";
 import { collectRarePrices } from "../collect-data-center/rare.ts";
 import { RARE_SOURCE } from "../../../shared/rareMetalPrices.ts";
-const SOURCES = ["vedanta-producers", RARE_SOURCE];
+import { GLOBAL_RARE_SOURCE } from "../../../shared/globalRareProfiles.ts";
+import { collectExtendedRarePrices } from "../collect-data-center/globalRare.ts";
+const SOURCES = ["vedanta-producers", RARE_SOURCE, GLOBAL_RARE_SOURCE];
 /** Isolate PDF extraction from the existing 65-second multi-source collection loop. */
 export function handler(req: Request) {
   return scheduledJob(req, "collect-producer-prices", async (db) => {
@@ -34,7 +36,9 @@ export function handler(req: Request) {
         written = 0;
       try {
         const data =
-          source === RARE_SOURCE
+          source === GLOBAL_RARE_SOURCE
+            ? await collectExtendedRarePrices(Date.now())
+            : source === RARE_SOURCE
             ? await collectRarePrices(Date.now())
             : await collectProducers(cursor, Date.now());
         cursor = data.cursor;
