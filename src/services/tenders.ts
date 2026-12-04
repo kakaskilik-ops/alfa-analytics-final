@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { fetchMonitorData, type MonitorRow } from "./monitor";
 import type { CenterRow } from "./dataCenter";
+import { METAL_IDS } from "../../supabase/functions/_shared/universe";
 import { MONITOR_STAGES, MONITOR_PRICE_KINDS, MONITOR_AMOUNT_BASES } from "../../shared/monitor";
 
 export type TenderDirection = "purchase" | "sale" | "unknown";
@@ -70,7 +71,7 @@ export const TENDER_KINDS: Record<string, string> = {
   signed_contract: "Подписанный контракт", tender_event: "Сведения о процедуре", executed_trade: "Подтверждённое исполнение",
 };
 export function centerTender(row: CenterRow): TenderRecord | null {
-  if (!Object.prototype.hasOwnProperty.call(TENDER_KINDS, row.kind) || !safeUrl(row.source_url)) return null;
+  if (!row.metal_ids.some(id => (METAL_IDS as readonly string[]).includes(id)) || !Object.prototype.hasOwnProperty.call(TENDER_KINDS, row.kind) || !safeUrl(row.source_url)) return null;
   const r = row.record, spec = r.specification ?? {};
   const allocated = r.allocatedToMetal === true && r.includesServices === false && r.metalIds.length === 1;
   const unitPrice = allocated ? positive(r.unitPrice) : null;
@@ -80,9 +81,10 @@ export function centerTender(row: CenterRow): TenderRecord | null {
     metalIds: row.metal_ids, country, countryBasis: text(r.countryBasis) || "registry",
     stage: row.kind, stageLabel: TENDER_KINDS[row.kind], direction: registryDirection(row.source_id, r.direction ?? r.procurementType),
     date: text(r.signedOn) || row.period_end || row.period_start, buyer: text(r.buyer), supplier: Array.isArray(r.suppliers) ? r.suppliers.filter(x => typeof x === "string").join(", ") || null : text(r.supplier),
-    amount: positive(row.value), currency: row.currency, amountLabel: TENDER_KINDS[row.kind],
-    amountBasis: allocated ? "Распределённая товарная позиция" : "Общая сумма процедуры / контракта; не цена металла за кг",
-    quantity: positive(r.quantity), quantityUnit: text(r.quantityUnit), unitPrice,
+    amount: positive(row.value), currency: row.metric === "contract_unit_price_net" ? row.unit : row.currency,
+    amountLabel: row.metric === "contract_unit_price_net" ? "Цена позиции по договору" : TENDER_KINDS[row.kind],
+    amountBasis: row.metric === "contract_unit_price_net" ? "Цена единицы отдельной позиции; не общий итог договора и не мировая рыночная оценка" : allocated ? "Распределённая товарная позиция" : "Общая сумма процедуры / контракта; не цена металла за кг",
+    quantity: positive(r.quantity) ?? positive(r.quantityKg), quantityUnit: text(r.quantityUnit) ?? (positive(r.quantityKg) !== null ? "кг" : null), unitPrice,
     unitPriceUnit: unitPrice !== null ? text(r.unitPriceUnit) || row.unit : null,
     specification: text(spec.description) || [text(spec.grade), text(spec.form)].filter(Boolean).join("; ") || null,
     taxBasis: spec.taxStatus === "excluded" ? "Без НДС" : spec.taxStatus === "included" ? "С НДС" : "НДС не указан",
@@ -100,6 +102,7 @@ export async function fetchTenders(): Promise<{ rows: TenderRecord[]; warnings: 
   const [monitor, center] = await Promise.allSettled([
     fetchMonitorData(),
     supabase.from("data_center_latest").select("*").in("kind", Object.keys(TENDER_KINDS))
+      .overlaps("metal_ids", [...METAL_IDS])
       .order("period_end", { ascending: false, nullsFirst: false }).order("id").limit(501),
   ]);
   const warnings: string[] = [], rows: TenderRecord[] = [];
