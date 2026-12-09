@@ -97,7 +97,7 @@ export function globalRareObservation(fact: GlobalRareFact, documentSha256: stri
   const jump = last && previous ? (last.value / previous.value - 1) * 100 : null;
   const reasons = [
     ...(age > 7 ? ["source_price_older_than_seven_days"] : []),
-    ...(fact.metal === "cobalt" ? ["cobalt_basis_and_grade_undisclosed", "single_publisher_jump_requires_independent_corroboration"] : []),
+    ...(fact.metal === "cobalt" ? ["cobalt_basis_and_grade_undisclosed", "single_publisher_reference_requires_independent_corroboration"] : []),
   ];
   return validateCenterObservation({
     recordKey: `${p.code}:${fact.date}`, metalIds: [fact.metal], kind: "published_assessment", metric: "dated_extended_industrial_reference",

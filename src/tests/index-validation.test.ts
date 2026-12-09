@@ -59,6 +59,16 @@ const report = (): ValidationReport => ({
   ],
 });
 describe("owner benchmarks are diagnostics, never price inputs", () => {
+  it("does not refresh an old quote date by calculating on a new benchmark day", () => {
+    const r = report();
+    r.metals[0].sourceAsOf = "2026-12-01";
+    const pair = validateIndexHistory([saved()], [r], day).pairs[0];
+    expect(pair.matched).toBe(false);
+    expect(pair.deviationPct).toBeNull();
+    expect(pair.reason).toBe(
+      "index_source_observation_date_differs_from_benchmark",
+    );
+  });
   it("keeps date-only observations, converts exact units and requires historically dated FX without assuming VAT", () => {
     expect(benchmark().usdKg).toBe(10);
     expect(benchmark()).not.toHaveProperty("publishedAt");
@@ -160,6 +170,7 @@ describe("owner benchmarks are diagnostics, never price inputs", () => {
       r = report();
     s.record.observedOn = "2026-10-15";
     r.calculatedOn = "2026-10-15";
+    r.metals[0].sourceAsOf = "2026-10-15";
     const result = validateIndexHistory(
       [s, { ...s, id: "duplicate" }],
       [r],

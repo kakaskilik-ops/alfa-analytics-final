@@ -10,6 +10,8 @@ import {
   RARE_CATALOG,
 } from "../shared/rareMetalPrices.ts";
 import { runMarketEngine4 } from "../shared/marketEngine4.ts";
+const originalNow = Date.now;
+Date.now = () => Date.parse("2026-12-03T23:00:00Z");
 const db = await createMonitorTestDb(),
   q = (s) => "'" + s.replaceAll("'", "''") + "'",
   now = Date.parse("2026-12-03T13:00:00Z");
@@ -184,4 +186,5 @@ try {
   );
 } finally {
   await db.close();
+  Date.now = originalNow;
 }
