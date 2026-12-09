@@ -267,6 +267,8 @@ export function validateIndexHistory(
     if (!r || !m)
       reason = "no_frozen_report_before_benchmark_import_on_same_date";
     else if (!positive(m.usdKg)) reason = "no_calculated_price";
+    else if (m.sourceAsOf !== b.observedOn)
+      reason = "index_source_observation_date_differs_from_benchmark";
     else if (!complete(b.spec))
       reason = "incomplete_benchmark_specification_or_tax_basis";
     else if (!complete(m.comparisonSpec))

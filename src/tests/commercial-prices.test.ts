@@ -351,6 +351,33 @@ describe("commercial quotation preparation", () => {
       }),
     ).toThrow("exact_certified_assay_required");
   });
+  it("never deducts VAT or divides assay again from an already-net contained-Mo quote", () => {
+    const input = row("a", {
+      product: "ferroalloy",
+      spec: {
+        ...spec,
+        metalId: "ferromolybdenum",
+        massBasis: "contained_mo",
+      },
+      certifiedContent: {
+        element: "Mo",
+        fraction: 0.6,
+        evidenceUrl: "https://example.test/TEST_ONLY_ASSAY",
+      },
+      vatRate: 0.13,
+      vatEvidenceUrl: "https://example.test/TEST_ONLY_VAT",
+    });
+    const prepared = prepareCommercialPrice(input, grant(), {
+      ...options,
+      excludeVat: true,
+      massBasis: "contained_mo",
+    });
+    expect(prepared.mean).toBe(150);
+    expect(prepared.minimum).toBe(148);
+    expect(prepared.maximum).toBe(152);
+    expect(prepared.spec.massBasis).toBe("contained_mo");
+    expect(prepared.spec.taxStatus).toBe("excluded");
+  });
   it("requires documented bilateral verification and a compatible lot for a trade", () => {
     const input = row("a", { kind: "verified_trade", lotKg: 2000 });
     expect(() => prepareCommercialPrice(input, grant(), options)).toThrow(

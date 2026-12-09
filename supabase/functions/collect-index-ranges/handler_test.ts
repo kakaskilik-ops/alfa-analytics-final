@@ -1,4 +1,4 @@
-import { handler } from "./handler.ts";
+import { handler, createHandler } from "./handler.ts";
 import {
   collectTinRange,
   collectTinMarketReferences,
@@ -246,9 +246,16 @@ Deno.test(
           }
           throw Error("unexpected_network_call");
         };
-        const result = await handler(
+        const nativeHandler = createHandler(collect) as Deno.ServeHandler;
+        const result = await nativeHandler(
             new Request("https://local.test", { method: "POST" }),
-            collect,
+            {
+              remoteAddr: {
+                transport: "tcp",
+                hostname: "127.0.0.1",
+                port: 43210,
+              },
+            } as Deno.ServeHandlerInfo,
           ),
           body = await result.json();
         assert(collected === 1 && released === 1);

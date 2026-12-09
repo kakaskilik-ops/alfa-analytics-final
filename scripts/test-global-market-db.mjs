@@ -14,6 +14,8 @@ import {
   GLOBAL_RARE_PROFILES,
 } from "../shared/globalRareProfiles.ts";
 
+const originalNow = Date.now;
+Date.now = () => Date.parse("2026-12-03T23:00:00Z");
 const db = await createMonitorTestDb();
 const q = (s) => "'" + s.replaceAll("'", "''") + "'";
 const now = Date.parse("2026-12-03T23:00:00Z");
@@ -141,4 +143,5 @@ try {
   console.log("PASS 43 migrations: exact cash/Cr/Co/SEC semantics, quarantine, tax/unit guards, bounded excerpts, semantic dedup, 24h leases, disabled source exclusion, scoped timeout, service RPCs and owner RLS; public prices and old history unchanged");
 } finally {
   await db.close();
+  Date.now = originalNow;
 }
